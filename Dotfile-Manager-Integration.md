@@ -67,7 +67,7 @@ echo ".config/dotrun/collections/" >> ~/.yadm/gitignore
 yadm add ~/.yadm/gitignore
 
 # Step 5: Install DotRun binary
-ln -sf ~/.config/dotrun-framework/drun ~/.local/bin/drun
+# drun binary already available at ~/.local/bin/drun
 
 # Step 6: Commit the integration
 yadm add .config/dotrun-framework
@@ -199,7 +199,7 @@ git submodule add https://github.com/jvPalma/dotrun.git config/dotrun-framework
 cat >> install.sh << 'EOF'
 # DotRun setup
 mkdir -p ~/.config/dotrun
-ln -sf ~/dotfiles/config/dotrun-framework/drun ~/.local/bin/drun
+# drun binary already available at ~/.local/bin/drun
 ln -sf ~/dotfiles/config/dotrun-framework/* ~/.config/dotrun/
 
 # Set up personal scripts directory
@@ -232,8 +232,8 @@ mkdir -p config/dotrun/{bin,docs,helpers}
 cat >> install.sh << 'EOF'
 # Install DotRun
 cp -r ~/dotfiles/tools/dotrun/* ~/.config/dotrun/
-chmod +x ~/.config/dotrun/drun
-ln -sf ~/.config/dotrun/drun ~/.local/bin/drun
+chmod +x ~/.local/bin/drun
+# drun binary already available at ~/.local/bin/drun
 
 # Set up personal scripts tracking
 ln -sf ~/dotfiles/config/dotrun/bin ~/.config/dotrun/bin
@@ -259,7 +259,7 @@ mkdir -p ~/dotfiles/dotrun/.config/dotrun
 # Set up DotRun framework
 cd ~/dotfiles/dotrun/.config/dotrun
 git clone https://github.com/jvPalma/dotrun.git framework
-ln -sf framework/drun ../../../.local/bin/drun
+# drun binary already available at ~/.local/bin/drun
 
 # Create personal scripts directories
 mkdir -p {bin,docs,helpers}
@@ -308,7 +308,7 @@ For infrastructure-as-code dotfile management:
 
     - name: Create DotRun binary symlink
       file:
-        src: "{{ ansible_env.HOME }}/.config/dotrun/drun"
+        src: "{{ ansible_env.HOME }}/.local/bin/drun"
         dest: "{{ ansible_env.HOME }}/.local/bin/drun"
         state: link
 
@@ -531,7 +531,7 @@ drun-profile devops
 !.config/dotrun/bin/
 !.config/dotrun/docs/
 !.config/dotrun/helpers/
-!.config/dotrun/drun
+# drun binary managed separately at ~/.local/bin/drun
 !.config/dotrun/drun_completion.*
 ```
 
@@ -547,15 +547,14 @@ ls -la ~/.local/bin/drun
 ls -la ~/.config/dotrun
 
 # Recreate broken symlinks
-rm ~/.local/bin/drun
-ln -sf ~/.config/dotrun/drun ~/.local/bin/drun
+# drun binary already available at ~/.local/bin/drun
 ```
 
 #### Permission Issues
 
 ```bash
 # Fix executable permissions
-chmod +x ~/.config/dotrun/drun
+chmod +x ~/.local/bin/drun
 find ~/.config/dotrun/bin -name "*.sh" -exec chmod +x {} \;
 ```
 

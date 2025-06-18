@@ -72,12 +72,12 @@ git clone https://github.com/jvPalma/dotrun.git /tmp/dotrun-install
 cp -r /tmp/dotrun-install/* ~/.config/dotrun/
 
 # 4. Make the main script executable
-chmod +x ~/.config/dotrun/drun
+chmod +x ~/.local/bin/drun
 
 # 5. Create symlink or copy to PATH location
-ln -sf ~/.config/dotrun/drun ~/.local/bin/drun
+# Binary already installed to ~/.local/bin/drun
 # OR copy it
-cp ~/.config/dotrun/drun ~/.local/bin/drun
+# Binary already installed to ~/.local/bin/drun
 
 # 6. Set up shell completion (see below)
 
@@ -414,10 +414,10 @@ rm ~/.config/fish/completions/drun.fish
 find ~ -name "drun" -type f 2>/dev/null
 
 # Add the directory to your PATH
-export PATH="$PATH:/path/to/directory/containing/drun"
+export PATH="$PATH:~/.local/bin"
 
 # Make it permanent
-echo 'export PATH="$PATH:/path/to/directory/containing/drun"' >> ~/.bashrc
+echo 'export PATH="$PATH:~/.local/bin"' >> ~/.bashrc
 ```
 
 #### "Permission denied" when running drun
@@ -426,8 +426,7 @@ echo 'export PATH="$PATH:/path/to/directory/containing/drun"' >> ~/.bashrc
 
 **Solution:**
 ```bash
-chmod +x ~/.config/dotrun/drun
-chmod +x ~/.local/bin/drun  # or wherever you installed it
+chmod +x ~/.local/bin/drun
 ```
 
 #### Completion not working
