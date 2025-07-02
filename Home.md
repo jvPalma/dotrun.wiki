@@ -1,144 +1,103 @@
 # DotRun Wiki
 
-**Welcome to the comprehensive DotRun documentation!**
-
-DotRun is a specialized script management and team collaboration tool designed to work alongside your existing dotfile manager. It focuses on executable scripts, team collaboration, and script collections while keeping your personal configurations separate.
-
-## Quick Start
-
-- **New User?** Start with the [Installation Guide](Installation-Guide)
-- **Setting up teams?** Check out [Team Collaboration](Team-Collaboration)
-- **Using dotfile managers?** See [Dotfile Manager Integration](Dotfile-Manager-Integration)
-- **Need help?** Visit [Troubleshooting](Troubleshooting)
-
-## What is DotRun?
-
-DotRun solves the common problem of script management in development teams. While dotfile managers like yadm and chezmoi handle your personal configurations beautifully, they weren't designed for sharing executable scripts across teams or managing script collections.
-
-### Key Principles
-
-1. **Separation of Concerns**: Personal configs (dotfiles) vs executable tools (DotRun)
-2. **Team Collaboration**: Share script collections without sharing personal settings
-3. **Non-Invasive**: Works with your existing dotfile workflow
-4. **Script-Focused**: Optimized for executable scripts and automation tools
-
-### Core Features
-
-- **Fast Script Access** - Run scripts with `drun scriptname` from anywhere
-- **Team Collections** - Import/export script repositories for team sharing
-- **Dotfile Integration** - Seamless integration with yadm, chezmoi, and others
-- **Smart Discovery** - Tree-view listing with descriptions and namespaces
-- **Built-in Documentation** - Markdown docs alongside every script
-- **Automatic Linting** - ShellCheck integration for bash scripts
-- **Interactive Tools** - Rich CLI interfaces with colors and progress indicators
-
-## Architecture Overview
-
-```
-~/.config/dotrun/
-├── bin/                      # Personal executable scripts by category
-├── helpers/                  # Shared utility libraries
-├── docs/                     # Personal script documentation
-├── collections/              # Team script collections (imported repos)
-├── drun                      # Main CLI executable
-└── drun_completion.*         # Shell completion scripts
-```
-
-## Navigation
-
-### Getting Started
-- [Installation Guide](Installation-Guide) - Complete installation instructions
-- [Quick Start Tutorial](Installation-Guide#quick-start-tutorial) - Get running in 5 minutes
-- [Shell Completion Setup](Installation-Guide#shell-completion-setup) - Enhanced tab completion
-
-### Core Functionality
-- [Script Development Guide](Script-Development-Guide) - Creating and managing scripts
-- [Team Collaboration](Team-Collaboration) - Collection management and sharing
-- [Dotfile Manager Integration](Dotfile-Manager-Integration) - yadm, chezmoi, and others
-
-### Advanced Usage
-- [Example Workflows](Example-Workflows) - Real-world scenarios and use cases
-- [Best Practices](Best-Practices) - Recommended patterns and conventions
-- [Troubleshooting](Troubleshooting) - Common issues and solutions
-
-## Popular Use Cases
-
-### Individual Developers
-- **Personal Automation**: Quick access to frequently used scripts
-- **Project Tools**: Per-project utilities and build scripts
-- **Development Workflow**: Git utilities, testing tools, deployment scripts
-
-### Development Teams
-- **Shared Tooling**: Common deployment, testing, and utility scripts
-- **Onboarding**: New team members get instant access to team tools
-- **Environment Setup**: Consistent development environment scripts
-
-### Organizations
-- **Cross-Team Collaboration**: Share utility scripts across multiple teams
-- **Standardization**: Enforce common tooling and practices
-- **Security**: Centralized script management with access controls
-
-## Example Commands
-
-```bash
-# Personal script management
-drun add git/my-branch-tool              # Create new script
-drun git/my-branch-tool                  # Run script
-drun -L                                  # List all scripts with descriptions
-
-# Team collaboration
-drun import https://github.com/team/scripts.git team-tools
-drun team-tools/deploy-staging           # Use team script
-drun collections list                    # View all collections
-
-# Integration with dotfiles
-drun yadm-init                          # Integrate with yadm
-# Your personal scripts become part of your dotfiles
-```
-
-## Getting Help
-
-- **Inline Help**: Use `drun help [script-name]` for script-specific documentation
-- **Command Help**: Run `drun --help` for CLI usage
-- **Documentation**: Each script includes markdown documentation
-- **Community**: Check GitHub issues for common questions
-
-## Contributing
-
-DotRun is open source and welcomes contributions:
-
-- **Bug Reports**: Found an issue? Report it on GitHub
-- **Feature Requests**: Ideas for improvements are welcome
-- **Script Collections**: Share your useful script collections
-- **Documentation**: Help improve these docs
-
-## What's New
-
-Recent features and improvements:
-
-- **Enhanced Team Collaboration**: Improved collection management
-- **Better Shell Integration**: Comprehensive completion support
-- **Linting Integration**: Automatic ShellCheck validation
-- **Improved Documentation**: Rich markdown rendering support
-- **Cross-Platform Support**: Linux, macOS, and Windows (WSL)
+[← Back to README](../../README.md)
 
 ---
 
-## Quick Reference
+Welcome to the DotRun documentation wiki! This comprehensive guide covers everything you need to know about using, configuring, and extending DotRun.
 
-| Command | Description |
-|---------|-------------|
-| `drun scriptname` | Run a script |
-| `drun -l` | List script names |
-| `drun -L` | List scripts with descriptions |
-| `drun add name` | Create new script |
-| `drun edit name` | Edit existing script |
-| `drun help name` | Show script documentation |
-| `drun import <repo>` | Import team collection |
-| `drun collections list` | List all collections |
+## 🚀 Getting Started
 
-**Ready to get started?** Head to the [Installation Guide](Installation-Guide) to set up DotRun on your system.
+- **[Installation Guide](Installation-Guide.md)** - Get DotRun up and running
+- **[User Guide](User-Guide.md)** - Learn the basics and core features
+- **[Quick Start Tutorial](User-Guide.md#quick-start-tutorial)** - Create your first script
+
+## 📚 Core Documentation
+
+### Script Management
+- **[Script Management](Script-Management.md)** - Create, organize, and manage scripts
+- **[Script Development](Script-Development.md)** - Best practices for writing scripts
+- **[Documentation System](Documentation-System.md)** - Document your scripts effectively
+
+### Team Collaboration
+- **[Team Workflows](Team-Workflows.md)** - Share scripts with your team
+- **[Team Workflows](Team-Workflows.md#collections-management)** - Collections and sharing strategies
+
+### Advanced Features
+- **[Configuration Management](Configuration-Management.md)** - Environment variables and settings
+- **[Developer Experience](Developer-Experience.md)** - Shell completions, editor integration
+- **[Alias Management](Alias-Management.md)** - Manage shell aliases efficiently
+
+## 🛠️ Reference Guides
+
+### Workflows & Examples
+- **[Git Examples](Script-Examples.md#git-workflows)** - Git automation scripts
+- **[Development Examples](Script-Examples.md#development-tools)** - Development productivity scripts
+- **[Example Scripts](Script-Examples.md)** - Ready-to-use script examples
+
+### Integration & Setup
+- **[Shell Configuration](Installation-Guide.md#shell-configuration)** - Configure for your shell
+- **[Environment Setup](Configuration-Management.md)** - Customize your DotRun environment
+
+### Support
+- **[Troubleshooting](Troubleshooting.md)** - Common issues and solutions
+- **[FAQ](FAQ.md)** - Frequently asked questions
+
+## 📖 Documentation Map
+
+```
+Quick Start
+├── Installation Guide ──→ User Guide ──→ Script Development
+└── Quick Tutorial ──────→ Example Scripts
+
+Team Usage
+├── Team Workflows ──→ Collections Management ──→ Version Control
+└── Sharing Strategies ──→ Conflict Resolution
+
+Advanced Usage
+├── Configuration Management ──→ Environment Variables
+├── Developer Experience ──→ Shell Completions ──→ Editor Integration
+└── Alias Management ──→ Script Organization
+
+Documentation & Support
+├── Documentation System ──→ Script Management
+├── FAQ ──→ Best Practices
+└── Troubleshooting ──→ Common Issues
+```
+
+## 🎯 Quick Links by Role
+
+### For Individual Developers
+1. [Installation](Installation-Guide.md) → [Quick Start](User-Guide.md#quick-start-tutorial)
+2. [Create Scripts](Script-Management.md#creating-scripts) → [Best Practices](Script-Development.md)
+3. [Browse Examples](Script-Examples.md) → [Customize](Developer-Experience.md)
+
+### For Team Leads
+1. [Team Setup](Team-Workflows.md) → [Collections](Team-Workflows.md#collections-management)
+2. [Standards](Team-Workflows.md#team-standards) → [Version Control](Team-Workflows.md#version-control)
+3. [Sharing](Team-Workflows.md#sharing-strategies) → [Conflict Resolution](Team-Workflows.md#conflict-resolution)
+
+### For DevOps Engineers
+1. [Configuration](Configuration-Management.md) → [Environment](Configuration-Management.md#environment-variables)
+2. [Deployment Scripts](Script-Examples.md#deployment-scripts) → [Monitoring Scripts](Script-Examples.md#monitoring-scripts)
+3. [Shell Integration](Installation-Guide.md#shell-configuration) → [Automation Examples](Script-Examples.md#automation-scripts)
+
+## 🔍 Search Documentation
+
+Looking for something specific? Use these indexes:
+
+- **[All Scripts Index](Script-Examples.md)** - Browse all example scripts
+- **[Command Reference](User-Guide.md#core-commands)** - All DotRun commands
+- **[Configuration Options](Configuration-Management.md)** - All settings
+- **[Troubleshooting Index](Troubleshooting.md)** - All known issues
+
+## 📝 Navigation
+
+- Each page has navigation links at the top and bottom
+- Use breadcrumbs to track your location
+- "Next Steps" sections guide you to related topics
+- Cross-references link to relevant documentation
 
 ---
 
-*This wiki covers DotRun v2.0+. For older versions, see the legacy documentation in the repository.*
+**Need help?** Check the [FAQ](FAQ.md) or [Troubleshooting Guide](Troubleshooting.md)

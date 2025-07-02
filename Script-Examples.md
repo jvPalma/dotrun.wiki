@@ -1,711 +1,1055 @@
 # Script Examples
 
-This page showcases real-world DotRun scripts with complete implementations, demonstrating best practices and common patterns.
-
-## 📖 Table of Contents
-
-- [Git Workflow Scripts](#git-workflow-scripts)
-- [Development Environment Scripts](#development-environment-scripts)
-- [Deployment & DevOps Scripts](#deployment--devops-scripts)
-- [System Administration Scripts](#system-administration-scripts)
-- [Project Management Scripts](#project-management-scripts)
-- [Documentation & Reporting Scripts](#documentation--reporting-scripts)
+[← Back to README](../../README.md) | [Home](Home.md) | [Troubleshooting →](Troubleshooting.md)
 
 ---
 
-## Git Workflow Scripts
+## Table of Contents
+- [Basic Examples](#basic-examples)
+- [Git Automation](#git-automation)
+- [Development Tools](#development-tools)
+- [Deployment Scripts](#deployment-scripts)
+- [System Utilities](#system-utilities)
+- [Team Examples](#team-examples)
+- [Advanced Patterns](#advanced-patterns)
 
-### 1. Branch Cleanup Tool
+## Basic Examples
 
-**File**: `bin/git/branch-cleanup.sh`
+### Hello World
 
 ```bash
 #!/usr/bin/env bash
 ### DOC
-# Interactive git branch cleanup with merge detection
-# Safely removes merged branches with confirmation prompts
-# Features color-coded status indicators and branch restoration
+# hello - Simple greeting script
+#
+# Usage: drun hello [name]
+#
+# Examples:
+#   drun hello
+#   drun hello Alice
 ### DOC
-set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/git.sh"
-source "$DRUN_CONFIG/helpers/pkg.sh"
-
-# Validate dependencies
-validatePkg git
-
-main() {
-    cd_repo_root
-    
-    local current_branch
-    current_branch=$(git_current_branch)
-    
-    local default_branch
-    default_branch=$(git_default_branch)
-    
-    echo "🌳 Git Branch Cleanup Tool"
-    echo "Current: $current_branch | Default: $default_branch"
-    echo
-    
-    # Get all local branches except current and default
-    local branches
-    mapfile -t branches < <(git branch --format='%(refname:short)' | 
-                           grep -v "^$current_branch$" | 
-                           grep -v "^$default_branch$")
-    
-    if [[ ${#branches[@]} -eq 0 ]]; then
-        echo "✅ No branches to clean up!"
-        return 0
-    fi
-    
-    echo "📋 Available branches:"
-    for i in "${!branches[@]}"; do
-        local branch="${branches[$i]}"
-        local status="🔄"
-        
-        # Check if branch is merged
-        if git merge-base --is-ancestor "$branch" "$default_branch" 2>/dev/null; then
-            status="✅ merged"
-        else
-            status="⚠️  not merged"
-        fi
-        
-        printf "%2d) %-20s %s\n" $((i+1)) "$branch" "$status"
-    done
-    
-    echo
-    echo "Commands: [number] select, [a]ll merged, [q]uit"
-    
-    while true; do
-        read -r -p "Choice: " choice
-        
-        case "$choice" in
-            q|quit|exit)
-                echo "👋 Exiting cleanup"
-                break
-                ;;
-            a|all)
-                delete_merged_branches "${branches[@]}"
-                break
-                ;;
-            [0-9]*)
-                if [[ "$choice" -ge 1 && "$choice" -le ${#branches[@]} ]]; then
-                    local selected_branch="${branches[$((choice-1))]}"
-                    delete_single_branch "$selected_branch"
-                else
-                    echo "❌ Invalid selection: $choice"
-                fi
-                ;;
-            *)
-                echo "❌ Invalid input: $choice"
-                ;;
-        esac
-    done
-}
-
-delete_merged_branches() {
-    local branches=("$@")
-    local merged_count=0
-    
-    for branch in "${branches[@]}"; do
-        if git merge-base --is-ancestor "$branch" "$(git_default_branch)" 2>/dev/null; then
-            echo "🗑️  Deleting merged branch: $branch"
-            git branch -d "$branch"
-            ((merged_count++))
-        fi
-    done
-    
-    echo "✅ Deleted $merged_count merged branches"
-}
-
-delete_single_branch() {
-    local branch="$1"
-    local default_branch
-    default_branch=$(git_default_branch)
-    
-    echo "🔍 Analyzing branch: $branch"
-    
-    if git merge-base --is-ancestor "$branch" "$default_branch" 2>/dev/null; then
-        echo "✅ Branch is merged into $default_branch"
-        read -r -p "Delete $branch? [y/N]: " confirm
-        if [[ "$confirm" =~ ^[Yy]$ ]]; then
-            git branch -d "$branch"
-            echo "🗑️  Deleted: $branch"
-        fi
-    else
-        echo "⚠️  Branch is NOT merged into $default_branch"
-        read -r -p "Force delete $branch? [y/N]: " confirm
-        if [[ "$confirm" =~ ^[Yy]$ ]]; then
-            git branch -D "$branch"
-            echo "💥 Force deleted: $branch"
-        fi
-    fi
-}
-
-main "$@"
+name="${1:-World}"
+echo "Hello, $name!"
 ```
 
-### 2. Smart Commit Tool
-
-**File**: `bin/git/smart-commit.sh`
+### Interactive Input
 
 ```bash
 #!/usr/bin/env bash
 ### DOC
-# AI-enhanced git commit with automatic message generation
-# Analyzes staged changes and suggests conventional commit messages
+# prompt - Interactive user input example
+#
+# Usage: drun prompt
 ### DOC
-set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/git.sh"
-source "$DRUN_CONFIG/helpers/pkg.sh"
+read -p "What's your name? " name
+read -p "What's your favorite color? " color
 
-validatePkg git
-
-main() {
-    cd_repo_root
-    
-    # Check for staged changes
-    if ! git diff --cached --quiet; then
-        echo "📝 Analyzing staged changes..."
-        
-        # Get changed files
-        local changed_files
-        mapfile -t changed_files < <(git diff --cached --name-only)
-        
-        # Analyze change types
-        local has_new_files has_modified_files has_deleted_files
-        has_new_files=$(git diff --cached --diff-filter=A --name-only | wc -l)
-        has_modified_files=$(git diff --cached --diff-filter=M --name-only | wc -l)
-        has_deleted_files=$(git diff --cached --diff-filter=D --name-only | wc -l)
-        
-        # Suggest commit type
-        local commit_type="feat"
-        if [[ $has_new_files -gt 0 && $has_modified_files -eq 0 ]]; then
-            commit_type="feat"
-        elif [[ $has_modified_files -gt 0 && $has_new_files -eq 0 ]]; then
-            commit_type="fix"
-        elif [[ $has_deleted_files -gt 0 ]]; then
-            commit_type="refactor"
-        fi
-        
-        # Generate suggested message
-        local scope=""
-        if [[ ${#changed_files[@]} -eq 1 ]]; then
-            scope=$(dirname "${changed_files[0]}" | sed 's/.*\///')
-        fi
-        
-        local suggested_message="$commit_type"
-        if [[ -n "$scope" && "$scope" != "." ]]; then
-            suggested_message="$commit_type($scope)"
-        fi
-        
-        echo "💡 Suggested commit type: $suggested_message"
-        echo "📁 Changed files (${#changed_files[@]}):"
-        printf "   %s\n" "${changed_files[@]}"
-        echo
-        
-        read -r -p "Commit message: " message
-        
-        if [[ -n "$message" ]]; then
-            git commit -m "$message"
-            echo "✅ Committed successfully!"
-        else
-            echo "❌ Empty message, commit cancelled"
-        fi
-    else
-        echo "⚠️  No staged changes to commit"
-        echo "💡 Tip: Use 'git add' to stage changes first"
-    fi
-}
-
-main "$@"
+echo "Hello $name! $color is a great color!"
 ```
 
----
-
-## Development Environment Scripts
-
-### 3. Project Setup Tool
-
-**File**: `bin/project/new-project.sh`
+### Argument Parsing
 
 ```bash
 #!/usr/bin/env bash
 ### DOC
-# Interactive project initialization with multiple template options
-# Supports React, Node.js, Python, and custom project types
+# args-demo - Demonstrate argument parsing
+#
+# Usage: drun args-demo [options] <file>
+#
+# Options:
+#   -v, --verbose    Enable verbose output
+#   -f, --force      Force operation
+#   -o, --output     Output file
 ### DOC
+
+VERBOSE=false
+FORCE=false
+OUTPUT=""
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -v|--verbose)
+            VERBOSE=true
+            shift
+            ;;
+        -f|--force)
+            FORCE=true
+            shift
+            ;;
+        -o|--output)
+            OUTPUT="$2"
+            shift 2
+            ;;
+        -*)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+        *)
+            FILE="$1"
+            shift
+            ;;
+    esac
+done
+
+[[ "$VERBOSE" == true ]] && echo "Verbose mode enabled"
+[[ "$FORCE" == true ]] && echo "Force mode enabled"
+[[ -n "$OUTPUT" ]] && echo "Output file: $OUTPUT"
+[[ -n "$FILE" ]] && echo "Input file: $FILE"
+```
+
+## Git Automation
+
+### Quick Commit
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# git/quick-commit - Fast git commit with generated message
+#
+# Usage: drun git/quick-commit [message]
+#
+# If no message provided, generates one from changes
+#
+# Examples:
+#   drun git/quick-commit
+#   drun git/quick-commit "Fix typo"
+### DOC
+
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+# Check for changes
+if [[ -z $(git status --porcelain) ]]; then
+    echo "No changes to commit"
+    exit 0
+fi
 
-main() {
-    local project_name="$1"
-    local project_type="${2:-}"
+# Generate or use provided message
+if [[ $# -eq 0 ]]; then
+    # Auto-generate message from changes
+    added=$(git diff --cached --name-only --diff-filter=A | wc -l)
+    modified=$(git diff --cached --name-only --diff-filter=M | wc -l)
+    deleted=$(git diff --cached --name-only --diff-filter=D | wc -l)
     
-    if [[ -z "$project_name" ]]; then
-        echo "Usage: drun new-project <project-name> [type]"
-        echo "Types: react, node, python, go, rust"
-        exit 1
+    message="Update: "
+    [[ $added -gt 0 ]] && message+="$added added, "
+    [[ $modified -gt 0 ]] && message+="$modified modified, "
+    [[ $deleted -gt 0 ]] && message+="$deleted deleted"
+    message=${message%, }
+else
+    message="$*"
+fi
+
+# Stage and commit
+git add -A
+git commit -m "$message"
+
+echo "✓ Committed: $message"
+```
+
+### Branch Cleanup
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# git/branch-cleanup - Remove merged branches
+#
+# Safely removes local branches that have been merged to main/master
+#
+# Usage: drun git/branch-cleanup [--dry-run]
+#
+# Options:
+#   --dry-run    Show what would be deleted
+### DOC
+
+set -euo pipefail
+
+DRY_RUN=false
+[[ "${1:-}" == "--dry-run" ]] && DRY_RUN=true
+
+# Get default branch
+DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@')
+
+# Get merged branches
+BRANCHES=$(git branch --merged "$DEFAULT_BRANCH" | grep -v "^[* ] $DEFAULT_BRANCH$" | sed 's/^[ *]*//')
+
+if [[ -z "$BRANCHES" ]]; then
+    echo "No merged branches to clean up"
+    exit 0
+fi
+
+echo "Branches merged to $DEFAULT_BRANCH:"
+echo "$BRANCHES"
+
+if [[ "$DRY_RUN" == true ]]; then
+    echo ""
+    echo "Run without --dry-run to delete these branches"
+else
+    echo ""
+    read -p "Delete these branches? [y/N] " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        echo "$BRANCHES" | xargs -n 1 git branch -d
+        echo "✓ Deleted merged branches"
+    else
+        echo "Cancelled"
     fi
-    
-    if [[ -d "$project_name" ]]; then
-        echo "❌ Directory '$project_name' already exists"
-        exit 1
-    fi
-    
-    # Interactive type selection if not provided
-    if [[ -z "$project_type" ]]; then
-        echo "🚀 Project Setup Wizard"
-        echo
-        echo "Select project type:"
-        echo "1) React + TypeScript"
-        echo "2) Node.js + Express"  
-        echo "3) Python + Flask"
-        echo "4) Go + Gin"
-        echo "5) Rust + Actix"
-        echo "6) Custom/Empty"
-        
-        read -r -p "Choice [1-6]: " choice
-        
-        case "$choice" in
-            1) project_type="react" ;;
-            2) project_type="node" ;;
-            3) project_type="python" ;;
-            4) project_type="go" ;;
-            5) project_type="rust" ;;
-            6) project_type="custom" ;;
-            *) echo "❌ Invalid choice"; exit 1 ;;
-        esac
-    fi
-    
-    echo "📁 Creating project: $project_name ($project_type)"
-    mkdir -p "$project_name"
-    cd "$project_name"
-    
-    # Initialize git
-    git init
-    
-    case "$project_type" in
-        react)
-            setup_react_project "$project_name"
-            ;;
-        node)
-            setup_node_project "$project_name"
-            ;;
-        python)
-            setup_python_project "$project_name"
-            ;;
-        go)
-            setup_go_project "$project_name"
-            ;;
-        rust)
-            setup_rust_project "$project_name"
-            ;;
-        custom)
-            setup_custom_project "$project_name"
-            ;;
-    esac
-    
-    echo "✅ Project '$project_name' created successfully!"
-    echo "📂 Location: $(pwd)"
-    echo "🚀 Next steps:"
-    echo "   cd $project_name"
-    
-    case "$project_type" in
-        react|node) echo "   npm install && npm start" ;;
-        python) echo "   python -m venv venv && source venv/bin/activate" ;;
-        go) echo "   go mod tidy && go run main.go" ;;
-        rust) echo "   cargo run" ;;
-    esac
-}
+fi
+```
 
-setup_react_project() {
-    validatePkg npx
-    npx create-react-app . --template typescript
-    
-    # Add useful dev dependencies
-    npm install -D eslint-config-prettier prettier
-    
-    # Create prettier config
-    cat > .prettierrc << 'EOF'
-{
-  "semi": true,
-  "trailingComma": "es5",
-  "singleQuote": true,
-  "printWidth": 80,
-  "tabWidth": 2
-}
+### PR Create
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# git/pr-create - Create pull request with template
+#
+# Creates a PR with a standard template and opens in browser
+#
+# Usage: drun git/pr-create [title]
+#
+# Requires: gh (GitHub CLI)
+### DOC
+
+set -euo pipefail
+
+# Check for gh
+if ! command -v gh &> /dev/null; then
+    echo "Error: GitHub CLI (gh) is required"
+    echo "Install: https://cli.github.com/"
+    exit 1
+fi
+
+# Get PR title
+if [[ $# -eq 0 ]]; then
+    # Generate from branch name
+    branch=$(git branch --show-current)
+    title=$(echo "$branch" | sed 's/[-_]/ /g' | sed 's/\b\(.\)/\u\1/g')
+else
+    title="$*"
+fi
+
+# Create PR body template
+body=$(cat << 'EOF'
+## Summary
+Brief description of changes
+
+## Type of Change
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Documentation update
+
+## Testing
+- [ ] Tests pass locally
+- [ ] Added new tests
+- [ ] Updated documentation
+
+## Checklist
+- [ ] Code follows style guidelines
+- [ ] Self-review completed
+- [ ] Comments added where needed
 EOF
-}
-
-setup_node_project() {
-    validatePkg npm
-    
-    npm init -y
-    npm install express helmet cors dotenv
-    npm install -D nodemon @types/node typescript
-    
-    # Create basic server
-    cat > src/server.ts << 'EOF'
-import express from 'express';
-import helmet from 'helmet';
-import cors from 'cors';
-
-const app = express();
-const port = process.env.PORT || 3000;
-
-app.use(helmet());
-app.use(cors());
-app.use(express.json());
-
-app.get('/', (req, res) => {
-  res.json({ message: 'Hello World!' });
-});
-
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
-});
-EOF
-    
-    mkdir -p src
-}
-
-setup_python_project() {
-    validatePkg python3
-    
-    # Create basic structure
-    mkdir -p src tests docs
-    touch src/__init__.py tests/__init__.py
-    
-    # Create requirements.txt
-    cat > requirements.txt << 'EOF'
-flask>=2.0.0
-python-dotenv>=0.19.0
-EOF
-    
-    # Create basic Flask app
-    cat > src/app.py << 'EOF'
-from flask import Flask, jsonify
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-app = Flask(__name__)
-
-@app.route('/')
-def hello():
-    return jsonify({"message": "Hello World!"})
-
-if __name__ == '__main__':
-    app.run(debug=True)
-EOF
-    
-    # Create .env file
-    echo "FLASK_ENV=development" > .env
-}
-
-setup_go_project() {
-    validatePkg go
-    
-    go mod init "$1"
-    
-    # Create basic main.go
-    cat > main.go << 'EOF'
-package main
-
-import (
-    "fmt"
-    "net/http"
-    "github.com/gin-gonic/gin"
 )
 
-func main() {
-    r := gin.Default()
-    
-    r.GET("/", func(c *gin.Context) {
-        c.JSON(http.StatusOK, gin.H{
-            "message": "Hello World!",
-        })
-    })
-    
-    fmt.Println("Server starting on :8080")
-    r.Run(":8080")
-}
-EOF
-    
-    go get github.com/gin-gonic/gin
-}
-
-setup_rust_project() {
-    validatePkg cargo
-    
-    cargo init . --name "$1"
-    
-    # Add dependencies to Cargo.toml
-    cat >> Cargo.toml << 'EOF'
-
-[dependencies]
-actix-web = "4"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-serde = { version = "1.0", features = ["derive"] }
-EOF
-    
-    # Create basic actix-web server
-    cat > src/main.rs << 'EOF'
-use actix_web::{web, App, HttpResponse, HttpServer, Result};
-use serde::Serialize;
-
-#[derive(Serialize)]
-struct Response {
-    message: String,
-}
-
-async fn hello() -> Result<HttpResponse> {
-    Ok(HttpResponse::Ok().json(Response {
-        message: "Hello World!".to_string(),
-    }))
-}
-
-#[actix_web::main]
-async fn main() -> std::io::Result<()> {
-    println!("Server starting on http://localhost:8080");
-    
-    HttpServer::new(|| {
-        App::new()
-            .route("/", web::get().to(hello))
-    })
-    .bind("127.0.0.1:8080")?
-    .run()
-    .await
-}
-EOF
-}
-
-setup_custom_project() {
-    # Create basic structure
-    mkdir -p src docs tests
-    
-    # Create README
-    cat > README.md << EOF
-# $1
-
-## Description
-
-Add your project description here.
-
-## Setup
-
-\`\`\`bash
-# Add setup instructions
-\`\`\`
-
-## Usage
-
-\`\`\`bash
-# Add usage examples
-\`\`\`
-EOF
-    
-    # Create basic gitignore
-    cat > .gitignore << 'EOF'
-# Dependencies
-node_modules/
-*.log
-
-# Build outputs
-dist/
-build/
-
-# Environment
-.env
-.env.local
-
-# IDEs
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
-EOF
-}
-
-main "$@"
+# Create PR
+gh pr create --title "$title" --body "$body" --web
 ```
 
----
+## Development Tools
 
-## Deployment & DevOps Scripts
-
-### 4. Docker Deployment Helper
-
-**File**: `bin/docker/deploy-stack.sh`
+### React Component Generator
 
 ```bash
 #!/usr/bin/env bash
 ### DOC
-# Docker stack deployment with health checks and rollback
-# Supports multiple environments and configuration validation
+# dev/react-component - Generate React component boilerplate
+#
+# Usage: drun dev/react-component <ComponentName> [--typescript]
+#
+# Options:
+#   --typescript    Generate TypeScript component
+#
+# Examples:
+#   drun dev/react-component Button
+#   drun dev/react-component Card --typescript
 ### DOC
+
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+if [[ $# -eq 0 ]]; then
+    echo "Error: Component name required"
+    exit 1
+fi
 
-validatePkg docker
+COMPONENT_NAME="$1"
+USE_TS=false
 
-main() {
-    local environment="${1:-staging}"
-    local stack_name="${2:-app}"
-    
-    echo "🐳 Docker Stack Deployment"
-    echo "Environment: $environment"
-    echo "Stack: $stack_name"
-    echo
-    
-    # Validate docker-compose file exists
-    local compose_file="docker-compose.${environment}.yml"
-    if [[ ! -f "$compose_file" ]]; then
-        echo "❌ Compose file not found: $compose_file"
-        exit 1
-    fi
-    
-    # Validate configuration
-    echo "🔍 Validating configuration..."
-    if ! docker-compose -f "$compose_file" config > /dev/null; then
-        echo "❌ Invalid docker-compose configuration"
-        exit 1
-    fi
-    
-    # Show what will be deployed
-    echo "📋 Services to deploy:"
-    docker-compose -f "$compose_file" config --services | sed 's/^/  - /'
-    echo
-    
-    # Confirm deployment
-    read -r -p "Deploy to $environment? [y/N]: " confirm
-    if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
-        echo "❌ Deployment cancelled"
-        exit 0
-    fi
-    
-    # Deploy stack
-    echo "🚀 Deploying stack..."
-    docker stack deploy -c "$compose_file" "$stack_name"
-    
-    # Wait for services to be ready
-    echo "⏳ Waiting for services to start..."
-    wait_for_services "$stack_name"
-    
-    # Health check
-    echo "🔍 Running health checks..."
-    if health_check "$stack_name"; then
-        echo "✅ Deployment successful!"
-        show_service_status "$stack_name"
-    else
-        echo "❌ Health checks failed"
-        echo "🔄 Rolling back..."
-        rollback_deployment "$stack_name"
-        exit 1
-    fi
+[[ "${2:-}" == "--typescript" ]] && USE_TS=true
+
+# File extension
+EXT="jsx"
+[[ "$USE_TS" == true ]] && EXT="tsx"
+
+# Create component directory
+mkdir -p "$COMPONENT_NAME"
+
+# Component file
+if [[ "$USE_TS" == true ]]; then
+    cat > "$COMPONENT_NAME/$COMPONENT_NAME.$EXT" << EOF
+import React from 'react';
+import './$COMPONENT_NAME.css';
+
+interface ${COMPONENT_NAME}Props {
+  // Add props here
 }
 
-wait_for_services() {
-    local stack_name="$1"
-    local timeout=300
-    local elapsed=0
+export const $COMPONENT_NAME: React.FC<${COMPONENT_NAME}Props> = (props) => {
+  return (
+    <div className="$COMPONENT_NAME">
+      <h1>$COMPONENT_NAME Component</h1>
+    </div>
+  );
+};
+EOF
+else
+    cat > "$COMPONENT_NAME/$COMPONENT_NAME.$EXT" << EOF
+import React from 'react';
+import './$COMPONENT_NAME.css';
+
+export const $COMPONENT_NAME = (props) => {
+  return (
+    <div className="$COMPONENT_NAME">
+      <h1>$COMPONENT_NAME Component</h1>
+    </div>
+  );
+};
+EOF
+fi
+
+# CSS file
+cat > "$COMPONENT_NAME/$COMPONENT_NAME.css" << EOF
+.$COMPONENT_NAME {
+  /* Add styles here */
+}
+EOF
+
+# Index file
+cat > "$COMPONENT_NAME/index.$EXT" << EOF
+export { $COMPONENT_NAME } from './$COMPONENT_NAME';
+EOF
+
+# Test file
+cat > "$COMPONENT_NAME/$COMPONENT_NAME.test.$EXT" << EOF
+import { render, screen } from '@testing-library/react';
+import { $COMPONENT_NAME } from './$COMPONENT_NAME';
+
+describe('$COMPONENT_NAME', () => {
+  it('renders without crashing', () => {
+    render(<$COMPONENT_NAME />);
+    expect(screen.getByText('$COMPONENT_NAME Component')).toBeInTheDocument();
+  });
+});
+EOF
+
+echo "✓ Created $COMPONENT_NAME component in ./$COMPONENT_NAME/"
+```
+
+### API Test Runner
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# dev/api-test - Run API endpoint tests
+#
+# Usage: drun dev/api-test <endpoint> [--method GET|POST|PUT|DELETE]
+#
+# Options:
+#   --method    HTTP method (default: GET)
+#   --data      JSON data for POST/PUT
+#   --token     Auth token
+#
+# Examples:
+#   drun dev/api-test /users
+#   drun dev/api-test /users --method POST --data '{"name":"John"}'
+### DOC
+
+set -euo pipefail
+
+API_BASE="${API_BASE:-http://localhost:3000/api}"
+METHOD="GET"
+DATA=""
+TOKEN="${API_TOKEN:-}"
+
+# Parse arguments
+ENDPOINT="$1"
+shift
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --method)
+            METHOD="$2"
+            shift 2
+            ;;
+        --data)
+            DATA="$2"
+            shift 2
+            ;;
+        --token)
+            TOKEN="$2"
+            shift 2
+            ;;
+        *)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+    esac
+done
+
+# Build curl command
+CURL_CMD="curl -X $METHOD"
+CURL_CMD+=" -H 'Content-Type: application/json'"
+
+[[ -n "$TOKEN" ]] && CURL_CMD+=" -H 'Authorization: Bearer $TOKEN'"
+[[ -n "$DATA" ]] && CURL_CMD+=" -d '$DATA'"
+
+CURL_CMD+=" ${API_BASE}${ENDPOINT}"
+
+# Execute and format
+echo "Testing: $METHOD $ENDPOINT"
+echo "Command: $CURL_CMD"
+echo "---"
+
+eval "$CURL_CMD" | jq '.' || eval "$CURL_CMD"
+```
+
+## Deployment Scripts
+
+### Docker Deploy
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# deploy/docker - Deploy application with Docker
+#
+# Usage: drun deploy/docker <environment> [--build]
+#
+# Arguments:
+#   environment    Target environment (dev|staging|prod)
+#
+# Options:
+#   --build        Rebuild images before deploying
+#
+# Examples:
+#   drun deploy/docker staging
+#   drun deploy/docker prod --build
+### DOC
+
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+    echo "Error: Environment required (dev|staging|prod)"
+    exit 1
+fi
+
+ENV="$1"
+BUILD=false
+
+[[ "${2:-}" == "--build" ]] && BUILD=true
+
+# Validate environment
+case "$ENV" in
+    dev|staging|prod) ;;
+    *)
+        echo "Error: Invalid environment: $ENV"
+        exit 1
+        ;;
+esac
+
+# Load environment config
+ENV_FILE=".env.$ENV"
+if [[ ! -f "$ENV_FILE" ]]; then
+    echo "Error: Environment file not found: $ENV_FILE"
+    exit 1
+fi
+
+echo "Deploying to $ENV environment..."
+
+# Build if requested
+if [[ "$BUILD" == true ]]; then
+    echo "Building images..."
+    docker-compose -f docker-compose.yml -f docker-compose.$ENV.yml build
+fi
+
+# Deploy
+echo "Starting containers..."
+docker-compose -f docker-compose.yml -f docker-compose.$ENV.yml up -d
+
+# Health check
+echo "Waiting for health check..."
+sleep 5
+
+if docker-compose ps | grep -q "healthy"; then
+    echo "✓ Deployment successful!"
+    docker-compose ps
+else
+    echo "✗ Health check failed!"
+    docker-compose logs --tail=50
+    exit 1
+fi
+```
+
+### Kubernetes Deploy
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# deploy/k8s - Deploy to Kubernetes cluster
+#
+# Usage: drun deploy/k8s <app> <version> [--namespace prod]
+#
+# Arguments:
+#   app         Application name
+#   version     Version tag
+#
+# Options:
+#   --namespace    Kubernetes namespace (default: default)
+#   --dry-run      Show what would be deployed
+#
+# Examples:
+#   drun deploy/k8s myapp v1.2.3
+#   drun deploy/k8s myapp v1.2.3 --namespace production
+### DOC
+
+set -euo pipefail
+
+if [[ $# -lt 2 ]]; then
+    echo "Error: App name and version required"
+    exit 1
+fi
+
+APP="$1"
+VERSION="$2"
+NAMESPACE="default"
+DRY_RUN=""
+
+shift 2
+
+# Parse options
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --namespace)
+            NAMESPACE="$2"
+            shift 2
+            ;;
+        --dry-run)
+            DRY_RUN="--dry-run=client"
+            shift
+            ;;
+        *)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+    esac
+done
+
+echo "Deploying $APP:$VERSION to $NAMESPACE namespace"
+
+# Update image
+kubectl set image deployment/$APP $APP=$APP:$VERSION \
+    --namespace=$NAMESPACE \
+    $DRY_RUN
+
+if [[ -z "$DRY_RUN" ]]; then
+    # Wait for rollout
+    echo "Waiting for rollout..."
+    kubectl rollout status deployment/$APP \
+        --namespace=$NAMESPACE \
+        --timeout=300s
     
-    while [[ $elapsed -lt $timeout ]]; do
-        local pending_services
-        pending_services=$(docker service ls --filter "label=com.docker.stack.namespace=$stack_name" --format "{{.Replicas}}" | grep -c "0/")
-        
-        if [[ $pending_services -eq 0 ]]; then
-            return 0
-        fi
-        
-        echo "  ⏳ $pending_services services still starting..."
-        sleep 10
-        ((elapsed += 10))
-    done
+    echo "✓ Deployment complete!"
     
-    echo "❌ Timeout waiting for services to start"
-    return 1
+    # Show status
+    kubectl get pods -l app=$APP --namespace=$NAMESPACE
+fi
+```
+
+## System Utilities
+
+### Backup Script
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# utils/backup - Backup important directories
+#
+# Usage: drun utils/backup [--compress]
+#
+# Options:
+#   --compress    Compress backup with gzip
+#   --exclude     Exclude pattern (can be used multiple times)
+#
+# Environment:
+#   BACKUP_DIRS    Directories to backup (default: Documents, Pictures)
+#   BACKUP_DEST    Backup destination (default: ~/Backups)
+### DOC
+
+set -euo pipefail
+
+COMPRESS=false
+EXCLUDES=()
+BACKUP_DIRS="${BACKUP_DIRS:-Documents Pictures}"
+BACKUP_DEST="${BACKUP_DEST:-$HOME/Backups}"
+
+# Parse options
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --compress)
+            COMPRESS=true
+            shift
+            ;;
+        --exclude)
+            EXCLUDES+=("--exclude=$2")
+            shift 2
+            ;;
+        *)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+    esac
+done
+
+# Create backup directory
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+BACKUP_PATH="$BACKUP_DEST/backup_$TIMESTAMP"
+mkdir -p "$BACKUP_PATH"
+
+echo "Starting backup to $BACKUP_PATH"
+
+# Backup each directory
+for dir in $BACKUP_DIRS; do
+    if [[ -d "$HOME/$dir" ]]; then
+        echo "Backing up $dir..."
+        rsync -av "${EXCLUDES[@]}" "$HOME/$dir/" "$BACKUP_PATH/$dir/"
+    else
+        echo "Warning: $dir not found, skipping"
+    fi
+done
+
+# Compress if requested
+if [[ "$COMPRESS" == true ]]; then
+    echo "Compressing backup..."
+    tar -czf "$BACKUP_PATH.tar.gz" -C "$BACKUP_DEST" "backup_$TIMESTAMP"
+    rm -rf "$BACKUP_PATH"
+    echo "✓ Backup completed: $BACKUP_PATH.tar.gz"
+else
+    echo "✓ Backup completed: $BACKUP_PATH"
+fi
+
+# Show backup size
+du -sh "$BACKUP_DEST/backup_$TIMESTAMP"*
+```
+
+### System Info
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# utils/sysinfo - Display system information
+#
+# Usage: drun utils/sysinfo [--json]
+#
+# Options:
+#   --json    Output in JSON format
+### DOC
+
+set -euo pipefail
+
+JSON_OUTPUT=false
+[[ "${1:-}" == "--json" ]] && JSON_OUTPUT=true
+
+# Gather info
+HOSTNAME=$(hostname)
+OS=$(uname -s)
+KERNEL=$(uname -r)
+ARCH=$(uname -m)
+UPTIME=$(uptime -p 2>/dev/null || uptime)
+CPU=$(grep -m1 "model name" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | xargs)
+MEMORY=$(free -h 2>/dev/null | awk '/^Mem:/ {print $2}')
+DISK=$(df -h / | awk 'NR==2 {print $4 " free of " $2}')
+
+if [[ "$JSON_OUTPUT" == true ]]; then
+    cat << EOF
+{
+  "hostname": "$HOSTNAME",
+  "os": "$OS",
+  "kernel": "$KERNEL",
+  "architecture": "$ARCH",
+  "uptime": "$UPTIME",
+  "cpu": "$CPU",
+  "memory": "$MEMORY",
+  "disk": "$DISK"
+}
+EOF
+else
+    cat << EOF
+System Information
+==================
+Hostname:     $HOSTNAME
+OS:           $OS
+Kernel:       $KERNEL
+Architecture: $ARCH
+Uptime:       $UPTIME
+CPU:          $CPU
+Memory:       $MEMORY
+Disk (root):  $DISK
+EOF
+fi
+```
+
+## Team Examples
+
+### Shared Library
+
+```bash
+#!/usr/bin/env bash
+# ~/.config/dotrun/bin/lib/common.sh
+### DOC
+# lib/common - Shared functions for team scripts
+#
+# Source this file in other scripts:
+#   source "$(dirname "$0")/../lib/common.sh"
+### DOC
+
+# Color output functions
+red() { echo -e "\033[31m$*\033[0m"; }
+green() { echo -e "\033[32m$*\033[0m"; }
+yellow() { echo -e "\033[33m$*\033[0m"; }
+blue() { echo -e "\033[34m$*\033[0m"; }
+
+# Logging functions
+log() { echo "[$(date +'%Y-%m-%d %H:%M:%S')] $*"; }
+error() { red "ERROR: $*" >&2; }
+success() { green "SUCCESS: $*"; }
+warning() { yellow "WARNING: $*"; }
+info() { blue "INFO: $*"; }
+
+# Confirmation prompt
+confirm() {
+    local prompt="${1:-Continue?}"
+    local default="${2:-n}"
+    
+    if [[ "$default" == "y" ]]; then
+        prompt="$prompt [Y/n] "
+    else
+        prompt="$prompt [y/N] "
+    fi
+    
+    read -r -p "$prompt" response
+    response=${response:-$default}
+    
+    [[ "$response" =~ ^[Yy]$ ]]
 }
 
-health_check() {
-    local stack_name="$1"
-    
-    # Check if all replicas are running
-    local total_replicas running_replicas
-    total_replicas=$(docker service ls --filter "label=com.docker.stack.namespace=$stack_name" --format "{{.Replicas}}" | cut -d'/' -f2 | paste -sd+ | bc)
-    running_replicas=$(docker service ls --filter "label=com.docker.stack.namespace=$stack_name" --format "{{.Replicas}}" | cut -d'/' -f1 | paste -sd+ | bc)
-    
-    if [[ $running_replicas -eq $total_replicas ]]; then
-        return 0
-    else
+# Check dependencies
+require_command() {
+    local cmd="$1"
+    if ! command -v "$cmd" &> /dev/null; then
+        error "$cmd is required but not installed"
         return 1
     fi
 }
 
-show_service_status() {
-    local stack_name="$1"
+# Retry function
+retry() {
+    local retries="${1:-3}"
+    local delay="${2:-1}"
+    shift 2
     
-    echo
-    echo "📊 Service Status:"
-    docker service ls --filter "label=com.docker.stack.namespace=$stack_name"
-}
-
-rollback_deployment() {
-    local stack_name="$1"
-    
-    echo "🔄 Rolling back deployment..."
-    
-    # Get all services in the stack
-    local services
-    mapfile -t services < <(docker service ls --filter "label=com.docker.stack.namespace=$stack_name" --format "{{.Name}}")
-    
-    # Rollback each service
-    for service in "${services[@]}"; do
-        echo "  🔄 Rolling back $service..."
-        docker service rollback "$service"
+    local count=0
+    until "$@"; do
+        count=$((count + 1))
+        if [[ $count -lt $retries ]]; then
+            warning "Attempt $count failed, retrying in ${delay}s..."
+            sleep "$delay"
+        else
+            error "Failed after $retries attempts"
+            return 1
+        fi
     done
+}
+```
+
+### Team Onboarding Script
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# team/onboard - Set up new team member environment
+#
+# Usage: drun team/onboard <email>
+#
+# Sets up:
+#   - Git configuration
+#   - SSH keys
+#   - Tool installation
+#   - Project cloning
+### DOC
+
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+    echo "Error: Email address required"
+    exit 1
+fi
+
+EMAIL="$1"
+NAME=$(echo "$EMAIL" | cut -d@ -f1 | sed 's/[._]/ /g' | sed 's/\b\(.\)/\u\1/g')
+
+echo "Welcome to the team, $NAME!"
+echo "This script will set up your development environment."
+echo ""
+
+# Git configuration
+echo "1. Configuring Git..."
+git config --global user.email "$EMAIL"
+git config --global user.name "$NAME"
+git config --global init.defaultBranch main
+git config --global pull.rebase true
+
+# SSH key
+echo "2. Setting up SSH key..."
+if [[ ! -f ~/.ssh/id_ed25519 ]]; then
+    ssh-keygen -t ed25519 -C "$EMAIL" -f ~/.ssh/id_ed25519 -N ""
+    echo "✓ SSH key created"
+    echo ""
+    echo "Add this key to your GitHub account:"
+    cat ~/.ssh/id_ed25519.pub
+    echo ""
+    read -p "Press Enter when you've added the key..."
+else
+    echo "✓ SSH key already exists"
+fi
+
+# Install tools
+echo "3. Installing required tools..."
+TOOLS="jq yq shellcheck"
+for tool in $TOOLS; do
+    if ! command -v "$tool" &> /dev/null; then
+        echo "Installing $tool..."
+        # Add platform-specific installation
+    else
+        echo "✓ $tool already installed"
+    fi
+done
+
+# Clone projects
+echo "4. Cloning team projects..."
+PROJECTS_DIR="$HOME/projects"
+mkdir -p "$PROJECTS_DIR"
+
+REPOS=(
+    "git@github.com:team/main-app.git"
+    "git@github.com:team/api.git"
+    "git@github.com:team/docs.git"
+)
+
+for repo in "${REPOS[@]}"; do
+    repo_name=$(basename "$repo" .git)
+    if [[ ! -d "$PROJECTS_DIR/$repo_name" ]]; then
+        echo "Cloning $repo_name..."
+        git clone "$repo" "$PROJECTS_DIR/$repo_name"
+    else
+        echo "✓ $repo_name already cloned"
+    fi
+done
+
+# Import team scripts
+echo "5. Importing team DotRun scripts..."
+if [[ -f ~/Downloads/team-scripts.tar.gz ]]; then
+    drun collection import ~/Downloads/team-scripts.tar.gz
+else
+    echo "Download team-scripts.tar.gz and run:"
+    echo "  drun collection import ~/Downloads/team-scripts.tar.gz"
+fi
+
+echo ""
+echo "✓ Onboarding complete!"
+echo ""
+echo "Next steps:"
+echo "1. Review team documentation in $PROJECTS_DIR/docs"
+echo "2. Run 'drun team/setup-dev' to configure development environment"
+echo "3. Join #dev-team Slack channel"
+```
+
+## Advanced Patterns
+
+### Parallel Processing
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# advanced/parallel-process - Process files in parallel
+#
+# Usage: drun advanced/parallel-process <directory>
+#
+# Processes all .log files in parallel using GNU parallel
+### DOC
+
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+    echo "Error: Directory required"
+    exit 1
+fi
+
+DIR="$1"
+
+if ! command -v parallel &> /dev/null; then
+    echo "Error: GNU parallel required"
+    echo "Install: apt/brew install parallel"
+    exit 1
+fi
+
+process_file() {
+    local file="$1"
+    echo "Processing: $file"
     
-    echo "✅ Rollback completed"
+    # Simulate processing
+    grep -c ERROR "$file" || echo "0 errors"
+    
+    # Real processing would go here
+    # compress, analyze, upload, etc.
 }
 
-main "$@"
+export -f process_file
+
+# Find and process files in parallel
+find "$DIR" -name "*.log" -type f | \
+    parallel -j 4 --progress process_file
+
+echo "✓ Processing complete"
+```
+
+### State Machine
+
+```bash
+#!/usr/bin/env bash
+### DOC
+# advanced/state-machine - Example state machine implementation
+#
+# Usage: drun advanced/state-machine
+#
+# Demonstrates a simple state machine pattern
+### DOC
+
+set -euo pipefail
+
+# States
+STATE_INIT="init"
+STATE_RUNNING="running"
+STATE_PAUSED="paused"
+STATE_STOPPED="stopped"
+
+# Current state
+CURRENT_STATE="$STATE_INIT"
+
+# State transitions
+transition() {
+    local from="$1"
+    local to="$2"
+    
+    echo "Transitioning from $from to $to"
+    CURRENT_STATE="$to"
+    
+    # Execute state entry actions
+    case "$to" in
+        "$STATE_RUNNING")
+            echo "Starting process..."
+            ;;
+        "$STATE_PAUSED")
+            echo "Pausing process..."
+            ;;
+        "$STATE_STOPPED")
+            echo "Stopping process..."
+            ;;
+    esac
+}
+
+# State machine loop
+while true; do
+    echo "Current state: $CURRENT_STATE"
+    echo "Commands: start, pause, resume, stop, quit"
+    read -p "> " command
+    
+    case "$CURRENT_STATE" in
+        "$STATE_INIT")
+            case "$command" in
+                start)
+                    transition "$STATE_INIT" "$STATE_RUNNING"
+                    ;;
+                quit)
+                    break
+                    ;;
+                *)
+                    echo "Invalid command in INIT state"
+                    ;;
+            esac
+            ;;
+            
+        "$STATE_RUNNING")
+            case "$command" in
+                pause)
+                    transition "$STATE_RUNNING" "$STATE_PAUSED"
+                    ;;
+                stop)
+                    transition "$STATE_RUNNING" "$STATE_STOPPED"
+                    ;;
+                *)
+                    echo "Invalid command in RUNNING state"
+                    ;;
+            esac
+            ;;
+            
+        "$STATE_PAUSED")
+            case "$command" in
+                resume)
+                    transition "$STATE_PAUSED" "$STATE_RUNNING"
+                    ;;
+                stop)
+                    transition "$STATE_PAUSED" "$STATE_STOPPED"
+                    ;;
+                *)
+                    echo "Invalid command in PAUSED state"
+                    ;;
+            esac
+            ;;
+            
+        "$STATE_STOPPED")
+            case "$command" in
+                start)
+                    transition "$STATE_STOPPED" "$STATE_RUNNING"
+                    ;;
+                quit)
+                    break
+                    ;;
+                *)
+                    echo "Invalid command in STOPPED state"
+                    ;;
+            esac
+            ;;
+    esac
+done
+
+echo "State machine terminated"
 ```
 
 ---
 
-## Usage Instructions
+**Want more examples?** Check out:
+- [Git Examples](#git-automation) - Advanced Git automation
+- [Development Examples](#development-tools) - Development productivity scripts
+- [Team Examples](#team-examples) - Collaboration examples
 
-To use these examples:
-
-1. **Copy scripts to your DotRun installation:**
-   ```bash
-   # Copy to appropriate category directory
-   cp script.sh ~/.config/dotrun/bin/category/
-   chmod +x ~/.config/dotrun/bin/category/script.sh
-   ```
-
-2. **Run scripts:**
-   ```bash
-   drun git/branch-cleanup
-   drun project/new-project my-app react
-   drun docker/deploy-stack production
-   ```
-
-3. **View documentation:**
-   ```bash
-   drun help git/branch-cleanup
-   drun docs project/new-project
-   ```
-
-## Next Steps
-
-- Check out [Team Collaboration](Team-Collaboration) to share these scripts with your team
-- Visit [Best Practices](Best-Practices) for script development guidelines
-- See [Workflow Recipes](Workflow-Recipes) for complete workflow examples
+[← Back to README](../../README.md) | [Home](Home.md) | [Troubleshooting →](Troubleshooting.md) | [Top ↑](#script-examples)
