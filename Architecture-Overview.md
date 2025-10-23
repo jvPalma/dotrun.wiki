@@ -41,32 +41,48 @@ Developer C ──┘
 ## System Architecture
 
 ### Directory Structure
+
+**Tool Files** (`~/.local/share/dotrun/`):
+```bash
+~/.local/share/dotrun/
+├── dr                        # Main binary
+├── collections.conf          # Installed collections registry
+└── shell/                    # Shell-specific files
+    ├── bash/
+    ├── zsh/
+    └── fish/
 ```
+
+**User Content** (`~/.config/dotrun/`):
+```bash
 ~/.config/dotrun/
-├── drun                      # Main CLI executable
-├── bin/                      # Personal script storage
-│   ├── category1/           
-│   │   ├── script1.sh       # Executable scripts
-│   │   └── script2.sh       
-│   └── category2/           
-├── docs/                     # Script documentation
-│   ├── category1/           
-│   │   ├── script1.md       # Markdown documentation
-│   │   └── script2.md       
-│   └── category2/           
-├── collections/              # Imported team collections
-│   ├── team-tools/          # Collection from team repository
-│   ├── infra-tools/         # Infrastructure automation
-│   └── project-scripts/     # Project-specific tools
-├── helpers/                  # Shared utility libraries
-│   ├── pkg.sh              # Package validation utilities
-│   ├── log.sh              # Logging utilities
-│   └── colors.sh           # Terminal color utilities
-└── drun_completion.*        # Shell completion scripts
+├── collections/              # Persistent git clones of collections
+│   ├── <collection-name>/
+│   │   ├── .git/            # Full git repository
+│   │   ├── dotrun.collection.yml  # Collection metadata
+│   │   ├── scripts/         # Collection scripts
+│   │   ├── aliases/         # Collection aliases
+│   │   ├── helpers/         # Collection helpers
+│   │   └── configs/         # Collection configs
+│
+├── scripts/                  # Imported (copied) scripts
+├── aliases/                  # Imported (copied) aliases
+├── helpers/                  # Imported (copied) helpers
+├── configs/                  # Imported (copied) configs
+│
+└── .dr-hashes/              # SHA256 tracking for imported files
+    └── <resource-basename>.sha256  # Original hash for modification detection
+```
+
+**Collections Tracking Format** (`~/.local/share/dotrun/collections.conf`):
+```bash
+# Format: name|repository|version|last_sync_timestamp
+# Example:
+dotrun|https://github.com/jvPalma/dotrun.git|3.0.0|1729612800
 ```
 
 ### Script Resolution Path
-When you run `drun script-name`, DotRun searches in this order:
+When you run `dr script-name`, DotRun searches in this order:
 
 ```
 1. Personal Scripts
@@ -86,7 +102,7 @@ When you run `drun script-name`, DotRun searches in this order:
 
 ```mermaid
 graph TD
-    A[drun script-name] --> B{Script exists?}
+    A[dr script-name] --> B{Script exists?}
     B -->|No| C[Show error + suggestions]
     B -->|Yes| D[Check permissions]
     D -->|Denied| E[Show permission error]
@@ -98,7 +114,7 @@ graph TD
 
 ## Component Architecture
 
-### 1. Core CLI (`drun`)
+### 1. Core CLI (`dr`)
 The main executable handles:
 - Command parsing and routing
 - Script discovery and resolution
@@ -108,10 +124,10 @@ The main executable handles:
 **Key responsibilities:**
 ```bash
 # Command routing
-drun add script-name        → script_create()
-drun edit script-name       → script_edit()
-drun script-name           → script_execute()
-drun collections list      → collections_list()
+dr add script-name        → script_create()
+dr edit script-name       → script_edit()
+dr script-name           → script_execute()
+dr collections list      → collections_list()
 ```
 
 ### 2. Script Management System
@@ -135,7 +151,7 @@ Manages team collaboration through Git-based collections:
 ```
 Remote Repository → Local Import → Script Availability
        ↓                ↓              ↓
-   Git repo        ~/.config/      drun collection/
+   Git repo        ~/.config/      dr collection/
    with scripts    dotrun/         script-name
                    collections/
 ```
@@ -145,6 +161,48 @@ Remote Repository → Local Import → Script Availability
 - Version management with tags/branches
 - Dependency resolution between collections
 - Conflict resolution for script names
+
+#### Collection Storage Architecture
+
+**Copy-Based vs Symlink Architecture**
+
+DotRun v3.0.0 uses a copy-based model:
+
+**Behavior:**
+- Import copies files from the collection clone into `~/.config/dotrun/{scripts,aliases,helpers,configs}/`
+- SHA256 hashes are recorded under `~/.config/dotrun/.dr-hashes/` to detect local edits
+
+**Why Copy-Based:**
+- Users can safely edit imported files without touching the collection clone
+- Updates become deterministic: hash match ⇒ safe to replace; hash mismatch ⇒ present choices
+- Clear separation between collection repository and user workspace
+
+**Why Not Symlinks:**
+- Symlinks couple working state to the collection clone and complicate cross-platform behavior
+- Local edits can unintentionally change the underlying repo or be blocked by permissions
+- Harder to track which files have been customized
+
+**Hash Tracking Overview:**
+
+```bash
+# On import:
+cp "$source" "$dest"
+echo "$(sha256sum "$dest" | awk '{print $1}')" > "$DR_CONFIG/.dr-hashes/$(basename "$dest").sha256"
+
+# On update:
+stored="$(cat "$DR_CONFIG/.dr-hashes/$(basename "$dest").sha256")"
+current="$(sha256sum "$dest" | awk '{print $1}')"
+[[ "$stored" == "$current" ]] && echo "unmodified" || echo "modified"
+```
+
+**Hash Store:**
+- `.dr-hashes/` files are named after the destination file's basename
+- Hashes represent the last-imported content state used for change detection
+
+**Update Conflict Resolution:**
+- **Unmodified** (hash matches): update-in-place or skip, with optional diff preview
+- **Modified** (hash differs): choose keep, overwrite, diff, or backup+overwrite
+- **New** (in collection, not imported): import, view, or skip
 
 ### 4. Documentation System
 Integrates documentation at multiple levels:
@@ -177,7 +235,7 @@ Shell Features
 
 ### Script Creation Flow
 ```
-User: drun add category/script-name
+User: dr add category/script-name
   ↓
 1. Validate name and category
   ↓
@@ -192,26 +250,42 @@ User: drun add category/script-name
 6. Set executable permissions
 ```
 
-### Collection Import Flow
+### Collection Import Flow (v3.0.0)
+
 ```
-User: drun import repo.git collection-name
+User: dr -col add <repository-url>
   ↓
-1. Validate repository URL
+1. Resolve collection source
+   - Read from ~/.local/share/dotrun/collections.conf or user-specified repository
   ↓
-2. Clone to temporary location
+2. Sync collection clone
+   - Clone or fetch into ~/.config/dotrun/collections/<name>/
+   - Checkout requested version or default branch/tag
   ↓
-3. Validate collection structure
+3. Discover resources
+   - Identify files under scripts/, aliases/, helpers/, configs/ within the collection clone
   ↓
-4. Move to collections directory
+4. Import with hash registration
+   - Copy each selected resource into ~/.config/dotrun/<namespace>/
+   - Compute SHA256 of the destination file
+   - Write hash to ~/.config/dotrun/.dr-hashes/<basename>.sha256
   ↓
-5. Register collection metadata
+5. Record install/upgrade
+   - Update ~/.local/share/dotrun/collections.conf with:
+     name|repository|version|last_sync_timestamp
   ↓
-6. Update script index
+6. Post-import verification
+   - Validate resource visibility, permissions, and namespace collisions
 ```
+
+**Update Behavior:**
+- **Unmodified** (hash match): suggest update/diff/skip
+- **Modified** (hash mismatch): suggest keep/overwrite/diff/backup
+- **New** (in collection only): suggest import/view/skip
 
 ### Script Execution Flow
 ```
-User: drun script-name args...
+User: dr script-name args...
   ↓
 1. Parse command line arguments
   ↓
@@ -234,7 +308,7 @@ DotRun integrates with existing dotfile managers:
 **yadm Integration:**
 ```bash
 # Initialize yadm tracking
-drun yadm-init
+dr yadm-init
 
 # Result: ~/.config/dotrun becomes part of your dotfiles
 yadm add ~/.config/dotrun
@@ -248,7 +322,7 @@ chezmoi add ~/.config/dotrun
 
 # Template for team-specific scripts
 {{ if eq .team "frontend" }}
-drun import git@company.com/frontend-tools.git frontend
+dr import git@company.com/frontend-tools.git frontend
 {{ end }}
 ```
 
@@ -263,10 +337,10 @@ DotRun scripts integrate seamlessly with CI/CD pipelines:
     echo "$HOME/.local/bin" >> $GITHUB_PATH
 
 - name: Import project tools
-  run: drun import ${{ github.repository }}.git project
+  run: dr import ${{ github.repository }}.git project
 
 - name: Run deployment
-  run: drun project/deploy staging
+  run: dr project/deploy staging
 ```
 
 ### 3. Container Integration
@@ -328,27 +402,27 @@ Tab completion: ~100ms (full script enumeration)
 ### 1. Helper Libraries
 Shared utilities in `~/.config/dotrun/helpers/`:
 ```bash
-source "$DRUN_CONFIG/helpers/pkg.sh"    # Package validation
-source "$DRUN_CONFIG/helpers/log.sh"    # Logging utilities
-source "$DRUN_CONFIG/helpers/colors.sh" # Terminal colors
+source "$DR_CONFIG/helpers/pkg.sh"    # Package validation
+source "$DR_CONFIG/helpers/log.sh"    # Logging utilities
+source "$DR_CONFIG/helpers/colors.sh" # Terminal colors
 ```
 
 ### 2. Plugin Architecture
 While not formally plugins, scripts can extend DotRun:
 ```bash
 # Collection management scripts
-drun add collections/update-all
-drun add collections/validate-structure
+dr add collections/update-all
+dr add collections/validate-structure
 
 # Development workflow scripts  
-drun add dev/create-feature-branch
-drun add dev/run-pre-commit-checks
+dr add dev/create-feature-branch
+dr add dev/run-pre-commit-checks
 ```
 
 ### 3. Custom Commands
 Scripts can implement DotRun-like subcommands:
 ```bash
-# drun project deploy staging --verbose
+# dr project deploy staging --verbose
 # Implemented as: ~/.config/dotrun/bin/project.sh
 case "$1" in
     deploy) shift; deploy_command "$@" ;;

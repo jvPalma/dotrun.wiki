@@ -50,16 +50,16 @@ Package scripts for team sharing:
 
 ```bash
 # Create a collection from a category
-drun collection create git-tools --category git/
+dr collection create git-tools --category git/
 
 # Create from specific scripts
-drun collection create deploy-scripts \
+dr collection create deploy-scripts \
     deploy/staging \
     deploy/production \
     deploy/rollback
 
 # Create with documentation
-drun collection create dev-toolkit \
+dr collection create dev-toolkit \
     --category dev/ \
     --docs dev-toolkit.md
 ```
@@ -82,13 +82,13 @@ git-tools-collection/
 
 ```bash
 # Export to file
-drun collection export git-tools ~/shared/git-tools.tar.gz
+dr collection export git-tools ~/shared/git-tools.tar.gz
 
 # Export with dependencies
-drun collection export dev-tools ~/dev-tools.tar.gz --include-deps
+dr collection export dev-tools ~/dev-tools.tar.gz --include-deps
 
 # Export with metadata
-drun collection export deploy-kit ~/deploy-kit.tar.gz \
+dr collection export deploy-kit ~/deploy-kit.tar.gz \
     --author "Team Name" \
     --version "1.0.0"
 ```
@@ -97,29 +97,29 @@ drun collection export deploy-kit ~/deploy-kit.tar.gz \
 
 ```bash
 # Import a collection
-drun collection import ~/shared/git-tools.tar.gz
+dr collection import ~/shared/git-tools.tar.gz
 
 # Import with prefix (avoid conflicts)
-drun collection import ~/utils.tar.gz --prefix team-
+dr collection import ~/utils.tar.gz --prefix team-
 
 # Preview before importing
-drun collection import ~/new-tools.tar.gz --dry-run
+dr collection import ~/new-tools.tar.gz --dry-run
 ```
 
 ### Managing Collections
 
 ```bash
 # List installed collections
-drun collection list
+dr collection list
 
 # Show collection details
-drun collection info git-tools
+dr collection info git-tools
 
 # Update a collection
-drun collection update git-tools ~/git-tools-v2.tar.gz
+dr collection update git-tools ~/git-tools-v2.tar.gz
 
 # Remove a collection
-drun collection remove git-tools
+dr collection remove git-tools
 ```
 
 ## Sharing Strategies
@@ -147,14 +147,14 @@ Team installation script:
 # install-team.sh
 
 # Install DotRun if needed
-if ! command -v drun &> /dev/null; then
+if ! command -v dr &> /dev/null; then
     bash <(curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh)
 fi
 
 # Import team collections
 for collection in collections/*.tar.gz; do
     echo "Importing $(basename "$collection")..."
-    drun collection import "$collection"
+    dr collection import "$collection"
 done
 
 echo "Team scripts installed!"
@@ -275,7 +275,7 @@ Enforce documentation standards:
 git checkout -b review/new-deploy-script
 
 # Add script
-drun add deploy/new-feature
+dr add deploy/new-feature
 
 # Push for review
 git push origin review/new-deploy-script
@@ -293,13 +293,13 @@ When importing collections with conflicting names:
 
 ```bash
 # Option 1: Use prefix
-drun collection import tools.tar.gz --prefix external-
+dr collection import tools.tar.gz --prefix external-
 
 # Option 2: Skip conflicts
-drun collection import tools.tar.gz --skip-existing
+dr collection import tools.tar.gz --skip-existing
 
 # Option 3: Force overwrite (careful!)
-drun collection import tools.tar.gz --force
+dr collection import tools.tar.gz --force
 ```
 
 ### Merging Changes
@@ -311,7 +311,7 @@ Handle Git conflicts in scripts:
 git status
 
 # Edit conflicted script
-drun edit deploy/staging
+dr edit deploy/staging
 
 # Resolve and commit
 git add bin/deploy/staging
@@ -357,7 +357,7 @@ Establish testing standards:
 ./test/run-all-tests.sh
 
 # Include tests with collections
-drun collection create tools --include-tests
+dr collection create tools --include-tests
 ```
 
 ### 3. Security Guidelines
@@ -383,13 +383,13 @@ Maintain team documentation:
 
 ```bash
 # Create team guide
-drun doc create team-onboarding
+dr doc create team-onboarding
 
 # Document shared utilities
-drun doc create shared-libraries
+dr doc create shared-libraries
 
 # Keep changelog
-drun doc create changelog
+dr doc create changelog
 ```
 
 ## Next Steps

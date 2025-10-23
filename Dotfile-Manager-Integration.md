@@ -37,7 +37,7 @@ DotRun provides a built-in command for YADM integration:
 
 ```bash
 # One-command integration with existing yadm setup
-drun yadm-init
+dr yadm-init
 ```
 
 **What this command does:**
@@ -67,7 +67,7 @@ echo ".config/dotrun/collections/" >> ~/.yadm/gitignore
 yadm add ~/.yadm/gitignore
 
 # Step 5: Install DotRun binary
-# drun binary already available at ~/.local/bin/drun
+# dr binary already available at ~/.local/bin/dr
 
 # Step 6: Commit the integration
 yadm add .config/dotrun-framework
@@ -80,11 +80,11 @@ With YADM integration, your workflow becomes:
 
 ```bash
 # Create personal scripts (tracked by yadm)
-drun add git/my-branch-tool
-drun edit git/my-branch-tool
+dr add git/my-branch-tool
+dr edit git/my-branch-tool
 
 # Import team collections (not tracked by yadm)
-drun import https://github.com/team/scripts.git team-tools
+dr import https://github.com/team/scripts.git team-tools
 
 # Your personal scripts are automatically backed up with your dotfiles
 yadm status     # Shows your scripts as part of dotfiles
@@ -155,15 +155,15 @@ fi
 
 # Set up DotRun binary
 ln -sf "{{ .chezmoi.homeDir }}/.config/dotrun-framework/drun" \
-       "{{ .chezmoi.homeDir }}/.local/bin/drun"
+       "{{ .chezmoi.homeDir }}/.local/bin/dr"
 
 # Import team collections based on environment
 {{ if eq .work true }}
-drun import git@github.com:company/work-scripts.git work
+dr import git@github.com:company/work-scripts.git work
 {{ end }}
 
 {{ if eq .personal true }}
-drun import https://github.com/personal/utilities.git personal-utils
+dr import https://github.com/personal/utilities.git personal-utils
 {{ end }}
 ```
 
@@ -199,7 +199,7 @@ git submodule add https://github.com/jvPalma/dotrun.git config/dotrun-framework
 cat >> install.sh << 'EOF'
 # DotRun setup
 mkdir -p ~/.config/dotrun
-# drun binary already available at ~/.local/bin/drun
+# dr binary already available at ~/.local/bin/dr
 ln -sf ~/dotfiles/config/dotrun-framework/* ~/.config/dotrun/
 
 # Set up personal scripts directory
@@ -232,8 +232,8 @@ mkdir -p config/dotrun/{bin,docs,helpers}
 cat >> install.sh << 'EOF'
 # Install DotRun
 cp -r ~/dotfiles/tools/dotrun/* ~/.config/dotrun/
-chmod +x ~/.local/bin/drun
-# drun binary already available at ~/.local/bin/drun
+chmod +x ~/.local/bin/dr
+# dr binary already available at ~/.local/bin/dr
 
 # Set up personal scripts tracking
 ln -sf ~/dotfiles/config/dotrun/bin ~/.config/dotrun/bin
@@ -259,7 +259,7 @@ mkdir -p ~/dotfiles/dotrun/.config/dotrun
 # Set up DotRun framework
 cd ~/dotfiles/dotrun/.config/dotrun
 git clone https://github.com/jvPalma/dotrun.git framework
-# drun binary already available at ~/.local/bin/drun
+# dr binary already available at ~/.local/bin/dr
 
 # Create personal scripts directories
 mkdir -p {bin,docs,helpers}
@@ -285,7 +285,7 @@ stow dotrun
 │       └── .gitignore         # Ignore collections
 └── .local/
     └── bin/
-        └── drun -> ../../../.config/dotrun/framework/drun
+        └── dr -> ../../../.config/dotrun/framework/dr
 ```
 
 ## Ansible Integration
@@ -308,8 +308,8 @@ For infrastructure-as-code dotfile management:
 
     - name: Create DotRun binary symlink
       file:
-        src: "{{ ansible_env.HOME }}/.local/bin/drun"
-        dest: "{{ ansible_env.HOME }}/.local/bin/drun"
+        src: "{{ ansible_env.HOME }}/.local/bin/dr"
+        dest: "{{ ansible_env.HOME }}/.local/bin/dr"
         state: link
 
     - name: Create personal script directories
@@ -322,7 +322,7 @@ For infrastructure-as-code dotfile management:
         - helpers
 
     - name: Import team collections
-      command: "{{ ansible_env.HOME }}/.local/bin/drun import {{ item.url }} {{ item.name }}"
+      command: "{{ ansible_env.HOME }}/.local/bin/dr import {{ item.url }} {{ item.name }}"
       loop:
         - { name: "devops", url: "git@github.com:company/devops-scripts.git" }
         - { name: "frontend", url: "git@github.com:company/frontend-tools.git" }
@@ -369,7 +369,7 @@ RUN curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.s
 
 # Set up team collections
 USER developer
-RUN drun import https://github.com/company/dev-scripts.git team
+RUN dr import https://github.com/company/dev-scripts.git team
 
 # Copy personal scripts from host
 COPY --chown=developer:developer dotrun/bin/ /home/developer/.config/dotrun/bin/
@@ -389,7 +389,7 @@ services:
       - ./dotrun/docs:/home/developer/.config/dotrun/docs
       - dotrun-collections:/home/developer/.config/dotrun/collections
     environment:
-      - DRUN_CONFIG=/home/developer/.config/dotrun
+      - DR_CONFIG=/home/developer/.config/dotrun
 
 volumes:
   dotrun-collections:
@@ -403,12 +403,12 @@ For users with multiple development machines:
 
 ```bash
 # Machine 1: Export personal scripts
-drun export personal-tools ~/dotfiles/dotrun-personal.tar.gz
+dr export personal-tools ~/dotfiles/dotrun-personal.tar.gz
 
 # Machine 2: Import personal scripts
 cd ~/dotfiles
 tar -xzf dotrun-personal.tar.gz
-drun import ./dotrun-personal personal
+dr import ./dotrun-personal personal
 
 # Or use git for synchronization
 cd ~/.config/dotrun
@@ -432,15 +432,15 @@ mkdir -p ~/.config/dotrun/environments/{work,personal,lab}
 # Work environment setup
 cat > ~/.config/dotrun/environments/work/setup.sh << 'EOF'
 #!/bin/bash
-drun import git@company.github.com:team/scripts.git work
-drun import git@company.github.com:security/tools.git security
+dr import git@company.github.com:team/scripts.git work
+dr import git@company.github.com:security/tools.git security
 export WORK_ENV=true
 EOF
 
 # Personal environment setup  
 cat > ~/.config/dotrun/environments/personal/setup.sh << 'EOF'
 #!/bin/bash
-drun import https://github.com/personal/utilities.git personal
+dr import https://github.com/personal/utilities.git personal
 export PERSONAL_ENV=true
 EOF
 
@@ -459,21 +459,21 @@ mkdir -p ~/.config/dotrun/profiles/{developer,devops,manager}
 # Developer profile
 cat > ~/.config/dotrun/profiles/developer/.profile << 'EOF'
 # Development-focused collections
-drun import git@github.com:company/dev-tools.git dev
-drun import git@github.com:company/frontend-tools.git frontend
-drun import git@github.com:company/testing-tools.git test
+dr import git@github.com:company/dev-tools.git dev
+dr import git@github.com:company/frontend-tools.git frontend
+dr import git@github.com:company/testing-tools.git test
 EOF
 
 # DevOps profile
 cat > ~/.config/dotrun/profiles/devops/.profile << 'EOF'
 # Operations-focused collections
-drun import git@github.com:company/devops-scripts.git ops
-drun import git@github.com:company/monitoring-tools.git monitoring
-drun import git@github.com:company/deployment-scripts.git deploy
+dr import git@github.com:company/devops-scripts.git ops
+dr import git@github.com:company/monitoring-tools.git monitoring
+dr import git@github.com:company/deployment-scripts.git deploy
 EOF
 
 # Profile switching script
-cat > ~/.local/bin/drun-profile << 'EOF'
+cat > ~/.local/bin/dr-profile << 'EOF'
 #!/bin/bash
 PROFILE="${1:-developer}"
 PROFILE_DIR="$HOME/.config/dotrun/profiles/$PROFILE"
@@ -488,11 +488,11 @@ else
 fi
 EOF
 
-chmod +x ~/.local/bin/drun-profile
+chmod +x ~/.local/bin/dr-profile
 
 # Switch profiles
-drun-profile developer
-drun-profile devops
+dr-profile developer
+dr-profile devops
 ```
 
 ## Best Practices for Integration
@@ -531,8 +531,8 @@ drun-profile devops
 !.config/dotrun/bin/
 !.config/dotrun/docs/
 !.config/dotrun/helpers/
-# drun binary managed separately at ~/.local/bin/drun
-!.config/dotrun/drun_completion.*
+# dr binary managed separately at ~/.local/bin/dr
+!.config/dotrun/dr_completion.*
 ```
 
 ## Troubleshooting Integration
@@ -543,18 +543,18 @@ drun-profile devops
 
 ```bash
 # Check if symlinks are working
-ls -la ~/.local/bin/drun
+ls -la ~/.local/bin/dr
 ls -la ~/.config/dotrun
 
 # Recreate broken symlinks
-# drun binary already available at ~/.local/bin/drun
+# dr binary already available at ~/.local/bin/dr
 ```
 
 #### Permission Issues
 
 ```bash
 # Fix executable permissions
-chmod +x ~/.local/bin/drun
+chmod +x ~/.local/bin/dr
 find ~/.config/dotrun/bin -name "*.sh" -exec chmod +x {} \;
 ```
 

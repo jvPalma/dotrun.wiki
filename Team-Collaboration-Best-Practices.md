@@ -21,7 +21,7 @@ git push origin v1.0.0
 ```bash
 # Standard collection layout
 collection-repo/
-├── .drun-collection.yml      # Collection metadata
+├── dotrun.collection.yml      # Collection metadata
 ├── README.md                 # Usage and setup instructions
 ├── bin/                      # Executable scripts
 │   ├── category1/
@@ -35,7 +35,7 @@ collection-repo/
 
 ### Collection Metadata
 ```yaml
-# .drun-collection.yml
+# dotrun.collection.yml
 name: "team-tools"
 description: "Development team automation tools"
 author: "Development Team"
@@ -73,9 +73,9 @@ maintainers:
 
 ```bash
 # Initial essential scripts
-drun add team/setup-dev-environment
-drun add team/run-all-tests
-drun add team/deploy-staging
+dr add team/setup-dev-environment
+dr add team/run-all-tests
+dr add team/deploy-staging
 ```
 
 #### Phase 2: Expansion (Week 3-4)
@@ -85,9 +85,9 @@ drun add team/deploy-staging
 
 ```bash
 # Expand with team-specific needs
-drun add git/branch-cleanup
-drun add docker/cleanup-containers
-drun add monitoring/check-services
+dr add git/branch-cleanup
+dr add docker/cleanup-containers
+dr add monitoring/check-services
 ```
 
 #### Phase 3: Standardization (Week 5-8)
@@ -118,7 +118,7 @@ welcome_message() {
 }
 
 verify_dotrun_installation() {
-    if ! command -v drun >/dev/null 2>&1; then
+    if ! command -v dr >/dev/null 2>&1; then
         echo "📦 Installing DotRun..."
         curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
         
@@ -135,15 +135,15 @@ import_team_collections() {
     echo "📚 Importing team collections..."
     
     # Core team tools
-    drun import git@github.com:company/core-tools.git core
+    dr import git@github.com:company/core-tools.git core
     echo "✅ Imported core team tools"
     
     # Project-specific tools
-    drun import git@github.com:company/project-tools.git project
+    dr import git@github.com:company/project-tools.git project
     echo "✅ Imported project tools"
     
     # Development environment tools
-    drun import git@github.com:company/dev-tools.git dev
+    dr import git@github.com:company/dev-tools.git dev
     echo "✅ Imported development tools"
 }
 
@@ -152,19 +152,19 @@ demonstrate_key_scripts() {
     echo
     
     echo "1. Development environment setup:"
-    echo "   drun dev/setup-environment"
+    echo "   dr dev/setup-environment"
     echo
     
     echo "2. Run all tests:"
-    echo "   drun project/test-all"
+    echo "   dr project/test-all"
     echo
     
     echo "3. Deploy to staging:"
-    echo "   drun project/deploy-staging"
+    echo "   dr project/deploy-staging"
     echo
     
     echo "4. List all available scripts:"
-    echo "   drun -L"
+    echo "   dr -L"
     echo
 }
 
@@ -176,19 +176,19 @@ setup_shell_completion() {
     
     case "$shell_name" in
         bash)
-            if ! grep -q "drun_completion.bash" ~/.bashrc; then
-                echo 'source ~/.config/dotrun/drun_completion.bash' >> ~/.bashrc
+            if ! grep -q "dr_completion.bash" ~/.bashrc; then
+                echo 'source ~/.config/dotrun/dr_completion.bash' >> ~/.bashrc
                 echo "✅ Added bash completion"
             fi
             ;;
         zsh)
-            if ! grep -q "drun_completion.zsh" ~/.zshrc; then
-                echo 'source ~/.config/dotrun/drun_completion.zsh' >> ~/.zshrc
+            if ! grep -q "dr_completion.zsh" ~/.zshrc; then
+                echo 'source ~/.config/dotrun/dr_completion.zsh' >> ~/.zshrc
                 echo "✅ Added zsh completion"
             fi
             ;;
         fish)
-            cp ~/.config/dotrun/drun_completion.fish ~/.config/fish/completions/drun.fish
+            cp ~/.config/dotrun/dr_completion.fish ~/.config/fish/completions/dr.fish
             echo "✅ Added fish completion"
             ;;
     esac
@@ -213,9 +213,9 @@ show_team_conventions() {
     echo "   - Update documentation when changing scripts"
     echo
     echo "🚀 Common Scripts:"
-    echo "   - drun core/help-team        # Team help and resources"
-    echo "   - drun dev/start-project     # Start development environment"
-    echo "   - drun project/ci-local      # Run CI checks locally"
+    echo "   - dr core/help-team        # Team help and resources"
+    echo "   - dr dev/start-project     # Start development environment"
+    echo "   - dr project/ci-local      # Run CI checks locally"
     echo
 }
 
@@ -228,7 +228,7 @@ main() {
     show_team_conventions
     
     echo "🎊 Setup complete! Welcome to the team!"
-    echo "💡 Pro tip: Run 'drun core/help-team' for team-specific help"
+    echo "💡 Pro tip: Run 'dr core/help-team' for team-specific help"
     echo "🔄 Please restart your shell or run 'source ~/.bashrc' to enable completion"
 }
 
@@ -421,7 +421,7 @@ Updated by: $(git config user.name)
 Time: $(date)
 
 To update your local collection:
-drun collections update team-tools
+dr collections update team-tools
 
 Questions? Check #dev-tools or ask @devops-team"
     
@@ -457,15 +457,15 @@ main "$@"
 ```bash
 # Handle script naming conflicts
 # 1. Use namespacing by author
-drun add jsmith/deploy-tool    # Personal script
-drun add team/deploy-tool      # Team script
+dr add jsmith/deploy-tool    # Personal script
+dr add team/deploy-tool      # Team script
 
 # 2. Use descriptive prefixes
-drun add git/advanced-merge    # vs simple-merge
-drun add docker/build-multi    # vs build-simple
+dr add git/advanced-merge    # vs simple-merge
+dr add docker/build-multi    # vs build-simple
 
 # 3. Version in name if needed
-drun add utils/backup-v2       # When replacing old version
+dr add utils/backup-v2       # When replacing old version
 ```
 
 ### Script Conflicts
@@ -478,13 +478,13 @@ drun add utils/backup-v2       # When replacing old version
 ```bash
 # Different access levels for collections
 # 1. Personal collections (private)
-drun import git@github.com:user/personal.git personal
+dr import git@github.com:user/personal.git personal
 
 # 2. Team collections (team access)
-drun import git@github.com:team/tools.git team
+dr import git@github.com:team/tools.git team
 
 # 3. Organization collections (org-wide)
-drun import git@github.com:org/standards.git org
+dr import git@github.com:org/standards.git org
 ```
 
 ## Metrics and Improvement
@@ -510,11 +510,11 @@ log_usage() {
     fi
     
     # Local logging
-    echo "$timestamp,$user,$script_name" >> "$DRUN_CONFIG/usage.log"
+    echo "$timestamp,$user,$script_name" >> "$DR_CONFIG/usage.log"
 }
 
 generate_usage_report() {
-    local log_file="$DRUN_CONFIG/usage.log"
+    local log_file="$DR_CONFIG/usage.log"
     
     if [[ ! -f "$log_file" ]]; then
         echo "No usage data available"
@@ -540,7 +540,7 @@ main() {
             generate_usage_report
             ;;
         *)
-            echo "Usage: drun usage-tracker <log|report> [script-name]"
+            echo "Usage: dr usage-tracker <log|report> [script-name]"
             exit 1
             ;;
     esac

@@ -16,7 +16,7 @@ Implement intelligent caching to avoid expensive operations:
 ### DOC
 set -euo pipefail
 
-CACHE_DIR="$DRUN_CONFIG/cache"
+CACHE_DIR="$DR_CONFIG/cache"
 CACHE_TTL=3600  # 1 hour
 
 cache_key() {
@@ -64,7 +64,7 @@ main() {
             local query_params="$2"
             local key
             key=$(cache_key "$operation:$query_params")
-            cached_execution "$key" "drun database/expensive-query '$query_params'" 1800
+            cached_execution "$key" "dr database/expensive-query '$query_params'" 1800
             ;;
         build-dependencies)
             local key
@@ -72,7 +72,7 @@ main() {
             cached_execution "$key" "npm install" 86400
             ;;
         *)
-            echo "Usage: drun cached <expensive-query|build-dependencies> [params]"
+            echo "Usage: dr cached <expensive-query|build-dependencies> [params]"
             exit 1
             ;;
     esac
@@ -137,11 +137,11 @@ run_task() {
 
 main() {
     # Add tasks
-    add_task "Frontend Build" "drun frontend/build"
-    add_task "Backend Build" "drun backend/build"
-    add_task "Database Migration" "drun database/migrate"
-    add_task "Asset Processing" "drun assets/process"
-    add_task "Documentation" "drun docs/generate"
+    add_task "Frontend Build" "dr frontend/build"
+    add_task "Backend Build" "dr backend/build"
+    add_task "Database Migration" "dr database/migrate"
+    add_task "Asset Processing" "dr assets/process"
+    add_task "Documentation" "dr docs/generate"
     
     echo "📋 Running ${#TASKS[@]} tasks with max $MAX_PARALLEL parallel..."
     
@@ -245,7 +245,7 @@ main() {
             make -j"$parallelism"
             ;;
         *)
-            echo "Usage: drun resources <resource-check|adaptive-build> [args]"
+            echo "Usage: dr resources <resource-check|adaptive-build> [args]"
             exit 1
             ;;
     esac
@@ -274,7 +274,7 @@ Implement collection-level caching for faster operations:
 ### DOC
 set -euo pipefail
 
-COLLECTION_CACHE="$DRUN_CONFIG/cache/collections"
+COLLECTION_CACHE="$DR_CONFIG/cache/collections"
 
 should_update_collection() {
     local collection_name="$1"
@@ -308,7 +308,7 @@ main() {
     
     if should_update_collection "$collection_name"; then
         echo "🔄 Updating collection: $collection_name"
-        drun collections update "$collection_name"
+        dr collections update "$collection_name"
         update_collection_cache "$collection_name"
     else
         echo "✅ Collection $collection_name is up to date"
@@ -337,7 +337,7 @@ Monitor script execution performance:
 ### DOC
 set -euo pipefail
 
-PERF_LOG="$DRUN_CONFIG/performance.log"
+PERF_LOG="$DR_CONFIG/performance.log"
 
 measure_execution() {
     local script_name="$1"
@@ -347,7 +347,7 @@ measure_execution() {
     start_time=$(date +%s.%3N)
     
     # Execute the script
-    drun "$script_name" "$@"
+    dr "$script_name" "$@"
     local exit_code=$?
     
     local end_time
@@ -392,7 +392,7 @@ main() {
             analyze_performance
             ;;
         *)
-            echo "Usage: drun perf <measure|analyze> [script-name] [args...]"
+            echo "Usage: dr perf <measure|analyze> [script-name] [args...]"
             exit 1
             ;;
     esac

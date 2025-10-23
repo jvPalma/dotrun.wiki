@@ -33,7 +33,7 @@ curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | 
 
 #### 3. Create Migration Script
 ```bash
-drun add migration/import-existing-scripts
+dr add migration/import-existing-scripts
 ```
 
 Add this content:
@@ -65,15 +65,15 @@ import_scripts_from_directory() {
         echo "Importing: $script_name → $target_name"
         
         # Create target directory
-        mkdir -p "$(dirname "$DRUN_CONFIG/bin/$target_name.sh")"
+        mkdir -p "$(dirname "$DR_CONFIG/bin/$target_name.sh")"
         
         # Copy script
-        cp "$script_file" "$DRUN_CONFIG/bin/$target_name.sh"
-        chmod +x "$DRUN_CONFIG/bin/$target_name.sh"
+        cp "$script_file" "$DR_CONFIG/bin/$target_name.sh"
+        chmod +x "$DR_CONFIG/bin/$target_name.sh"
         
         # Add documentation template if missing
-        if ! grep -q "### DOC" "$DRUN_CONFIG/bin/$target_name.sh"; then
-            add_doc_template "$DRUN_CONFIG/bin/$target_name.sh" "$script_name"
+        if ! grep -q "### DOC" "$DR_CONFIG/bin/$target_name.sh"; then
+            add_doc_template "$DR_CONFIG/bin/$target_name.sh" "$script_name"
         fi
         
     done < <(find "$source_dir" -name "*.sh" -type f -executable -print0)
@@ -132,14 +132,14 @@ main() {
     
     echo "✅ Migration complete!"
     echo "📋 Imported scripts:"
-    drun -L | grep "imported/"
+    dr -L | grep "imported/"
     
     echo
     echo "📝 Next steps:"
-    echo "1. Review imported scripts: drun -L"
-    echo "2. Add proper documentation: drun edit:docs script-name"
-    echo "3. Test scripts: drun script-name"
-    echo "4. Organize into better categories: drun move old-name new-name"
+    echo "1. Review imported scripts: dr -L"
+    echo "2. Add proper documentation: dr edit:docs script-name"
+    echo "3. Test scripts: dr script-name"
+    echo "4. Organize into better categories: dr move old-name new-name"
 }
 
 main "$@"
@@ -148,25 +148,25 @@ main "$@"
 #### 4. Run Migration
 ```bash
 # Migrate from common directories
-drun migration/import-existing-scripts
+dr migration/import-existing-scripts
 
 # Migrate from custom directory
-drun migration/import-existing-scripts ~/my-custom-scripts custom-tools
+dr migration/import-existing-scripts ~/my-custom-scripts custom-tools
 ```
 
 #### 5. Clean Up and Organize
 ```bash
 # Review imported scripts
-drun -L | grep imported/
+dr -L | grep imported/
 
 # Reorganize into better categories
-drun move imported/deploy-prod deployment/production
-drun move imported/backup-db maintenance/database-backup
-drun move imported/git-cleanup git/branch-cleanup
+dr move imported/deploy-prod deployment/production
+dr move imported/backup-db maintenance/database-backup
+dr move imported/git-cleanup git/branch-cleanup
 
 # Add proper documentation
-drun edit:docs deployment/production
-drun edit:docs maintenance/database-backup
+dr edit:docs deployment/production
+dr edit:docs maintenance/database-backup
 ```
 
 ## From Make-based Workflows
@@ -196,10 +196,10 @@ install:
 #### 1. Convert Make Targets to Scripts
 ```bash
 # Create scripts for each make target
-drun add testing/run-all-tests
-drun add deployment/staging
-drun add maintenance/clean-build
-drun add development/install-dependencies
+dr add testing/run-all-tests
+dr add deployment/staging
+dr add maintenance/clean-build
+dr add development/install-dependencies
 ```
 
 #### 2. Preserve Makefile Integration
@@ -208,21 +208,21 @@ drun add development/install-dependencies
 .PHONY: test deploy clean install
 
 test:
-	drun testing/run-all-tests
+	dr testing/run-all-tests
 
 deploy:
-	drun deployment/staging
+	dr deployment/staging
 
 clean:
-	drun maintenance/clean-build
+	dr maintenance/clean-build
 
 install:
-	drun development/install-dependencies
+	dr development/install-dependencies
 ```
 
 #### 3. Migration Script for Make Targets
 ```bash
-drun add migration/convert-makefile
+dr add migration/convert-makefile
 ```
 
 ```bash
@@ -278,7 +278,7 @@ create_script_from_target() {
     local category="${3:-build}"
     
     local script_name="$category/$target_name"
-    local script_file="$DRUN_CONFIG/bin/$script_name.sh"
+    local script_file="$DR_CONFIG/bin/$script_name.sh"
     
     echo "Creating script: $script_name"
     
@@ -342,7 +342,7 @@ main() {
     
     echo "✅ Makefile conversion complete!"
     echo "📋 Created scripts:"
-    drun -L | grep build/
+    dr -L | grep build/
 }
 
 main "$@"
@@ -366,7 +366,7 @@ main "$@"
 
 ### Migration Script
 ```bash
-drun add migration/convert-npm-scripts
+dr add migration/convert-npm-scripts
 ```
 
 ```bash
@@ -401,7 +401,7 @@ create_npm_script() {
     local category="npm"
     
     local target_name="$category/$script_name"
-    local script_file="$DRUN_CONFIG/bin/$target_name.sh"
+    local script_file="$DR_CONFIG/bin/$target_name.sh"
     
     echo "Creating: $target_name"
     
@@ -448,12 +448,12 @@ main() {
     
     echo "✅ npm scripts conversion complete!"
     echo "📋 Created scripts:"
-    drun -L | grep npm/
+    dr -L | grep npm/
     
     echo
     echo "💡 You can now run:"
     while IFS=: read -r script_name _; do
-        echo "  drun npm/$script_name  (was: npm run $script_name)"
+        echo "  dr npm/$script_name  (was: npm run $script_name)"
     done <<< "$scripts_output"
 }
 
@@ -485,7 +485,7 @@ function backup() {
 
 #### 1. Extract Aliases and Functions
 ```bash
-drun add migration/convert-shell-aliases
+dr add migration/convert-shell-aliases
 ```
 
 ```bash
@@ -551,7 +551,7 @@ create_alias_script() {
     local alias_command="$2"
     
     local script_name="aliases/$alias_name"
-    local script_file="$DRUN_CONFIG/bin/$script_name.sh"
+    local script_file="$DR_CONFIG/bin/$script_name.sh"
     
     echo "Creating alias script: $script_name"
     
@@ -580,7 +580,7 @@ create_function_script() {
     local func_body="$2"
     
     local script_name="functions/$func_name"
-    local script_file="$DRUN_CONFIG/bin/$script_name.sh"
+    local script_file="$DR_CONFIG/bin/$script_name.sh"
     
     echo "Creating function script: $script_name"
     
@@ -608,7 +608,7 @@ main() {
     
     if [[ ! -f "$shell_config" ]]; then
         echo "❌ Shell config not found: $shell_config"
-        echo "💡 Try: drun migration/convert-shell-aliases ~/.zshrc"
+        echo "💡 Try: dr migration/convert-shell-aliases ~/.zshrc"
         exit 1
     fi
     
@@ -628,7 +628,7 @@ main() {
     
     echo "✅ Shell aliases and functions conversion complete!"
     echo "📋 Created scripts:"
-    drun -L | grep -E "(aliases/|functions/)"
+    dr -L | grep -E "(aliases/|functions/)"
 }
 
 main "$@"

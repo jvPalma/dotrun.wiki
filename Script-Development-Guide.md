@@ -19,21 +19,21 @@ This comprehensive guide covers creating, managing, and organizing scripts in Do
 
 ### Basic Script Creation
 
-The `drun add` command creates new scripts with proper structure and documentation templates:
+The `dr add` command creates new scripts with proper structure and documentation templates:
 
 ```bash
 # Create a simple script
-drun add myscript                    # Creates myscript.sh in bin/
+dr add myscript                    # Creates myscript.sh in bin/
 
 # Create organized scripts
-drun add git/mybranchtool           # Creates bin/git/mybranchtool.sh
-drun add deploy/staging             # Creates bin/deploy/staging.sh
-drun add utils/cleanup              # Creates bin/utils/cleanup.sh
+dr add git/mybranchtool           # Creates bin/git/mybranchtool.sh
+dr add deploy/staging             # Creates bin/deploy/staging.sh
+dr add utils/cleanup              # Creates bin/utils/cleanup.sh
 ```
 
 ### What Happens During Creation
 
-When you create a new script with `drun add`, DotRun automatically:
+When you create a new script with `dr add`, DotRun automatically:
 
 - ✅ **Creates script file** with executable permissions
 - ✅ **Adds documentation template** with `### DOC` sections
@@ -54,8 +54,8 @@ New scripts are created with this template:
 set -euo pipefail
 
 # Optional: Import DotRun helpers
-source "$DRUN_CONFIG/helpers/pkg.sh"
-source "$DRUN_CONFIG/helpers/git.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/git.sh"
 
 main() {
     echo "🚀 Running myscript..."
@@ -101,26 +101,26 @@ DotRun encourages organizing scripts by category or function:
 
 #### By Technology Stack
 ```bash
-drun add react/component-generator
-drun add node/api-tester
-drun add python/data-processor
-drun add go/service-builder
+dr add react/component-generator
+dr add node/api-tester
+dr add python/data-processor
+dr add go/service-builder
 ```
 
 #### By Workflow Stage
 ```bash
-drun add development/setup-env
-drun add testing/run-suite
-drun add staging/deploy
-drun add production/deploy
+dr add development/setup-env
+dr add testing/run-suite
+dr add staging/deploy
+dr add production/deploy
 ```
 
 #### By Team Function
 ```bash
-drun add frontend/build-assets
-drun add backend/migrate-db
-drun add devops/scale-cluster
-drun add qa/run-tests
+dr add frontend/build-assets
+dr add backend/migrate-db
+dr add devops/scale-cluster
+dr add qa/run-tests
 ```
 
 ---
@@ -133,9 +133,9 @@ DotRun provides powerful commands for reorganizing your scripts while maintainin
 
 All these commands work identically:
 ```bash
-drun move <source> <destination>    # Primary command
-drun rename <source> <destination>  # Alias for move
-drun mv <source> <destination>      # Short alias
+dr move <source> <destination>    # Primary command
+dr rename <source> <destination>  # Alias for move
+dr mv <source> <destination>      # Short alias
 ```
 
 ### Simple Renaming
@@ -144,9 +144,9 @@ Change a script's name while keeping it in the same location:
 
 ```bash
 # Rename script in current location
-drun move oldName newName
-drun rename deployScript betterDeployScript
-drun mv backupTool enhanced-backup
+dr move oldName newName
+dr rename deployScript betterDeployScript
+dr mv backupTool enhanced-backup
 ```
 
 **What happens:**
@@ -161,12 +161,12 @@ Organize scripts by moving them into category folders:
 
 ```bash
 # Move script to specific category
-drun move deployScript deployment/deploy
-drun move backupTool utils/backup
-drun move testRunner testing/run-suite
+dr move deployScript deployment/deploy
+dr move backupTool utils/backup
+dr move testRunner testing/run-suite
 
 # Create nested organization
-drun move gitTool git/advanced/branch-manager
+dr move gitTool git/advanced/branch-manager
 ```
 
 **What happens:**
@@ -181,12 +181,12 @@ Reorganize scripts across different categories:
 
 ```bash
 # Move from one category to another
-drun move git/oldTool docker/container-tool
-drun move utils/helper backend/api-helper
-drun move testing/legacy qa/regression-tests
+dr move git/oldTool docker/container-tool
+dr move utils/helper backend/api-helper
+dr move testing/legacy qa/regression-tests
 
 # Restructure deeply nested scripts
-drun move project/frontend/old-build frontend/build-optimized
+dr move project/frontend/old-build frontend/build-optimized
 ```
 
 **What happens:**
@@ -201,12 +201,12 @@ Change both the name and location in one command:
 
 ```bash
 # Rename and relocate
-drun move oldScript deployment/new-deploy-tool
-drun move helper utils/enhanced-helper
-drun move test-runner qa/comprehensive-tester
+dr move oldScript deployment/new-deploy-tool
+dr move helper utils/enhanced-helper
+dr move test-runner qa/comprehensive-tester
 
 # Complex reorganization
-drun move legacy/old-git-tool git/modern/branch-manager
+dr move legacy/old-git-tool git/modern/branch-manager
 ```
 
 **What happens:**
@@ -251,39 +251,39 @@ DotRun's move operation is comprehensive and updates:
 
 ```bash
 # Reorganize related scripts together
-drun move docker-build docker/build
-drun move docker-run docker/run
-drun move docker-clean docker/cleanup
+dr move docker-build docker/build
+dr move docker-run docker/run
+dr move docker-clean docker/cleanup
 
 # Migrate legacy scripts to new structure
-drun move legacy-deploy deployment/legacy
-drun move old-backup backup/legacy
-drun move test-old testing/legacy
+dr move legacy-deploy deployment/legacy
+dr move old-backup backup/legacy
+dr move test-old testing/legacy
 ```
 
 #### Project-Specific Organization
 
 ```bash
 # Organize by project phase
-drun move setup project/setup
-drun move build project/build
-drun move deploy project/deploy
-drun move cleanup project/cleanup
+dr move setup project/setup
+dr move build project/build
+dr move deploy project/deploy
+dr move cleanup project/cleanup
 
 # Create specialized workflows
-drun move generic-test project/testing/unit-tests
-drun move integration-test project/testing/integration
-drun move e2e-test project/testing/e2e
+dr move generic-test project/testing/unit-tests
+dr move integration-test project/testing/integration
+dr move e2e-test project/testing/e2e
 ```
 
 #### Team-Based Organization
 
 ```bash
 # Organize by team responsibility
-drun move api-deploy backend/deployment
-drun move ui-build frontend/build
-drun move db-migrate data/migration
-drun move monitor-setup devops/monitoring
+dr move api-deploy backend/deployment
+dr move ui-build frontend/build
+dr move db-migrate data/migration
+dr move monitor-setup devops/monitoring
 ```
 
 ---
@@ -303,9 +303,9 @@ Every script includes `### DOC` sections for inline help:
 # they have been integrated into the main branch.
 #
 # Examples:
-#   drun git/branch-cleanup          # Interactive mode
-#   drun git/branch-cleanup --auto   # Auto-remove merged branches
-#   drun git/branch-cleanup --dry-run # Show what would be removed
+#   dr git/branch-cleanup          # Interactive mode
+#   dr git/branch-cleanup --auto   # Auto-remove merged branches
+#   dr git/branch-cleanup --dry-run # Show what would be removed
 #
 # Safety features:
 # - Never removes current branch
@@ -321,11 +321,11 @@ Comprehensive documentation lives in corresponding markdown files:
 
 ```bash
 # Edit script documentation
-drun edit:docs git/branch-cleanup
+dr edit:docs git/branch-cleanup
 
 # View documentation
-drun help git/branch-cleanup        # Shows inline ### DOC sections
-drun docs git/branch-cleanup        # Shows full markdown documentation
+dr help git/branch-cleanup        # Shows inline ### DOC sections
+dr docs git/branch-cleanup        # Shows full markdown documentation
 ```
 
 ### Documentation Templates
@@ -340,7 +340,7 @@ Brief description of what the script does.
 ## Usage
 
 ```bash
-drun script-name [options] [arguments]
+dr script-name [options] [arguments]
 ```
 
 ## Options
@@ -352,10 +352,10 @@ drun script-name [options] [arguments]
 
 ```bash
 # Example 1: Basic usage
-drun script-name
+dr script-name
 
 # Example 2: With options
-drun script-name --option1 value
+dr script-name --option1 value
 ```
 
 ## Dependencies
@@ -403,8 +403,8 @@ main "$@"
 set -euo pipefail
 
 # Import DotRun helpers
-source "$DRUN_CONFIG/helpers/pkg.sh"
-source "$DRUN_CONFIG/helpers/git.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/git.sh"
 
 # Script configuration
 readonly SCRIPT_NAME="$(basename "${BASH_SOURCE[0]}" .sh)"
@@ -415,7 +415,7 @@ DEFAULT_OPTION="value"
 
 usage() {
     cat << EOF
-Usage: drun $SCRIPT_NAME [OPTIONS] [ARGUMENTS]
+Usage: dr $SCRIPT_NAME [OPTIONS] [ARGUMENTS]
 
 Description of what this script does.
 
@@ -425,9 +425,9 @@ OPTIONS:
     --option        Specify option value (default: $DEFAULT_OPTION)
 
 EXAMPLES:
-    drun $SCRIPT_NAME
-    drun $SCRIPT_NAME --option custom-value
-    drun $SCRIPT_NAME --verbose
+    dr $SCRIPT_NAME
+    dr $SCRIPT_NAME --option custom-value
+    dr $SCRIPT_NAME --verbose
 
 EOF
 }
@@ -500,8 +500,8 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/git.sh"
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/git.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 
 validatePkg git
 
@@ -574,7 +574,7 @@ fi
 
 #### Check Dependencies
 ```bash
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker kubectl
 ```
 
@@ -728,16 +728,16 @@ main() {
         
         case $choice in
             1)
-                drun deployment/deploy staging
+                dr deployment/deploy staging
                 ;;
             2)
-                drun deployment/deploy production
+                dr deployment/deploy production
                 ;;
             3)
-                drun deployment/rollback
+                dr deployment/rollback
                 ;;
             4)
-                drun deployment/status
+                dr deployment/status
                 ;;
             5)
                 echo "👋 Goodbye!"

@@ -22,7 +22,7 @@ Let's create and use your first DotRun script:
 
 ```bash
 # Create a new script called 'hello'
-drun add hello
+dr add hello
 
 # This opens your editor with a template. Add this content:
 #!/usr/bin/env bash
@@ -31,14 +31,14 @@ drun add hello
 #
 # A simple demonstration script for DotRun
 #
-# Usage: drun hello [name]
+# Usage: dr hello [name]
 #
 # Arguments:
 #   name - Optional name to greet (default: World)
 #
 # Examples:
-#   drun hello          # Outputs: Hello, World!
-#   drun hello Alice    # Outputs: Hello, Alice!
+#   dr hello          # Outputs: Hello, World!
+#   dr hello Alice    # Outputs: Hello, Alice!
 ### DOC
 
 name="${1:-World}"
@@ -49,11 +49,11 @@ echo "Hello, $name!"
 
 ```bash
 # Run with default
-drun hello
+dr hello
 # Output: Hello, World!
 
 # Run with argument
-drun hello DotRun
+dr hello DotRun
 # Output: Hello, DotRun!
 ```
 
@@ -61,7 +61,7 @@ drun hello DotRun
 
 ```bash
 # View the inline documentation
-drun help hello
+dr help hello
 
 # If you have glow installed, it renders as formatted markdown
 ```
@@ -70,34 +70,34 @@ drun help hello
 
 ### Script Execution
 ```bash
-drun <script>           # Run a script
-drun <script> [args]    # Run with arguments
-drun <category>/<script> # Run categorized script
+dr <script>           # Run a script
+dr <script> [args]    # Run with arguments
+dr <category>/<script> # Run categorized script
 ```
 
 ### Script Management
 ```bash
-drun add <name>         # Create new script
-drun edit <name>        # Edit existing script
-drun rm <name>          # Remove script
-drun mv <old> <new>     # Move/rename script
-drun cp <source> <dest> # Copy script
+dr add <name>         # Create new script
+dr edit <name>        # Edit existing script
+dr rm <name>          # Remove script
+dr mv <old> <new>     # Move/rename script
+dr cp <source> <dest> # Copy script
 ```
 
 ### Discovery & Help
 ```bash
-drun -l, --list         # List all scripts
-drun -L, --list-verbose # List with descriptions
-drun help <script>      # Show script documentation
-drun --version          # Show version
-drun --info             # Show installation info
+dr -l, --list         # List all scripts
+dr -L, --list-verbose # List with descriptions
+dr help <script>      # Show script documentation
+dr --version          # Show version
+dr --info             # Show installation info
 ```
 
 ## Script Management
 
 ### Creating Scripts
 
-When you create a script with `drun add`, you get:
+When you create a script with `dr add`, you get:
 - Executable permissions set automatically
 - Documentation template included
 - ShellCheck linting (if installed)
@@ -105,10 +105,10 @@ When you create a script with `drun add`, you get:
 
 ```bash
 # Create in a category
-drun add git/cleanup
+dr add git/cleanup
 
 # Create with custom template
-drun add deploy/prod --template=deploy
+dr add deploy/prod --template=deploy
 ```
 
 ### Organizing with Categories
@@ -117,26 +117,26 @@ Categories help organize related scripts:
 
 ```bash
 # Create categorized scripts
-drun add git/branch-cleanup
-drun add docker/cleanup
-drun add deploy/staging
+dr add git/branch-cleanup
+dr add docker/cleanup
+dr add deploy/staging
 
 # List scripts by category
-drun -l git/     # List only git scripts
-drun -L docker/  # Verbose list of docker scripts
+dr -l git/     # List only git scripts
+dr -L docker/  # Verbose list of docker scripts
 ```
 
 ### Moving and Copying
 
 ```bash
 # Move to a category
-drun mv cleanup git/cleanup
+dr mv cleanup git/cleanup
 
 # Rename within category
-drun mv git/cleanup git/branch-cleanup
+dr mv git/cleanup git/branch-cleanup
 
 # Copy for modification
-drun cp deploy/staging deploy/production
+dr cp deploy/staging deploy/production
 ```
 
 ## Documentation Features
@@ -152,15 +152,15 @@ Every script should include a `### DOC` section:
 #
 # Brief description of what this script does
 #
-# Usage: drun scriptname [options]
+# Usage: dr scriptname [options]
 #
 # Options:
 #   -h, --help    Show this help message
 #   -v, --verbose Enable verbose output
 #
 # Examples:
-#   drun scriptname
-#   drun scriptname --verbose
+#   dr scriptname
+#   dr scriptname --verbose
 #
 # Dependencies:
 #   - tool1: Description
@@ -176,13 +176,13 @@ Create comprehensive guides in `docs/`:
 
 ```bash
 # Create documentation
-drun doc create git-workflows
+dr doc create git-workflows
 
 # View documentation
-drun doc view git-workflows
+dr doc view git-workflows
 
 # List all documentation
-drun doc list
+dr doc list
 ```
 
 ## Working with Categories
@@ -273,11 +273,11 @@ fi
 DotRun provides these variables to scripts:
 
 ```bash
-DRUN_HOME       # DotRun workspace directory
-DRUN_BIN        # Scripts directory
-DRUN_DOCS       # Documentation directory
-DRUN_SCRIPT     # Current script name
-DRUN_CATEGORY   # Current script category (if any)
+DR_HOME       # DotRun workspace directory
+DR_BIN        # Scripts directory
+DR_DOCS       # Documentation directory
+DR_SCRIPT     # Current script name
+DR_CATEGORY   # Current script category (if any)
 ```
 
 ### Shared Libraries
@@ -302,13 +302,13 @@ Share script sets with your team:
 
 ```bash
 # Export a collection
-drun collection export git-tools ~/git-tools.tar.gz
+dr collection export git-tools ~/git-tools.tar.gz
 
 # Import a collection
-drun collection import ~/git-tools.tar.gz
+dr collection import ~/git-tools.tar.gz
 
 # List collections
-drun collection list
+dr collection list
 ```
 
 ## Next Steps

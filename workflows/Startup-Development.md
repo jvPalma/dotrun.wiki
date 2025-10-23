@@ -35,7 +35,7 @@ mkdir -p config/{environments,templates}
 mkdir -p scripts/{onboarding,ci}
 ```
 
-**Collection Metadata** (`.drun-collection.yml`):
+**Collection Metadata** (`dotrun.collection.yml`):
 ```yaml
 name: "startup-dev-tools"
 description: "Rapid development tools for startup teams"
@@ -225,7 +225,7 @@ EOF
     
     # Development scripts
     echo "🔧 Creating development scripts..."
-    drun development/create-dev-scripts
+    dr development/create-dev-scripts
     
     # VS Code configuration
     echo "💻 Setting up VS Code configuration..."
@@ -256,15 +256,15 @@ EOF
     echo "✅ Development environment setup complete!"
     echo ""
     echo "🚀 Next steps:"
-    echo "1. Run: drun development/start-all"
+    echo "1. Run: dr development/start-all"
     echo "2. Open http://localhost:3000 for frontend"
     echo "3. API available at http://localhost:3001"
     echo "4. Edit code in VS Code or your preferred editor"
     echo ""
     echo "💡 Useful commands:"
-    echo "  drun development/start-all     # Start all services"
-    echo "  drun testing/run-all          # Run all tests"
-    echo "  drun deployment/quick-deploy   # Deploy to staging"
+    echo "  dr development/start-all     # Start all services"
+    echo "  dr testing/run-all          # Run all tests"
+    echo "  dr deployment/quick-deploy   # Deploy to staging"
 }
 
 main "$@"
@@ -281,7 +281,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node
 
 main() {
@@ -383,11 +383,11 @@ main() {
   "version": "1.0.0",
   "description": "Startup project with DotRun automation",
   "scripts": {
-    "dev": "drun development/start-all",
-    "test": "drun testing/run-all",
-    "deploy:staging": "drun deployment/quick-deploy staging",
-    "deploy:production": "drun deployment/quick-deploy production",
-    "setup": "drun development/setup-everything"
+    "dev": "dr development/start-all",
+    "test": "dr testing/run-all",
+    "deploy:staging": "dr deployment/quick-deploy staging",
+    "deploy:production": "dr deployment/quick-deploy production",
+    "setup": "dr development/setup-everything"
   },
   "devDependencies": {
     "concurrently": "^7.6.0"
@@ -788,7 +788,7 @@ run_e2e_tests() {
     # Simple smoke test
     if command -v curl >/dev/null; then
         # Start services in background
-        drun development/start-all &
+        dr development/start-all &
         local services_pid=$!
         
         # Wait for services to start
@@ -980,7 +980,7 @@ main() {
         return 0
     else
         echo "⚠️  Found $issues issues"
-        echo "💡 Run: drun development/setup-everything"
+        echo "💡 Run: dr development/setup-everything"
         return 1
     fi
 }
@@ -994,40 +994,40 @@ main "$@"
 
 ```bash
 # One-command setup for new team members
-drun import git@github.com:startup/dev-tools.git startup
-drun startup/development/setup-everything
+dr import git@github.com:startup/dev-tools.git startup
+dr startup/development/setup-everything
 
 # Start development
-drun startup/development/start-all
+dr startup/development/start-all
 ```
 
 ### Daily Development Workflow
 
 ```bash
 # Start working
-drun startup/maintenance/system-check
-drun startup/development/start-all
+dr startup/maintenance/system-check
+dr startup/development/start-all
 
 # Before committing
-drun startup/testing/run-all
-drun startup/maintenance/cleanup
+dr startup/testing/run-all
+dr startup/maintenance/cleanup
 
 # Deploy when ready
-drun startup/deployment/quick-deploy staging
+dr startup/deployment/quick-deploy staging
 ```
 
 ### Production Deployment
 
 ```bash
 # Pre-deployment checks
-drun startup/testing/run-all
-drun startup/maintenance/system-check
+dr startup/testing/run-all
+dr startup/maintenance/system-check
 
 # Deploy to production
-drun startup/deployment/quick-deploy production heroku
+dr startup/deployment/quick-deploy production heroku
 
 # Monitor deployment
-drun startup/monitoring/check-health production
+dr startup/monitoring/check-health production
 ```
 
 ## Platform-Specific Configurations
@@ -1036,20 +1036,20 @@ drun startup/monitoring/check-health production
 
 ```bash
 # Complete Heroku setup
-drun startup/deployment/setup-environment heroku staging
-drun startup/deployment/setup-environment heroku production
+dr startup/deployment/setup-environment heroku staging
+dr startup/deployment/setup-environment heroku production
 
 # Deploy
-drun startup/deployment/quick-deploy staging heroku
-drun startup/deployment/quick-deploy production heroku
+dr startup/deployment/quick-deploy staging heroku
+dr startup/deployment/quick-deploy production heroku
 ```
 
 ### Vercel Setup
 
 ```bash
 # Vercel + serverless setup
-drun startup/deployment/setup-environment vercel staging
-drun startup/deployment/quick-deploy staging vercel
+dr startup/deployment/setup-environment vercel staging
+dr startup/deployment/quick-deploy staging vercel
 ```
 
 ---

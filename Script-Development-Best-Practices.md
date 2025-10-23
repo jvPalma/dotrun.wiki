@@ -14,14 +14,14 @@ Essential practices for creating maintainable, secure, and effective DotRun scri
 **Examples:**
 ```bash
 # Good naming
-drun add git/branch-cleanup
-drun add docker/build-image
-drun add deploy/staging-environment
+dr add git/branch-cleanup
+dr add docker/build-image
+dr add deploy/staging-environment
 
 # Avoid
-drun add script1
-drun add backup
-drun add thing
+dr add script1
+dr add backup
+dr add thing
 ```
 
 ### Category Organization
@@ -67,11 +67,11 @@ Every script should include:
 #!/usr/bin/env bash
 ### DOC
 # Brief description of what this script does
-# Usage: drun script-name [options] [arguments]
+# Usage: dr script-name [options] [arguments]
 # 
 # Examples:
-#   drun script-name
-#   drun script-name --verbose
+#   dr script-name
+#   dr script-name --verbose
 ### DOC
 set -euo pipefail
 
@@ -100,9 +100,9 @@ main "$@"
 # they have been integrated into the main branch.
 #
 # Usage:
-#   drun git/branch-cleanup          # Interactive mode
-#   drun git/branch-cleanup --auto   # Auto-remove merged branches
-#   drun git/branch-cleanup --dry-run # Show what would be removed
+#   dr git/branch-cleanup          # Interactive mode
+#   dr git/branch-cleanup --auto   # Auto-remove merged branches
+#   dr git/branch-cleanup --dry-run # Show what would be removed
 #
 # Requirements: git
 # Safety: Never removes current branch or main/master
@@ -131,7 +131,7 @@ set -uo pipefail   # Allow errors but catch undefined vars and pipe failures
 ```bash
 # Check required parameters
 if [[ -z "${1:-}" ]]; then
-    echo "❌ Usage: drun script-name <required-param>"
+    echo "❌ Usage: dr script-name <required-param>"
     exit 1
 fi
 
@@ -151,7 +151,7 @@ fi
 ### Check Dependencies
 ```bash
 # Using DotRun helpers
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker kubectl
 
 # Manual checking

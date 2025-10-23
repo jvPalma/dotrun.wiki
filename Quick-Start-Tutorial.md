@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | 
 
 **What this does:**
 - Downloads DotRun to `~/.config/dotrun`
-- Installs the `drun` command to your PATH
+- Installs the `dr` command to your PATH
 - Sets up shell completion
 - Creates initial directory structure
 
@@ -28,18 +28,18 @@ curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | 
 
 ```bash
 # Check version
-drun --version
+dr --version
 
 # List available example scripts
-drun -l
+dr -l
 
 # Get help
-drun --help
+dr --help
 ```
 
 **Expected output:**
 ```
-DotRun v2.0.0
+DotRun v3.0.0
 Available scripts:
   ai/gpt
   git/branchCleanup
@@ -64,7 +64,7 @@ echo 'export EDITOR="code"' >> ~/.bashrc
 
 ```bash
 # Create your first script
-drun add hello
+dr add hello
 ```
 
 This opens your editor with a template. Replace the content with:
@@ -73,7 +73,7 @@ This opens your editor with a template. Replace the content with:
 #!/usr/bin/env bash
 ### DOC
 # A friendly greeting script
-# Usage: drun hello [name]
+# Usage: dr hello [name]
 ### DOC
 set -euo pipefail
 
@@ -92,10 +92,10 @@ Save and exit your editor.
 
 ```bash
 # Run without arguments
-drun hello
+dr hello
 
 # Run with a name
-drun hello "Developer"
+dr hello "Developer"
 ```
 
 **Expected output:**
@@ -108,10 +108,10 @@ drun hello "Developer"
 
 ```bash
 # Show inline documentation
-drun help hello
+dr help hello
 
 # Edit full documentation
-drun edit:docs hello
+dr edit:docs hello
 ```
 
 ## Step 3: Organize Your Scripts (2 minutes)
@@ -120,9 +120,9 @@ drun edit:docs hello
 
 ```bash
 # Create scripts in categories
-drun add git/quick-status
-drun add docker/cleanup
-drun add utils/backup-home
+dr add git/quick-status
+dr add docker/cleanup
+dr add utils/backup-home
 ```
 
 ### Add Useful Content
@@ -131,7 +131,7 @@ Let's make the git script actually useful:
 
 ```bash
 # Edit the git status script
-drun edit git/quick-status
+dr edit git/quick-status
 ```
 
 Add this content:
@@ -173,17 +173,17 @@ main "$@"
 ```bash
 # Run from any git repository
 cd ~/projects/some-repo
-drun git/quick-status
+dr git/quick-status
 ```
 
 ### List Your Scripts
 
 ```bash
 # Simple list
-drun -l
+dr -l
 
 # Detailed list with descriptions
-drun -L
+dr -L
 ```
 
 ## Step 4: Team Collaboration (3 minutes)
@@ -192,13 +192,13 @@ drun -L
 
 ```bash
 # Import DotRun's example collection
-drun import https://github.com/jvPalma/dotrun.git examples
+dr import https://github.com/jvPalma/dotrun.git examples
 
 # List all collections
-drun collections list
+dr collections list
 
 # Use a script from the collection
-drun examples/git/branchCleanup
+dr examples/git/branchCleanup
 ```
 
 ### Create Your Own Collection
@@ -213,7 +213,7 @@ git init
 git remote add origin git@github.com:yourteam/scripts.git
 
 # Export your personal scripts to share
-drun export ~/.config/dotrun/bin ./shared-scripts
+dr export ~/.config/dotrun/bin ./shared-scripts
 
 # Commit and push
 git add .
@@ -226,7 +226,7 @@ git push -u origin main
 Team members can now import your collection:
 
 ```bash
-drun import git@github.com:yourteam/scripts.git team-tools
+dr import git@github.com:yourteam/scripts.git team-tools
 ```
 
 ## Step 5: Advanced Features (Optional)
@@ -235,13 +235,13 @@ drun import git@github.com:yourteam/scripts.git team-tools
 
 ```bash
 # Rename a script (preserves documentation)
-drun move hello utils/greeting
+dr move hello utils/greeting
 
 # Reorganize scripts
-drun move git/quick-status git/status-enhanced
+dr move git/quick-status git/status-enhanced
 
 # Run the moved script
-drun utils/greeting "Team"
+dr utils/greeting "Team"
 ```
 
 ### Set Up Shell Completion
@@ -250,13 +250,13 @@ If completion wasn't set up automatically:
 
 ```bash
 # For Bash - add to ~/.bashrc
-echo 'source ~/.config/dotrun/drun_completion.bash' >> ~/.bashrc
+echo 'source ~/.config/dotrun/dr_completion.bash' >> ~/.bashrc
 
 # For Zsh - add to ~/.zshrc  
-echo 'source ~/.config/dotrun/drun_completion.zsh' >> ~/.zshrc
+echo 'source ~/.config/dotrun/dr_completion.zsh' >> ~/.zshrc
 
 # For Fish
-cp ~/.config/dotrun/drun_completion.fish ~/.config/fish/completions/drun.fish
+cp ~/.config/dotrun/dr_completion.fish ~/.config/fish/completions/dr.fish
 
 # Reload your shell
 source ~/.bashrc  # or exec $SHELL
@@ -265,22 +265,22 @@ source ~/.bashrc  # or exec $SHELL
 Test completion:
 
 ```bash
-drun <TAB><TAB>          # Shows available scripts
-drun git/<TAB><TAB>      # Shows git category scripts
-drun edit <TAB><TAB>     # Shows scripts to edit
+dr <TAB><TAB>          # Shows available scripts
+dr git/<TAB><TAB>      # Shows git category scripts
+dr edit <TAB><TAB>     # Shows scripts to edit
 ```
 
 ### Documentation Workflow
 
 ```bash
 # View script help
-drun help utils/greeting
+dr help utils/greeting
 
 # Edit comprehensive documentation
-drun edit:docs utils/greeting
+dr edit:docs utils/greeting
 
 # View formatted documentation (if glow is installed)
-drun docs utils/greeting
+dr docs utils/greeting
 ```
 
 ## Next Steps
@@ -289,15 +289,15 @@ drun docs utils/greeting
 
 1. **Create Daily Workflow Scripts**:
    ```bash
-   drun add dev/start-project
-   drun add deploy/staging
-   drun add testing/run-all
+   dr add dev/start-project
+   dr add deploy/staging
+   dr add testing/run-all
    ```
 
 2. **Integrate with Your Dotfiles**:
    ```bash
    # If using yadm
-   drun yadm-init
+   dr yadm-init
    
    # Manual integration
    ln -s ~/.config/dotrun ~/dotfiles/dotrun
@@ -305,9 +305,9 @@ drun docs utils/greeting
 
 3. **Explore Examples**:
    ```bash
-   drun -L                          # See all available scripts
-   drun examples/ai/gpt .           # AI code analysis
-   drun examples/git/branchCleanup  # Git branch cleanup
+   dr -L                          # See all available scripts
+   dr examples/ai/gpt .           # AI code analysis
+   dr examples/git/branchCleanup  # Git branch cleanup
    ```
 
 ### For Teams
@@ -329,7 +329,7 @@ drun docs utils/greeting
 
 ## Common Issues & Solutions
 
-### `drun: command not found`
+### `dr: command not found`
 
 **Solution**: Ensure `~/.local/bin` is in your PATH:
 ```bash
@@ -355,7 +355,7 @@ export EDITOR="nano"  # or your preferred editor
 
 **Solution**: Restart your shell or source the completion:
 ```bash
-source ~/.config/dotrun/drun_completion.bash
+source ~/.config/dotrun/dr_completion.bash
 # or exec $SHELL
 ```
 

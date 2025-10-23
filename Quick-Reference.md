@@ -5,53 +5,53 @@
 
 ### Script Execution
 ```bash
-drun script-name [args...]      # Run a script
-drun category/script-name       # Run categorized script
-drun collection/script-name     # Run script from collection
+dr script-name [args...]      # Run a script
+dr category/script-name       # Run categorized script
+dr collection/script-name     # Run script from collection
 ```
 
 ### Script Management
 ```bash
-drun add script-name            # Create new script
-drun add category/script-name   # Create script in category
-drun edit script-name           # Edit existing script
-drun edit:docs script-name      # Edit script documentation
-drun move old-name new-name     # Move/rename script (preserves docs)
-drun copy source target         # Copy script to new location
-drun remove script-name         # Delete script (with confirmation)
+dr add script-name            # Create new script
+dr add category/script-name   # Create script in category
+dr edit script-name           # Edit existing script
+dr edit:docs script-name      # Edit script documentation
+dr move old-name new-name     # Move/rename script (preserves docs)
+dr copy source target         # Copy script to new location
+dr remove script-name         # Delete script (with confirmation)
 ```
 
 ### Information & Discovery
 ```bash
-drun -l                         # List script names
-drun -L                         # List scripts with descriptions
-drun help script-name           # Show script help
-drun docs script-name           # Show formatted documentation
-drun which script-name          # Show script file path
+dr -l                         # List script names
+dr -L                         # List scripts with descriptions
+dr help script-name           # Show script help
+dr docs script-name           # Show formatted documentation
+dr which script-name          # Show script file path
 ```
 
 ## Collection Management
 
 ### Basic Collection Operations
 ```bash
-drun import <repo-url> <name>   # Import collection from Git
-drun collections list           # List all collections
-drun collections info <name>    # Show collection details
-drun collections update <name>  # Update specific collection
-drun collections update-all     # Update all collections
-drun collections remove <name>  # Remove collection
+dr import <repo-url> <name>   # Import collection from Git
+dr collections list           # List all collections
+dr collections info <name>    # Show collection details
+dr collections update <name>  # Update specific collection
+dr collections update-all     # Update all collections
+dr collections remove <name>  # Remove collection
 ```
 
 ### Collection Examples
 ```bash
 # Import from GitHub
-drun import https://github.com/user/scripts.git team-tools
+dr import https://github.com/user/scripts.git team-tools
 
 # Import from private repository
-drun import git@github.com:company/tools.git company
+dr import git@github.com:company/tools.git company
 
 # Import specific branch/tag
-drun import -b development https://github.com/user/scripts.git dev-tools
+dr import -b development https://github.com/user/scripts.git dev-tools
 ```
 
 ## File Locations
@@ -59,7 +59,7 @@ drun import -b development https://github.com/user/scripts.git dev-tools
 ### Directory Structure
 ```bash
 ~/.config/dotrun/
-├── drun                        # Main executable
+├── dr                        # Main executable
 ├── bin/                        # Personal scripts
 │   ├── category1/
 │   ├── category2/
@@ -67,13 +67,13 @@ drun import -b development https://github.com/user/scripts.git dev-tools
 ├── docs/                       # Script documentation
 ├── collections/                # Imported collections
 ├── helpers/                    # Utility libraries
-└── drun_completion.*           # Shell completions
+└── dr_completion.*           # Shell completions
 ```
 
 ### Important Files
 ```bash
-~/.config/dotrun/drun                    # Main DotRun executable
-~/.local/bin/drun                        # Symlink to main executable
+~/.config/dotrun/dr                    # Main DotRun executable
+~/.local/bin/dr                        # Symlink to main executable
 ~/.config/dotrun/bin/script.sh           # Personal script
 ~/.config/dotrun/docs/script.md          # Script documentation
 ~/.config/dotrun/collections/name/       # Collection directory
@@ -86,11 +86,11 @@ drun import -b development https://github.com/user/scripts.git dev-tools
 #!/usr/bin/env bash
 ### DOC
 # Brief description of what this script does
-# Usage: drun script-name [options] [arguments]
+# Usage: dr script-name [options] [arguments]
 # 
 # Examples:
-#   drun script-name
-#   drun script-name --verbose file.txt
+#   dr script-name
+#   dr script-name --verbose file.txt
 #
 # Requirements: git, docker
 ### DOC
@@ -124,7 +124,7 @@ main() {
 
 show_help() {
     cat << EOF
-Usage: drun script-name [options] [arguments]
+Usage: dr script-name [options] [arguments]
 
 Description goes here.
 
@@ -133,8 +133,8 @@ Options:
     -h, --help       Show this help
 
 Examples:
-    drun script-name
-    drun script-name --verbose file.txt
+    dr script-name
+    dr script-name --verbose file.txt
 EOF
 }
 
@@ -162,7 +162,7 @@ error() {
 ### Dependency Checking
 ```bash
 # Using DotRun helper
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker kubectl
 
 # Manual checking
@@ -176,7 +176,7 @@ check_deps() {
 ### Input Validation
 ```bash
 # Required parameter
-[[ -z "${1:-}" ]] && error "Usage: drun script-name <required-param>"
+[[ -z "${1:-}" ]] && error "Usage: dr script-name <required-param>"
 
 # File/directory existence
 [[ -f "$config_file" ]] || error "Config file not found: $config_file"
@@ -207,8 +207,8 @@ fi
 
 ### DotRun Variables
 ```bash
-$DRUN_CONFIG                    # DotRun config directory (~/.config/dotrun)
-$DRUN_VERSION                   # DotRun version
+$DR_CONFIG                    # DotRun config directory (~/.config/dotrun)
+$DR_VERSION                   # DotRun version
 $EDITOR                         # Editor for script editing
 ```
 
@@ -231,20 +231,20 @@ DEBUG="${DEBUG:-false}"
 
 ### Tab Completion
 ```bash
-drun <TAB>                      # List all available scripts
-drun git/<TAB>                  # List scripts in git category
-drun edit <TAB>                 # List scripts to edit
-drun help <TAB>                 # List scripts with help
+dr <TAB>                      # List all available scripts
+dr git/<TAB>                  # List scripts in git category
+dr edit <TAB>                 # List scripts to edit
+dr help <TAB>                 # List scripts with help
 ```
 
 ### Shell Integration
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
-source ~/.config/dotrun/drun_completion.bash  # Bash
-source ~/.config/dotrun/drun_completion.zsh   # Zsh
+source ~/.config/dotrun/dr_completion.bash  # Bash
+source ~/.config/dotrun/dr_completion.zsh   # Zsh
 
 # Fish completion
-cp ~/.config/dotrun/drun_completion.fish ~/.config/fish/completions/drun.fish
+cp ~/.config/dotrun/dr_completion.fish ~/.config/fish/completions/dr.fish
 ```
 
 ## Integration Examples
@@ -253,7 +253,7 @@ cp ~/.config/dotrun/drun_completion.fish ~/.config/fish/completions/drun.fish
 ```bash
 # .git/hooks/pre-commit
 #!/usr/bin/env bash
-drun validation/pre-commit-checks
+dr validation/pre-commit-checks
 ```
 
 ### CI/CD Integration
@@ -262,7 +262,7 @@ drun validation/pre-commit-checks
 - name: Setup DotRun
   run: curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
 - name: Run tests
-  run: drun project/test-all
+  run: dr project/test-all
 ```
 
 ### Docker
@@ -274,7 +274,7 @@ docker run -v ~/.config/dotrun:/dotrun:ro ubuntu /dotrun/bin/script.sh
 ### Cron Jobs
 ```bash
 # Add to crontab
-0 2 * * * /home/user/.local/bin/drun maintenance/daily-backup
+0 2 * * * /home/user/.local/bin/dr maintenance/daily-backup
 ```
 
 ## Troubleshooting Quick Fixes
@@ -288,7 +288,7 @@ export PATH="$PATH:~/.local/bin"
 chmod +x ~/.config/dotrun/bin/script.sh
 
 # Completion not working
-source ~/.config/dotrun/drun_completion.bash
+source ~/.config/dotrun/dr_completion.bash
 
 # Update DotRun
 curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
@@ -297,8 +297,8 @@ curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | 
 ### Debug Mode
 ```bash
 # Enable bash debugging
-export DRUN_DEBUG=1
-drun script-name
+export DR_DEBUG=1
+dr script-name
 
 # Or in script
 set -x  # Enable debugging

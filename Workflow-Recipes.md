@@ -55,7 +55,7 @@ bin/
 ### Team Collaboration
 Standard collaboration patterns used across workflows:
 
-1. **Collection Import**: `drun import <repo> <name>`
+1. **Collection Import**: `dr import <repo> <name>`
 2. **Daily Workflow**: Documented command sequences
 3. **Code Review**: Automated validation scripts
 4. **Documentation**: Comprehensive inline and markdown docs
@@ -76,7 +76,7 @@ Select the workflow that best matches your team size, technology stack, and deve
 Each workflow provides a Git repository you can import:
 
 ```bash
-drun import <workflow-repo-url> <collection-name>
+dr import <workflow-repo-url> <collection-name>
 ```
 
 ### 3. Customize for Your Team
@@ -100,18 +100,18 @@ Large organizations often use multiple workflows:
 
 ```bash
 # Shared infrastructure
-drun import git@company.com/infrastructure.git infra
+dr import git@company.com/infrastructure.git infra
 
 # Team-specific workflows
-drun import git@company.com/frontend-tools.git frontend
-drun import git@company.com/backend-tools.git backend
-drun import git@company.com/data-tools.git data
-drun import git@company.com/qa-tools.git qa
+dr import git@company.com/frontend-tools.git frontend
+dr import git@company.com/backend-tools.git backend
+dr import git@company.com/data-tools.git data
+dr import git@company.com/qa-tools.git qa
 
 # Cross-team collaboration
-drun infra/setup-environment team-a
-drun frontend/deploy-staging
-drun qa/test-environment staging
+dr infra/setup-environment team-a
+dr frontend/deploy-staging
+dr qa/test-environment staging
 ```
 
 ### Workflow Evolution

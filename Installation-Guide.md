@@ -45,7 +45,7 @@ bash <(wget -qO- https://raw.githubusercontent.com/jvPalma/dotrun/master/install
 ```
 
 The installer will:
-1. Download the `drun` script to `~/.local/bin/`
+1. Download the `dr` script to `~/.local/bin/`
 2. Create the workspace directory at `~/.config/dotrun/`
 3. Initialize a Git repository for version control
 4. Set up shell completions for your current shell
@@ -59,9 +59,9 @@ If you prefer manual installation:
 # 1. Create directories
 mkdir -p ~/.local/bin ~/.config/dotrun/{bin,docs,templates,collections}
 
-# 2. Download the drun script
-curl -o ~/.local/bin/drun https://raw.githubusercontent.com/jvPalma/dotrun/master/drun
-chmod +x ~/.local/bin/drun
+# 2. Download the dr script
+curl -o ~/.local/bin/dr https://raw.githubusercontent.com/jvPalma/dotrun/master/dr
+chmod +x ~/.local/bin/dr
 
 # 3. Initialize Git repository
 cd ~/.config/dotrun && git init
@@ -113,18 +113,18 @@ After installation, verify everything is working:
 
 ```bash
 # Check version
-drun --version
+dr --version
 
 # List available scripts (should be empty initially)
-drun -l
+dr -l
 
 # Check installation paths
-drun --info
+dr --info
 
 # Test creating a script
-drun add test
-drun test
-drun rm test
+dr add test
+dr test
+dr rm test
 ```
 
 ## Customization
@@ -134,7 +134,7 @@ drun rm test
 To install DotRun in a custom location:
 
 ```bash
-DRUN_PREFIX=/custom/path ./install.sh
+DR_PREFIX=/custom/path ./install.sh
 ```
 
 ### Environment Variables
@@ -143,13 +143,13 @@ You can customize DotRun behavior with these environment variables:
 
 ```bash
 # Custom workspace directory (default: ~/.config/dotrun)
-export DRUN_HOME=/path/to/workspace
+export DR_HOME=/path/to/workspace
 
 # Default editor for script editing
 export EDITOR=vim
 
 # Disable automatic linting
-export DRUN_NO_LINT=1
+export DR_NO_LINT=1
 ```
 
 ## Troubleshooting
@@ -161,7 +161,7 @@ export DRUN_NO_LINT=1
 - Reload your shell configuration: `source ~/.bashrc` (or equivalent)
 
 **Permission denied**
-- Make sure the drun script is executable: `chmod +x ~/.local/bin/drun`
+- Make sure the dr script is executable: `chmod +x ~/.local/bin/dr`
 
 **Git not initialized**
 - Run `cd ~/.config/dotrun && git init`

@@ -35,7 +35,7 @@ mkdir -p config/{environments,models,data-sources}
 mkdir -p notebooks/templates
 ```
 
-**Collection Metadata** (`.drun-collection.yml`):
+**Collection Metadata** (`dotrun.collection.yml`):
 ```yaml
 name: "datascience-tools"
 description: "Data science and ML engineering workflow tools"
@@ -198,7 +198,7 @@ main() {
     else
         echo ""
         echo "⚠️  $failed packages missing or broken"
-        echo "💡 Run: drun ds/environment/setup-ml-env"
+        echo "💡 Run: dr ds/environment/setup-ml-env"
         return 1
     fi
 }
@@ -219,7 +219,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg python
 
 download_kaggle_dataset() {
@@ -265,11 +265,11 @@ main() {
             python scripts/generate_sample_data.py --type "$source_identifier" --output "$target_dir"
             ;;
         *)
-            echo "Usage: drun data/fetch-dataset <kaggle|url|sample> <identifier> [target-dir]"
+            echo "Usage: dr data/fetch-dataset <kaggle|url|sample> <identifier> [target-dir]"
             echo "Examples:"
-            echo "  drun data/fetch-dataset kaggle titanic data/raw"
-            echo "  drun data/fetch-dataset url https://example.com/data.csv data/raw"
-            echo "  drun data/fetch-dataset sample classification data/raw"
+            echo "  dr data/fetch-dataset kaggle titanic data/raw"
+            echo "  dr data/fetch-dataset url https://example.com/data.csv data/raw"
+            echo "  dr data/fetch-dataset sample classification data/raw"
             exit 1
             ;;
     esac
@@ -341,7 +341,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg python
 
 main() {
@@ -390,7 +390,7 @@ main() {
     
     echo "✅ Training complete!"
     echo "📂 Results in: $exp_dir"
-    echo "🔍 View with: drun ds/analysis/view-experiment $experiment_id"
+    echo "🔍 View with: dr ds/analysis/view-experiment $experiment_id"
     echo "📊 MLflow UI: mlflow ui --backend-store-uri $(pwd)/mlruns"
 }
 
@@ -462,8 +462,8 @@ main() {
     local experiment_dirs=("$@")
     
     if [[ ${#experiment_dirs[@]} -lt 2 ]]; then
-        echo "Usage: drun analysis/compare-models <exp-dir1> <exp-dir2> [exp-dir3] ..."
-        echo "Example: drun analysis/compare-models experiments/exp_20240115_* "
+        echo "Usage: dr analysis/compare-models <exp-dir1> <exp-dir2> [exp-dir3] ..."
+        echo "Example: dr analysis/compare-models experiments/exp_20240115_* "
         exit 1
     fi
     
@@ -583,7 +583,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg python
 
 main() {
@@ -620,7 +620,7 @@ main() {
             ;;
         kubernetes)
             echo "☸️  Deploying to Kubernetes..."
-            drun deployment/deploy-to-k8s "$model_path" "$port"
+            dr deployment/deploy-to-k8s "$model_path" "$port"
             ;;
         *)
             echo "❌ Unknown deployment type: $deployment_type"
@@ -682,48 +682,48 @@ main "$@"
 
 ```bash
 # Team member imports collection
-drun import git@github.com:company/datascience-tools.git ds
+dr import git@github.com:company/datascience-tools.git ds
 
 # Set up environment
-drun ds/environment/setup-ml-env myproject-env
+dr ds/environment/setup-ml-env myproject-env
 
 # Fetch and prepare data
-drun ds/data/fetch-dataset kaggle titanic data/raw
-drun ds/data/preprocess-data data/raw/titanic.csv
+dr ds/data/fetch-dataset kaggle titanic data/raw
+dr ds/data/preprocess-data data/raw/titanic.csv
 
 # Train and experiment
-drun ds/training/train-model random_forest data/processed/train.csv titanic-experiment
-drun ds/training/optimize-hyperparameters random_forest data/processed/train.csv 50
+dr ds/training/train-model random_forest data/processed/train.csv titanic-experiment
+dr ds/training/optimize-hyperparameters random_forest data/processed/train.csv 50
 
 # Analyze results
-drun ds/analysis/compare-models experiments/exp_*
-drun ds/analysis/explain-model models/best_model.pkl data/processed/test.csv
+dr ds/analysis/compare-models experiments/exp_*
+dr ds/analysis/explain-model models/best_model.pkl data/processed/test.csv
 ```
 
 ### ML Engineer Workflow
 
 ```bash
 # Model validation and deployment
-drun ds/analysis/compare-models experiments/candidate_models/*
-drun ds/deployment/serve-model models/production_model.pkl docker
-drun ds/deployment/monitor-model http://localhost:8000/predict
+dr ds/analysis/compare-models experiments/candidate_models/*
+dr ds/deployment/serve-model models/production_model.pkl docker
+dr ds/deployment/monitor-model http://localhost:8000/predict
 
 # Model lifecycle management
-drun ds/deployment/deploy-to-k8s models/v2.0.pkl
-drun ds/monitoring/setup-drift-detection production-model
+dr ds/deployment/deploy-to-k8s models/v2.0.pkl
+dr ds/monitoring/setup-drift-detection production-model
 ```
 
 ### Team Collaboration Workflow
 
 ```bash
 # Code review and validation
-drun ds/environment/validate-environment
-drun ds/testing/run-model-tests
-drun ds/quality/check-code-quality
+dr ds/environment/validate-environment
+dr ds/testing/run-model-tests
+dr ds/quality/check-code-quality
 
 # Experiment sharing
-drun ds/experiments/export-experiment exp_20240115_142030
-drun ds/experiments/import-experiment team-experiments/best-models.zip
+dr ds/experiments/export-experiment exp_20240115_142030
+dr ds/experiments/import-experiment team-experiments/best-models.zip
 ```
 
 ## Integration with MLOps Tools
@@ -732,21 +732,21 @@ drun ds/experiments/import-experiment team-experiments/best-models.zip
 
 ```bash
 # Start MLflow server
-drun ds/mlflow/start-server
-drun ds/mlflow/create-experiment new-project
+dr ds/mlflow/start-server
+dr ds/mlflow/create-experiment new-project
 
 # Track experiments
-drun ds/training/train-model --track-mlflow random_forest data/train.csv
-drun ds/analysis/compare-experiments --mlflow-ui
+dr ds/training/train-model --track-mlflow random_forest data/train.csv
+dr ds/analysis/compare-experiments --mlflow-ui
 ```
 
 ### DVC Integration
 
 ```bash
 # Data versioning
-drun ds/data/setup-dvc-pipeline
-drun ds/data/version-dataset data/processed/train.csv
-drun ds/data/pull-latest-data
+dr ds/data/setup-dvc-pipeline
+dr ds/data/version-dataset data/processed/train.csv
+dr ds/data/pull-latest-data
 ```
 
 ---

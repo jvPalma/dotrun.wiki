@@ -40,10 +40,10 @@
    # Create directories
    mkdir -p ~/.local/bin ~/.config/dotrun/{bin,docs,templates}
    
-   # Download drun
-   curl -o ~/.local/bin/drun \
-     https://raw.githubusercontent.com/jvPalma/dotrun/master/drun
-   chmod +x ~/.local/bin/drun
+   # Download dr
+   curl -o ~/.local/bin/dr \
+     https://raw.githubusercontent.com/jvPalma/dotrun/master/dr
+   chmod +x ~/.local/bin/dr
    
    # Initialize Git
    cd ~/.config/dotrun && git init
@@ -56,9 +56,9 @@
    chmod 755 ~/.config
    ```
 
-### Command Not Found: drun
+### Command Not Found: dr
 
-**Problem**: After installation, `drun` command is not found.
+**Problem**: After installation, `dr` command is not found.
 
 **Solutions**:
 
@@ -73,11 +73,11 @@
 
 2. **Verify installation**:
    ```bash
-   # Check if drun exists
-   ls -la ~/.local/bin/drun
+   # Check if dr exists
+   ls -la ~/.local/bin/dr
    
    # Test direct execution
-   ~/.local/bin/drun --version
+   ~/.local/bin/dr --version
    ```
 
 3. **Check PATH**:
@@ -112,7 +112,7 @@
 3. **Fish**:
    ```bash
    # Copy completion file
-   cp ~/.config/dotrun/completions/drun.fish \
+   cp ~/.config/dotrun/completions/dr.fish \
       ~/.config/fish/completions/
    ```
 
@@ -141,14 +141,14 @@
 
 ### Script Not Found
 
-**Problem**: `drun scriptname` returns "script not found".
+**Problem**: `dr scriptname` returns "script not found".
 
 **Solutions**:
 
 1. **Verify location**:
    ```bash
    # List all scripts
-   drun -l
+   dr -l
    
    # Check specific script
    ls -la ~/.config/dotrun/bin/scriptname
@@ -157,17 +157,17 @@
 2. **Check categories**:
    ```bash
    # If script is in category
-   drun category/scriptname
+   dr category/scriptname
    
    # List category scripts
-   drun -l category/
+   dr -l category/
    ```
 
 3. **Case sensitivity**:
    ```bash
    # Scripts are case-sensitive
-   drun MyScript  # Different from
-   drun myscript
+   dr MyScript  # Different from
+   dr myscript
    ```
 
 ### Script Fails Silently
@@ -188,7 +188,7 @@
 
 2. **Check exit codes**:
    ```bash
-   drun scriptname
+   dr scriptname
    echo $?  # Check exit code
    ```
 
@@ -220,14 +220,14 @@
 2. **Verify completion function**:
    ```bash
    # Check if function is loaded
-   type _drun_completions
+   type _dr_completions
    ```
 
 3. **Manual load**:
    ```bash
    # Force reload
    source ~/.config/dotrun/completions/drun-completion.bash
-   complete -p drun  # Verify
+   complete -p dr  # Verify
    ```
 
 ### Slow Completion
@@ -246,7 +246,7 @@
 2. **Optimize completion**:
    ```bash
    # Use simple completion
-   export DRUN_SIMPLE_COMPLETION=1
+   export DR_SIMPLE_COMPLETION=1
    ```
 
 ## Git Integration Problems
@@ -276,7 +276,7 @@ git commit -m "Initial commit"
    git status
    
    # Edit conflicted files
-   drun edit conflicted-script
+   dr edit conflicted-script
    
    # Mark resolved
    git add bin/conflicted-script
@@ -296,17 +296,17 @@ git commit -m "Initial commit"
 
 ### Slow Script Listing
 
-**Problem**: `drun -l` takes too long.
+**Problem**: `dr -l` takes too long.
 
 **Solutions**:
 
 1. **Reduce search scope**:
    ```bash
    # List specific category
-   drun -l git/
+   dr -l git/
    
    # Limit depth
-   export DRUN_MAX_DEPTH=2
+   export DR_MAX_DEPTH=2
    ```
 
 2. **Clean up**:
@@ -327,7 +327,7 @@ git commit -m "Initial commit"
 1. **Limit operations**:
    ```bash
    # Process files in batches
-   export DRUN_BATCH_SIZE=50
+   export DR_BATCH_SIZE=50
    ```
 
 2. **Clear cache**:
@@ -347,10 +347,10 @@ git commit -m "Initial commit"
 1. **Check sourcing**:
    ```bash
    # In script
-   source "$DRUN_HOME/env"
+   source "$DR_HOME/env"
    
    # Or
-   [[ -f "$DRUN_HOME/env" ]] && source "$DRUN_HOME/env"
+   [[ -f "$DR_HOME/env" ]] && source "$DR_HOME/env"
    ```
 
 2. **Export variables**:
@@ -433,13 +433,13 @@ Set debug for all DotRun operations:
 
 ```bash
 # Enable debug
-export DRUN_DEBUG=1
+export DR_DEBUG=1
 
 # Verbose output
-export DRUN_VERBOSE=1
+export DR_VERBOSE=1
 
 # Trace execution
-export DRUN_TRACE=1
+export DR_TRACE=1
 ```
 
 ### Debug Specific Script
@@ -453,7 +453,7 @@ bash -x ~/.config/dotrun/bin/scriptname
 [[ "${DEBUG:-}" == "1" ]] && set -x
 
 # Method 3: Temporary
-DEBUG=1 drun scriptname
+DEBUG=1 dr scriptname
 ```
 
 ### Debug Output
@@ -477,20 +477,20 @@ When reporting issues, include:
 
 ```bash
 # System info
-drun --info > drun-info.txt
+dr --info > dr-info.txt
 
 # Version
-drun --version >> drun-info.txt
+dr --version >> dr-info.txt
 
 # Shell version
-echo $SHELL >> drun-info.txt
-$SHELL --version >> drun-info.txt
+echo $SHELL >> dr-info.txt
+$SHELL --version >> dr-info.txt
 
 # Script list
-drun -l >> drun-info.txt
+dr -l >> dr-info.txt
 
 # Error output
-drun problematic-script 2>&1 | tee error.log
+dr problematic-script 2>&1 | tee error.log
 ```
 
 ### Community Support

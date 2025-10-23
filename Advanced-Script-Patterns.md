@@ -15,7 +15,7 @@ Create scripts that adapt behavior based on configuration files:
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg yq
 
 load_config() {
@@ -83,7 +83,7 @@ run_tests() {
     
     # Security tests
     echo "🔒 Running security scan..."
-    drun security/scan-image "$REGISTRY/$APP_NAME:$BUILD_TAG"
+    dr security/scan-image "$REGISTRY/$APP_NAME:$BUILD_TAG"
 }
 
 run_deploy() {
@@ -91,10 +91,10 @@ run_deploy() {
     echo "🚀 Deploying to $environment..."
     
     # Deploy using environment-specific configuration
-    drun deployment/deploy-with-config "$environment" "$BUILD_TAG"
+    dr deployment/deploy-with-config "$environment" "$BUILD_TAG"
     
     # Run health checks
-    drun monitoring/health-check "$APP_NAME" "$environment"
+    dr monitoring/health-check "$APP_NAME" "$environment"
 }
 
 run_promote() {
@@ -139,7 +139,7 @@ main() {
             run_deploy "${2:-staging}"
             ;;
         *)
-            echo "Usage: drun pipeline <stage> [args...]"
+            echo "Usage: dr pipeline <stage> [args...]"
             echo "Stages: build, test, deploy <env>, promote <from> <to>, full [env]"
             exit 1
             ;;
@@ -180,7 +180,7 @@ check_health() {
     echo "Available environments:"
     select env in staging production development; do
         if [[ -n "$env" ]]; then
-            drun monitoring/health-check "$APP_NAME" "$env"
+            dr monitoring/health-check "$APP_NAME" "$env"
             break
         fi
     done
@@ -214,14 +214,14 @@ main() {
                 kubectl get namespaces | grep -E "(staging|production|development)"
                 ;;
             2)
-                drun deployment/deploy staging
+                dr deployment/deploy staging
                 ;;
             3)
                 echo "⚠️  Deploying to PRODUCTION"
                 read -p "Are you sure? [y/N]: " -n 1 -r
                 echo
                 if [[ $REPLY =~ ^[Yy]$ ]]; then
-                    drun deployment/deploy production
+                    dr deployment/deploy production
                 fi
                 ;;
             4)
@@ -243,7 +243,7 @@ main() {
                 echo "Select environment for rollback:"
                 select env in staging production; do
                     if [[ -n "$env" ]]; then
-                        drun deployment/rollback "$env"
+                        dr deployment/rollback "$env"
                         break
                     fi
                 done
@@ -326,7 +326,7 @@ EOF
     script_content=$(echo "$script_content" | sed "s/{{NAMESPACE}}/$(yq eval '.app.namespace' "$config_file")/g")
     
     # Write generated script
-    local script_path="$DRUN_CONFIG/bin/generated/deploy-$environment.sh"
+    local script_path="$DR_CONFIG/bin/generated/deploy-$environment.sh"
     mkdir -p "$(dirname "$script_path")"
     echo "$script_content" > "$script_path"
     chmod +x "$script_path"
@@ -350,7 +350,7 @@ main() {
             done
             ;;
         *)
-            echo "Usage: drun generator <generate-deployment|generate-all> [environment]"
+            echo "Usage: dr generator <generate-deployment|generate-all> [environment]"
             exit 1
             ;;
     esac

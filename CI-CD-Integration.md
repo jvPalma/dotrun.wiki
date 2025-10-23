@@ -28,8 +28,8 @@ jobs:
       
       - name: Import team collections
         run: |
-          drun import git@github.com:company/infrastructure.git infra
-          drun import git@github.com:company/deployment.git deploy
+          dr import git@github.com:company/infrastructure.git infra
+          dr import git@github.com:company/deployment.git deploy
       
       - name: Cache collections
         uses: actions/cache@v3
@@ -42,13 +42,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run test suite
-        run: drun deploy/test-full-suite ${{ github.sha }}
+        run: dr deploy/test-full-suite ${{ github.sha }}
       
       - name: Security scan
-        run: drun infra/security-scan
+        run: dr infra/security-scan
       
       - name: Performance tests
-        run: drun deploy/performance-test staging
+        run: dr deploy/performance-test staging
 
   deploy:
     needs: test
@@ -56,14 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to staging
-        run: drun deploy/staging ${{ github.sha }}
+        run: dr deploy/staging ${{ github.sha }}
       
       - name: Health check
-        run: drun infra/health-check staging
+        run: dr infra/health-check staging
       
       - name: Deploy to production
         if: success()
-        run: drun deploy/production ${{ github.sha }}
+        run: dr deploy/production ${{ github.sha }}
 ```
 
 ### Advanced Matrix Strategy
@@ -89,10 +89,10 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       
       - name: Import collections
-        run: drun import ${{ github.repository }}.git project-tools
+        run: dr import ${{ github.repository }}.git project-tools
       
       - name: Run tests
-        run: drun project-tools/test-${{ matrix.test-type }} ${{ matrix.environment }}
+        run: dr project-tools/test-${{ matrix.test-type }} ${{ matrix.environment }}
         env:
           ENVIRONMENT: ${{ matrix.environment }}
           TEST_TYPE: ${{ matrix.test-type }}
@@ -117,13 +117,13 @@ variables:
   before_script:
     - curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
     - export PATH="$PATH:$HOME/.local/bin"
-    - drun import $CI_PROJECT_URL.git project-tools
+    - dr import $CI_PROJECT_URL.git project-tools
 
 setup:
   stage: setup
   <<: *dotrun_setup
   script:
-    - drun project-tools/setup-ci-environment
+    - dr project-tools/setup-ci-environment
   cache:
     paths:
       - ~/.config/dotrun/
@@ -136,7 +136,7 @@ test:unit:
   stage: test
   <<: *dotrun_setup
   script:
-    - drun project-tools/test-unit
+    - dr project-tools/test-unit
   artifacts:
     reports:
       junit: reports/junit.xml
@@ -146,7 +146,7 @@ test:integration:
   stage: test
   <<: *dotrun_setup
   script:
-    - drun project-tools/test-integration
+    - dr project-tools/test-integration
   services:
     - docker:dind
     - postgres:13
@@ -155,14 +155,14 @@ test:security:
   stage: test
   <<: *dotrun_setup
   script:
-    - drun project-tools/security-scan
+    - dr project-tools/security-scan
   allow_failure: true
 
 deploy_staging:
   stage: deploy
   <<: *dotrun_setup
   script:
-    - drun project-tools/deploy staging $CI_COMMIT_SHA
+    - dr project-tools/deploy staging $CI_COMMIT_SHA
   environment:
     name: staging
     url: https://staging.myapp.com
@@ -173,7 +173,7 @@ deploy_production:
   stage: deploy
   <<: *dotrun_setup
   script:
-    - drun project-tools/deploy production $CI_COMMIT_SHA
+    - dr project-tools/deploy production $CI_COMMIT_SHA
   environment:
     name: production
     url: https://myapp.com
@@ -185,7 +185,7 @@ notify_slack:
   stage: notify
   <<: *dotrun_setup
   script:
-    - drun project-tools/notify-deployment $CI_ENVIRONMENT_NAME $CI_COMMIT_SHA
+    - dr project-tools/notify-deployment $CI_ENVIRONMENT_NAME $CI_COMMIT_SHA
   when: always
 ```
 
@@ -208,13 +208,13 @@ pipeline {
                 script {
                     // Install DotRun if not present
                     sh '''
-                        if ! command -v drun >/dev/null 2>&1; then
+                        if ! command -v dr >/dev/null 2>&1; then
                             curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
                         fi
                     '''
                     
                     // Import collections
-                    sh 'drun import ${GIT_URL} project-tools'
+                    sh 'dr import ${GIT_URL} project-tools'
                 }
             }
         }
@@ -223,7 +223,7 @@ pipeline {
             parallel {
                 stage('Unit Tests') {
                     steps {
-                        sh 'drun project-tools/test-unit'
+                        sh 'dr project-tools/test-unit'
                     }
                     post {
                         always {
@@ -234,13 +234,13 @@ pipeline {
                 
                 stage('Integration Tests') {
                     steps {
-                        sh 'drun project-tools/test-integration'
+                        sh 'dr project-tools/test-integration'
                     }
                 }
                 
                 stage('Security Scan') {
                     steps {
-                        sh 'drun project-tools/security-scan'
+                        sh 'dr project-tools/security-scan'
                     }
                 }
             }
@@ -251,8 +251,8 @@ pipeline {
                 branch 'main'
             }
             steps {
-                sh 'drun project-tools/deploy staging ${GIT_COMMIT}'
-                sh 'drun project-tools/health-check staging'
+                sh 'dr project-tools/deploy staging ${GIT_COMMIT}'
+                sh 'dr project-tools/health-check staging'
             }
         }
         
@@ -262,21 +262,21 @@ pipeline {
             }
             steps {
                 input message: 'Deploy to production?', ok: 'Deploy'
-                sh 'drun project-tools/deploy production ${GIT_COMMIT}'
-                sh 'drun project-tools/health-check production'
+                sh 'dr project-tools/deploy production ${GIT_COMMIT}'
+                sh 'dr project-tools/health-check production'
             }
         }
     }
     
     post {
         always {
-            sh 'drun project-tools/cleanup-ci-environment'
+            sh 'dr project-tools/cleanup-ci-environment'
         }
         success {
-            sh 'drun project-tools/notify-success ${JOB_NAME} ${BUILD_NUMBER}'
+            sh 'dr project-tools/notify-success ${JOB_NAME} ${BUILD_NUMBER}'
         }
         failure {
-            sh 'drun project-tools/notify-failure ${JOB_NAME} ${BUILD_NUMBER}'
+            sh 'dr project-tools/notify-failure ${JOB_NAME} ${BUILD_NUMBER}'
         }
     }
 }
@@ -312,11 +312,11 @@ stages:
       displayName: 'Install DotRun'
     
     - script: |
-        drun import $(Build.Repository.Uri) project-tools
+        dr import $(Build.Repository.Uri) project-tools
       displayName: 'Import Project Tools'
     
     - script: |
-        drun project-tools/validate-environment
+        dr project-tools/validate-environment
       displayName: 'Validate CI Environment'
 
 - stage: Test
@@ -335,8 +335,8 @@ stages:
           testType: 'e2e'
     steps:
     - script: |
-        drun import $(Build.Repository.Uri) project-tools
-        drun project-tools/test-$(testType)
+        dr import $(Build.Repository.Uri) project-tools
+        dr project-tools/test-$(testType)
       displayName: 'Run $(testType) Tests'
     
     - task: PublishTestResults@2
@@ -357,8 +357,8 @@ stages:
         deploy:
           steps:
           - script: |
-              drun import $(Build.Repository.Uri) project-tools
-              drun project-tools/deploy staging $(Build.SourceVersion)
+              dr import $(Build.Repository.Uri) project-tools
+              dr project-tools/deploy staging $(Build.SourceVersion)
             displayName: 'Deploy to Staging'
   
   - deployment: DeployProduction
@@ -371,8 +371,8 @@ stages:
         deploy:
           steps:
           - script: |
-              drun import $(Build.Repository.Uri) project-tools
-              drun project-tools/deploy production $(Build.SourceVersion)
+              dr import $(Build.Repository.Uri) project-tools
+              dr project-tools/deploy production $(Build.SourceVersion)
             displayName: 'Deploy to Production'
 ```
 
@@ -442,7 +442,7 @@ main() {
         export PARALLEL_JOBS=4
     fi
     
-    drun deployment/deploy-app "$environment" "$commit_sha"
+    dr deployment/deploy-app "$environment" "$commit_sha"
 }
 
 main "$@"
@@ -518,7 +518,7 @@ main() {
             publish_artifacts "$build_id"
             ;;
         *)
-            echo "Usage: drun artifacts <collect|publish|both> [build-id]"
+            echo "Usage: dr artifacts <collect|publish|both> [build-id]"
             exit 1
             ;;
     esac
@@ -572,7 +572,7 @@ run_parallel_tests() {
         # Start test suite
         {
             echo "🏃 Starting $suite tests..."
-            drun testing/run-suite "$test_type" "$suite"
+            dr testing/run-suite "$test_type" "$suite"
             echo "✅ Completed $suite tests"
         } &
         pids+=($!)
@@ -599,7 +599,7 @@ main() {
             run_parallel_tests "e2e"
             ;;
         *)
-            echo "Usage: drun ci-test <unit|integration|e2e|all>"
+            echo "Usage: dr ci-test <unit|integration|e2e|all>"
             exit 1
             ;;
     esac

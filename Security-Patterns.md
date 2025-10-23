@@ -91,7 +91,7 @@ main() {
             validate_url "$value"
             ;;
         *)
-            echo "Usage: drun validator <filename|environment|url> <value>"
+            echo "Usage: dr validator <filename|environment|url> <value>"
             exit 1
             ;;
     esac
@@ -156,7 +156,7 @@ safe_file_operation() {
     fi
     
     # Restrict to specific directories
-    local allowed_base_dirs=("/tmp" "$HOME/workspace" "$DRUN_CONFIG")
+    local allowed_base_dirs=("/tmp" "$HOME/workspace" "$DR_CONFIG")
     local is_allowed_path=false
     
     for base_dir in "${allowed_base_dirs[@]}"; do
@@ -201,7 +201,7 @@ main() {
             safe_file_operation "$@"
             ;;
         *)
-            echo "Usage: drun safe <execute|file> [args...]"
+            echo "Usage: dr safe <execute|file> [args...]"
             exit 1
             ;;
     esac
@@ -303,7 +303,7 @@ main() {
             authenticate_api
             ;;
         *)
-            echo "Usage: drun secrets <get|store|auth> [secret-name] [value]"
+            echo "Usage: dr secrets <get|store|auth> [secret-name] [value]"
             exit 1
             ;;
     esac
@@ -380,7 +380,7 @@ main() {
             process_sensitive_data "$2"
             ;;
         *)
-            echo "Usage: drun secure-temp <create-file|create-dir|process> [file]"
+            echo "Usage: dr secure-temp <create-file|create-dir|process> [file]"
             exit 1
             ;;
     esac
@@ -478,12 +478,12 @@ scan_collection_security() {
 
 quarantine_collection() {
     local collection_name="$1"
-    local quarantine_dir="$DRUN_CONFIG/quarantine"
+    local quarantine_dir="$DR_CONFIG/quarantine"
     
     mkdir -p "$quarantine_dir"
     
-    if [[ -d "$DRUN_CONFIG/collections/$collection_name" ]]; then
-        mv "$DRUN_CONFIG/collections/$collection_name" "$quarantine_dir/"
+    if [[ -d "$DR_CONFIG/collections/$collection_name" ]]; then
+        mv "$DR_CONFIG/collections/$collection_name" "$quarantine_dir/"
         echo "🚨 Collection moved to quarantine: $quarantine_dir/$collection_name"
     fi
 }
@@ -500,7 +500,7 @@ main() {
             quarantine_collection "$2"
             ;;
         *)
-            echo "Usage: drun collection-security <validate-source|scan|quarantine> <repo-url|path|name>"
+            echo "Usage: dr collection-security <validate-source|scan|quarantine> <repo-url|path|name>"
             exit 1
             ;;
     esac
@@ -522,7 +522,7 @@ Implement role-based access control:
 ### DOC
 set -euo pipefail
 
-USER_ROLES_FILE="$DRUN_CONFIG/user-roles.conf"
+USER_ROLES_FILE="$DR_CONFIG/user-roles.conf"
 
 get_user_roles() {
     local username="${1:-$USER}"
@@ -592,7 +592,7 @@ main() {
             secure_deploy "$2"
             ;;
         *)
-            echo "Usage: drun access-control <check|roles|deploy> [args...]"
+            echo "Usage: dr access-control <check|roles|deploy> [args...]"
             exit 1
             ;;
     esac
@@ -614,7 +614,7 @@ Implement comprehensive security logging:
 ### DOC
 set -euo pipefail
 
-AUDIT_LOG="$DRUN_CONFIG/security-audit.log"
+AUDIT_LOG="$DR_CONFIG/security-audit.log"
 
 log_security_event() {
     local event_type="$1"
@@ -637,7 +637,7 @@ audit_script_execution() {
     log_security_event "SCRIPT_EXECUTION" "script=$script_name args=$args" "INFO"
     
     # Execute the script
-    drun "$script_name" "$@"
+    dr "$script_name" "$@"
     local exit_code=$?
     
     if [[ $exit_code -eq 0 ]]; then
@@ -656,11 +656,11 @@ audit_collection_import() {
     log_security_event "COLLECTION_IMPORT" "repo=$repo_url name=$collection_name" "INFO"
     
     # Perform security scan
-    if drun collection-security scan "$DRUN_CONFIG/collections/$collection_name"; then
+    if dr collection-security scan "$DR_CONFIG/collections/$collection_name"; then
         log_security_event "COLLECTION_SCAN_PASS" "name=$collection_name" "INFO"
     else
         log_security_event "COLLECTION_SCAN_FAIL" "name=$collection_name" "WARN"
-        drun collection-security quarantine "$collection_name"
+        dr collection-security quarantine "$collection_name"
     fi
 }
 
@@ -704,7 +704,7 @@ main() {
             generate_security_report
             ;;
         *)
-            echo "Usage: drun security-audit <log|exec|import|report> [args...]"
+            echo "Usage: dr security-audit <log|exec|import|report> [args...]"
             exit 1
             ;;
     esac

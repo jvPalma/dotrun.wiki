@@ -36,7 +36,7 @@ mkdir -p tests/{web,api,mobile,performance}
 mkdir -p reports/{templates,assets}
 ```
 
-**Collection Metadata** (`.drun-collection.yml`):
+**Collection Metadata** (`dotrun.collection.yml`):
 ```yaml
 name: "qa-automation"
 description: "Comprehensive QA automation and testing tools"
@@ -76,7 +76,7 @@ categories:
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node npm docker
 
 main() {
@@ -101,7 +101,7 @@ main() {
     
     # Wait for services to be ready
     echo "⏳ Waiting for services to start..."
-    drun web/wait-for-services "$environment"
+    dr web/wait-for-services "$environment"
     
     case "$test_type" in
         unit|all)
@@ -158,14 +158,14 @@ main() {
     
     # Generate combined report
     echo "📊 Generating test report..."
-    drun reporting/generate-web-report "$results_dir"
+    dr reporting/generate-web-report "$results_dir"
     
     # Cleanup infrastructure
     docker-compose -f config/docker-compose.test.yml down
     
     # Check test results
     local exit_code=0
-    if ! drun reporting/check-test-results "$results_dir"; then
+    if ! dr reporting/check-test-results "$results_dir"; then
         exit_code=1
     fi
     
@@ -234,7 +234,7 @@ main() {
     
     # Generate cross-browser report
     echo "📊 Generating cross-browser report..."
-    drun reporting/generate-cross-browser-report "$results_dir"
+    dr reporting/generate-cross-browser-report "$results_dir"
     
     # Summary
     if [[ ${#failed_browsers[@]} -eq 0 ]]; then
@@ -263,7 +263,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg newman curl
 
 main() {
@@ -313,7 +313,7 @@ main() {
     case "$test_type" in
         performance|all)
             echo "⚡ Running API performance tests..."
-            drun performance/api-load-test "$environment" \
+            dr performance/api-load-test "$environment" \
                 --output "$results_dir/performance"
             ;;
     esac
@@ -329,7 +329,7 @@ main() {
     
     # Generate combined API report
     echo "📊 Generating API test report..."
-    drun reporting/generate-api-report "$results_dir"
+    dr reporting/generate-api-report "$results_dir"
     
     echo "✅ API tests complete!"
     echo "📊 Report: $results_dir/index.html"
@@ -412,7 +412,7 @@ main() {
             # Real-time alert for critical errors
             if [[ "$status_code" -ge 500 ]] || [[ "$status_code" == "000" ]]; then
                 echo "🚨 ALERT: $endpoint failed with status $status_code"
-                drun reporting/send-alert "API Endpoint Failure" "$endpoint failed with status $status_code"
+                dr reporting/send-alert "API Endpoint Failure" "$endpoint failed with status $status_code"
             fi
         done
         
@@ -445,7 +445,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg appium
 
 main() {
@@ -481,10 +481,10 @@ main() {
     # Setup device/emulator
     case "$platform" in
         android)
-            drun mobile/setup-android-device "$device"
+            dr mobile/setup-android-device "$device"
             ;;
         ios)
-            drun mobile/setup-ios-device "$device"
+            dr mobile/setup-ios-device "$device"
             ;;
         *)
             echo "❌ Unsupported platform: $platform"
@@ -495,7 +495,7 @@ main() {
     
     # Install app on device
     echo "📲 Installing app on device..."
-    drun mobile/install-app "$platform" "$device" "$app_path"
+    dr mobile/install-app "$platform" "$device" "$app_path"
     
     # Run tests
     echo "🧪 Running $test_suite tests..."
@@ -522,7 +522,7 @@ main() {
                 --output "$results_dir"
             ;;
         performance)
-            drun mobile/performance-test "$platform" "$device" "$app_path" "$results_dir"
+            dr mobile/performance-test "$platform" "$device" "$app_path" "$results_dir"
             ;;
         *)
             echo "❌ Unknown test suite: $test_suite"
@@ -534,11 +534,11 @@ main() {
     # Cleanup
     echo "🧹 Cleaning up..."
     kill $appium_pid
-    drun mobile/cleanup-device "$platform" "$device"
+    dr mobile/cleanup-device "$platform" "$device"
     
     # Generate mobile test report
     echo "📊 Generating mobile test report..."
-    drun reporting/generate-mobile-report "$results_dir"
+    dr reporting/generate-mobile-report "$results_dir"
     
     echo "✅ Mobile tests complete!"
     echo "📊 Report: $results_dir/index.html"
@@ -577,13 +577,13 @@ main() {
         local)
             # Get available local devices
             local devices
-            devices=$(drun mobile/list-devices "$platform")
+            devices=$(dr mobile/list-devices "$platform")
             
             # Run tests on each device in parallel
             local pids=()
             while IFS= read -r device; do
                 echo "🚀 Starting tests on $device..."
-                drun mobile/run-mobile-tests "$platform" "$device" "$test_suite" "$app_path" &
+                dr mobile/run-mobile-tests "$platform" "$device" "$test_suite" "$app_path" &
                 pids+=($!)
             done <<< "$devices"
             
@@ -630,7 +630,7 @@ main() {
     
     # Generate device farm report
     echo "📊 Generating device farm report..."
-    drun reporting/generate-device-farm-report "$results_dir"
+    dr reporting/generate-device-farm-report "$results_dir"
     
     echo "✅ Device farm tests complete!"
     echo "📊 Report: $results_dir/index.html"
@@ -652,7 +652,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg k6
 
 main() {
@@ -662,7 +662,7 @@ main() {
     local virtual_users="${4:-10}"
     
     if [[ -z "$target_url" ]]; then
-        echo "Usage: drun performance/load-test <target-url> [test-type] [duration] [vus]"
+        echo "Usage: dr performance/load-test <target-url> [test-type] [duration] [vus]"
         echo "Test types: standard, spike, soak, stress, breakpoint"
         exit 1
     fi
@@ -806,12 +806,12 @@ main() {
         # Real-time alerts
         if [[ $(echo "$response_time > 2000" | bc -l) -eq 1 ]]; then
             echo "🚨 ALERT: High response time: ${response_time}ms"
-            drun reporting/send-alert "High Response Time" "Response time: ${response_time}ms"
+            dr reporting/send-alert "High Response Time" "Response time: ${response_time}ms"
         fi
         
         if [[ "$status_code" -ge 400 ]]; then
             echo "🚨 ALERT: HTTP error: $status_code"
-            drun reporting/send-alert "HTTP Error" "Status code: $status_code"
+            dr reporting/send-alert "HTTP Error" "Status code: $status_code"
         fi
         
         sleep "$check_interval"
@@ -896,48 +896,48 @@ main "$@"
 
 ```bash
 # Import QA collection
-drun import git@github.com:company/qa-automation.git qa
+dr import git@github.com:company/qa-automation.git qa
 
 # Run daily smoke tests
-drun qa/web/run-full-suite staging chrome smoke
-drun qa/api/run-api-tests staging functional
-drun qa/mobile/run-mobile-tests android emulator smoke
+dr qa/web/run-full-suite staging chrome smoke
+dr qa/api/run-api-tests staging functional
+dr qa/mobile/run-mobile-tests android emulator smoke
 
 # Cross-browser testing
-drun qa/web/cross-browser-test smoke staging "chrome,firefox,safari"
+dr qa/web/cross-browser-test smoke staging "chrome,firefox,safari"
 
 # Performance validation
-drun qa/performance/load-test https://staging.app.com standard
+dr qa/performance/load-test https://staging.app.com standard
 ```
 
 ### Test Automation Engineer Workflow
 
 ```bash
 # Setup test infrastructure
-drun qa/infrastructure/setup-test-environment
-drun qa/infrastructure/start-selenium-grid
+dr qa/infrastructure/setup-test-environment
+dr qa/infrastructure/start-selenium-grid
 
 # Run comprehensive test suites
-drun qa/web/run-full-suite production firefox all 4
-drun qa/api/run-api-tests production all
-drun qa/mobile/device-farm-test android regression apps/latest.apk
+dr qa/web/run-full-suite production firefox all 4
+dr qa/api/run-api-tests production all
+dr qa/mobile/device-farm-test android regression apps/latest.apk
 
 # Generate reports
-drun qa/reporting/generate-unified-report reports/latest
-drun qa/reporting/send-results team-slack
+dr qa/reporting/generate-unified-report reports/latest
+dr qa/reporting/send-results team-slack
 ```
 
 ### Performance Testing Workflow
 
 ```bash
 # Performance testing suite
-drun qa/performance/load-test https://app.com standard 10m 50
-drun qa/performance/load-test https://app.com stress 5m 100
-drun qa/performance/monitor-performance https://app.com 7200 60
+dr qa/performance/load-test https://app.com standard 10m 50
+dr qa/performance/load-test https://app.com stress 5m 100
+dr qa/performance/monitor-performance https://app.com 7200 60
 
 # Performance analysis
-drun qa/performance/compare-baselines reports/performance
-drun qa/performance/trend-analysis last-30-days
+dr qa/performance/compare-baselines reports/performance
+dr qa/performance/trend-analysis last-30-days
 ```
 
 ### CI/CD Integration
@@ -955,28 +955,28 @@ jobs:
       - name: Install DotRun
         run: curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
       - name: Import QA tools
-        run: drun import . qa
+        run: dr import . qa
       - name: Run web tests
-        run: drun qa/web/run-full-suite staging chrome
+        run: dr qa/web/run-full-suite staging chrome
       
   api-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Run API tests
-        run: drun qa/api/run-api-tests staging
+        run: dr qa/api/run-api-tests staging
       
   mobile-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Run mobile tests
-        run: drun qa/mobile/run-mobile-tests android emulator smoke
+        run: dr qa/mobile/run-mobile-tests android emulator smoke
         
   performance-tests:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Run performance tests
-        run: drun qa/performance/load-test ${{ secrets.STAGING_URL }} standard
+        run: dr qa/performance/load-test ${{ secrets.STAGING_URL }} standard
 ```
 
 ---

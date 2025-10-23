@@ -35,7 +35,7 @@ Every DotRun script should follow this structure:
 # Detailed description explaining what the script does,
 # when to use it, and any important considerations.
 #
-# Usage: drun scriptname [options] [arguments]
+# Usage: dr scriptname [options] [arguments]
 #
 # Options:
 #   -h, --help      Show this help message
@@ -47,9 +47,9 @@ Every DotRun script should follow this structure:
 #   arg2    Description of second argument (optional)
 #
 # Examples:
-#   drun scriptname arg1
-#   drun scriptname -v arg1 arg2
-#   drun scriptname --dry-run arg1
+#   dr scriptname arg1
+#   dr scriptname -v arg1 arg2
+#   dr scriptname --dry-run arg1
 #
 # Dependencies:
 #   - tool1: Required for X functionality
@@ -371,7 +371,7 @@ test_script_execution() {
     local exit_code
     
     # Capture output and exit code
-    output=$(drun myscript arg1 2>&1) || exit_code=$?
+    output=$(dr myscript arg1 2>&1) || exit_code=$?
     
     # Verify output
     if [[ "$output" =~ "expected string" ]]; then

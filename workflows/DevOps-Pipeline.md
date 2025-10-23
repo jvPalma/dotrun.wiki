@@ -28,7 +28,7 @@ mkdir -p config/{k8s,helm,terraform}
 mkdir -p scripts/{ci,cd,maintenance}
 ```
 
-**Collection Metadata** (`.drun-collection.yml`):
+**Collection Metadata** (`dotrun.collection.yml`):
 ```yaml
 name: "devops-pipeline"
 description: "DevOps automation and infrastructure management tools"
@@ -66,7 +66,7 @@ categories:
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl helm
 
 main() {
@@ -104,7 +104,7 @@ main() {
     # Install service mesh (optional)
     if [[ "$environment" == "production" ]]; then
         echo "🕸️  Installing Istio service mesh..."
-        drun infrastructure/setup-istio
+        dr infrastructure/setup-istio
     fi
     
     echo "✅ Cluster setup complete!"
@@ -126,7 +126,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg terraform
 
 main() {
@@ -182,7 +182,7 @@ main() {
             fi
             ;;
         *)
-            echo "Usage: drun infrastructure/terraform-apply <env> [plan|apply|destroy]"
+            echo "Usage: dr infrastructure/terraform-apply <env> [plan|apply|destroy]"
             exit 1
             ;;
     esac
@@ -206,7 +206,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl docker
 
 main() {
@@ -216,7 +216,7 @@ main() {
     local deployment_strategy="${4:-rolling}"
     
     if [[ -z "$service_name" ]]; then
-        echo "Usage: drun deploy-microservice <service-name> [environment] [tag] [strategy]"
+        echo "Usage: dr deploy-microservice <service-name> [environment] [tag] [strategy]"
         echo "Strategies: rolling, blue-green, canary"
         exit 1
     fi
@@ -246,13 +246,13 @@ main() {
     # Deploy based on strategy
     case "$deployment_strategy" in
         rolling)
-            drun deployment/rolling-deploy "$service_name" "$environment"
+            dr deployment/rolling-deploy "$service_name" "$environment"
             ;;
         blue-green)
-            drun deployment/blue-green-deploy "$service_name" "$environment"
+            dr deployment/blue-green-deploy "$service_name" "$environment"
             ;;
         canary)
-            drun deployment/canary-deploy "$service_name" "$environment"
+            dr deployment/canary-deploy "$service_name" "$environment"
             ;;
         *)
             echo "❌ Unknown deployment strategy: $deployment_strategy"
@@ -274,7 +274,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl
 
 main() {
@@ -308,7 +308,7 @@ main() {
     
     # Health check new version
     echo "🏥 Running health checks on $new_color version..."
-    if ! drun deployment/health-check "$service_name-$new_color" "$environment"; then
+    if ! dr deployment/health-check "$service_name-$new_color" "$environment"; then
         echo "❌ Health check failed, rolling back..."
         kubectl delete -f "config/k8s/$environment/$service_name/deployment-$new_color.yaml" -n "$namespace"
         exit 1
@@ -324,7 +324,7 @@ main() {
     
     # Final health check
     echo "🔍 Final health check after traffic switch..."
-    if drun deployment/health-check "$service_name" "$environment"; then
+    if dr deployment/health-check "$service_name" "$environment"; then
         echo "✅ Blue-green deployment successful!"
         
         # Clean up old version
@@ -354,7 +354,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl
 
 main() {
@@ -378,7 +378,7 @@ main() {
     
     # Health check after rollback
     echo "🏥 Running health check after rollback..."
-    if drun deployment/health-check "$service_name" "$environment"; then
+    if dr deployment/health-check "$service_name" "$environment"; then
         echo "✅ Rollback successful!"
     else
         echo "❌ Rollback health check failed"
@@ -401,7 +401,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl
 
 main() {
@@ -496,7 +496,7 @@ main() {
         
         # Send alert if configured
         if [[ -n "${SLACK_WEBHOOK_URL:-}" ]]; then
-            drun monitoring/send-alert "Cluster Health Issues" "$report_file"
+            dr monitoring/send-alert "Cluster Health Issues" "$report_file"
         fi
         
         return 1
@@ -516,7 +516,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg curl jq
 
 main() {
@@ -572,7 +572,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg kubectl
 
 main() {
@@ -630,52 +630,52 @@ main "$@"
 
 ```bash
 # DevOps team setup
-drun import git@github.com:company/devops-pipeline.git ops
+dr import git@github.com:company/devops-pipeline.git ops
 
 # Daily monitoring
-drun ops/monitoring/check-cluster-health
-drun ops/monitoring/prometheus-query cpu-usage
-drun ops/security/scan-cluster
+dr ops/monitoring/check-cluster-health
+dr ops/monitoring/prometheus-query cpu-usage
+dr ops/security/scan-cluster
 
 # Deployment operations
-drun ops/deployment/deploy-microservice auth-service staging v1.2.3
-drun ops/deployment/health-check auth-service staging
+dr ops/deployment/deploy-microservice auth-service staging v1.2.3
+dr ops/deployment/health-check auth-service staging
 
 # Infrastructure management
-drun ops/infrastructure/terraform-apply staging plan
-drun ops/infrastructure/setup-cluster prod-cluster production
+dr ops/infrastructure/terraform-apply staging plan
+dr ops/infrastructure/setup-cluster prod-cluster production
 ```
 
 ### Incident Response
 
 ```bash
 # Quick cluster assessment
-drun ops/monitoring/check-cluster-health
+dr ops/monitoring/check-cluster-health
 
 # Check specific service
-drun ops/monitoring/service-status auth-service production
+dr ops/monitoring/service-status auth-service production
 
 # Rollback if needed
-drun ops/deployment/rollback auth-service production
+dr ops/deployment/rollback auth-service production
 
 # Scale resources
-drun ops/deployment/scale-service auth-service production 10
+dr ops/deployment/scale-service auth-service production 10
 ```
 
 ### Maintenance Workflows
 
 ```bash
 # Backup operations
-drun ops/backup/backup-etcd
-drun ops/backup/backup-persistent-volumes
+dr ops/backup/backup-etcd
+dr ops/backup/backup-persistent-volumes
 
 # Updates and patches
-drun ops/infrastructure/update-cluster
-drun ops/deployment/update-all-services staging
+dr ops/infrastructure/update-cluster
+dr ops/deployment/update-all-services staging
 
 # Security maintenance
-drun ops/security/scan-cluster
-drun ops/security/update-certificates
+dr ops/security/scan-cluster
+dr ops/security/update-certificates
 ```
 
 ---

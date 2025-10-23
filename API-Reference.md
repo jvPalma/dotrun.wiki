@@ -5,7 +5,7 @@ Complete reference for all DotRun commands, options, and usage patterns. This pa
 ## Command Syntax
 
 ```bash
-drun [OPTIONS] [COMMAND] [ARGUMENTS...]
+dr [OPTIONS] [COMMAND] [ARGUMENTS...]
 ```
 
 ## Global Options
@@ -14,23 +14,23 @@ drun [OPTIONS] [COMMAND] [ARGUMENTS...]
 Display help information.
 
 ```bash
-drun --help                 # General help
-drun script-name --help     # Script-specific help (if script supports it)
+dr --help                 # General help
+dr script-name --help     # Script-specific help (if script supports it)
 ```
 
 ### `--version`, `-v`
 Display DotRun version information.
 
 ```bash
-drun --version
-# Output: DotRun v2.0.0
+dr --version
+# Output: DotRun v3.0.0
 ```
 
 ### `--list`, `-l`
 List available scripts (short format).
 
 ```bash
-drun -l
+dr -l
 # Output:
 # git/branch-cleanup
 # docker/cleanup
@@ -41,7 +41,7 @@ drun -l
 List available scripts with descriptions.
 
 ```bash
-drun -L
+dr -L
 # Output:
 # git/branch-cleanup    - Clean up merged git branches
 # docker/cleanup        - Remove unused Docker containers and images
@@ -55,15 +55,15 @@ Create a new script with documentation template.
 
 **Syntax:**
 ```bash
-drun add <script-name>
-drun add <category>/<script-name>
+dr add <script-name>
+dr add <category>/<script-name>
 ```
 
 **Examples:**
 ```bash
-drun add hello                    # Creates hello.sh
-drun add git/branch-tool         # Creates git/branch-tool.sh
-drun add deploy/staging          # Creates deploy/staging.sh
+dr add hello                    # Creates hello.sh
+dr add git/branch-tool         # Creates git/branch-tool.sh
+dr add deploy/staging          # Creates deploy/staging.sh
 ```
 
 **What it does:**
@@ -77,14 +77,14 @@ Edit an existing script.
 
 **Syntax:**
 ```bash
-drun edit <script-name>
+dr edit <script-name>
 ```
 
 **Examples:**
 ```bash
-drun edit hello
-drun edit git/branch-tool
-drun edit deploy/staging
+dr edit hello
+dr edit git/branch-tool
+dr edit deploy/staging
 ```
 
 ### `edit:docs <script-name>`
@@ -92,13 +92,13 @@ Edit the markdown documentation for a script.
 
 **Syntax:**
 ```bash
-drun edit:docs <script-name>
+dr edit:docs <script-name>
 ```
 
 **Examples:**
 ```bash
-drun edit:docs hello
-drun edit:docs git/branch-tool
+dr edit:docs hello
+dr edit:docs git/branch-tool
 ```
 
 ### `move <source> <destination>`
@@ -108,24 +108,24 @@ Move or rename a script with all documentation.
 
 **Syntax:**
 ```bash
-drun move <source-script> <destination-script>
-drun rename <source-script> <destination-script>
-drun mv <source-script> <destination-script>
+dr move <source-script> <destination-script>
+dr rename <source-script> <destination-script>
+dr mv <source-script> <destination-script>
 ```
 
 **Examples:**
 ```bash
 # Simple rename
-drun move oldname newname
+dr move oldname newname
 
 # Move to category
-drun move script git/script
+dr move script git/script
 
 # Rename and move
-drun move old-script utils/new-script
+dr move old-script utils/new-script
 
 # Reorganize categories
-drun move git/old-tool docker/new-tool
+dr move git/old-tool docker/new-tool
 ```
 
 **What it does:**
@@ -140,14 +140,14 @@ Remove a script and its documentation.
 
 **Syntax:**
 ```bash
-drun remove <script-name>
-drun rm <script-name>
+dr remove <script-name>
+dr rm <script-name>
 ```
 
 **Examples:**
 ```bash
-drun remove old-script
-drun rm git/unused-tool
+dr remove old-script
+dr rm git/unused-tool
 ```
 
 **Safety:**
@@ -162,12 +162,12 @@ Display inline script documentation (from `### DOC` sections).
 
 **Syntax:**
 ```bash
-drun help <script-name>
+dr help <script-name>
 ```
 
 **Examples:**
 ```bash
-drun help git/branch-cleanup
+dr help git/branch-cleanup
 # Shows usage, options, and examples from script comments
 ```
 
@@ -176,12 +176,12 @@ Display full markdown documentation (if `glow` is installed).
 
 **Syntax:**
 ```bash
-drun docs <script-name>
+dr docs <script-name>
 ```
 
 **Examples:**
 ```bash
-drun docs git/branch-cleanup
+dr docs git/branch-cleanup
 # Opens formatted markdown documentation
 ```
 
@@ -195,20 +195,20 @@ Import a script collection from a Git repository.
 
 **Syntax:**
 ```bash
-drun import <git-url> <collection-name>
-drun import <local-path> <collection-name>
+dr import <git-url> <collection-name>
+dr import <local-path> <collection-name>
 ```
 
 **Examples:**
 ```bash
 # Import from GitHub
-drun import https://github.com/team/scripts.git team-tools
+dr import https://github.com/team/scripts.git team-tools
 
 # Import from SSH
-drun import git@github.com:team/scripts.git team-tools
+dr import git@github.com:team/scripts.git team-tools
 
 # Import from local directory
-drun import /path/to/scripts local-tools
+dr import /path/to/scripts local-tools
 ```
 
 **What it does:**
@@ -221,19 +221,19 @@ Export scripts to create a shareable collection.
 
 **Syntax:**
 ```bash
-drun export <source> <destination> [--git]
+dr export <source> <destination> [--git]
 ```
 
 **Examples:**
 ```bash
 # Export personal scripts
-drun export ~/.config/dotrun/bin ./my-scripts
+dr export ~/.config/dotrun/bin ./my-scripts
 
 # Export with git initialization
-drun export ~/.config/dotrun/bin ./my-scripts --git
+dr export ~/.config/dotrun/bin ./my-scripts --git
 
 # Export specific category
-drun export ~/.config/dotrun/bin/git ./git-tools
+dr export ~/.config/dotrun/bin/git ./git-tools
 ```
 
 **Options:**
@@ -244,8 +244,8 @@ List all imported collections.
 
 **Syntax:**
 ```bash
-drun collections list
-drun collections ls
+dr collections list
+dr collections ls
 ```
 
 **Output:**
@@ -260,17 +260,17 @@ Update a collection from its remote repository.
 
 **Syntax:**
 ```bash
-drun collections update <collection-name>
-drun collections update all
+dr collections update <collection-name>
+dr collections update all
 ```
 
 **Examples:**
 ```bash
 # Update specific collection
-drun collections update team-tools
+dr collections update team-tools
 
 # Update all collections
-drun collections update all
+dr collections update all
 ```
 
 ### `collections remove <collection-name>`
@@ -278,13 +278,13 @@ Remove an imported collection.
 
 **Syntax:**
 ```bash
-drun collections remove <collection-name>
-drun collections rm <collection-name>
+dr collections remove <collection-name>
+dr collections rm <collection-name>
 ```
 
 **Examples:**
 ```bash
-drun collections remove old-collection
+dr collections remove old-collection
 ```
 
 **Safety:**
@@ -298,35 +298,35 @@ Execute a script with optional arguments.
 
 **Syntax:**
 ```bash
-drun <script-name> [args...]
-drun <collection>/<script-name> [args...]
+dr <script-name> [args...]
+dr <collection>/<script-name> [args...]
 ```
 
 **Examples:**
 ```bash
 # Run personal script
-drun git/branch-cleanup
+dr git/branch-cleanup
 
 # Run collection script
-drun team-tools/deploy staging
+dr team-tools/deploy staging
 
 # Pass arguments
-drun utils/backup ~/Documents /backup/location
+dr utils/backup ~/Documents /backup/location
 
 # Run with environment variables
-ENV_VAR=value drun script-name
+ENV_VAR=value dr script-name
 ```
 
 ## Environment Variables
 
-### `DRUN_CONFIG`
+### `DR_CONFIG`
 Path to DotRun configuration directory.
 
 **Default:** `~/.config/dotrun`
 
 **Usage:**
 ```bash
-export DRUN_CONFIG="/custom/path"
+export DR_CONFIG="/custom/path"
 ```
 
 ### `EDITOR`
@@ -341,13 +341,13 @@ export EDITOR="vim"       # Vim
 export EDITOR="nano"      # Nano
 ```
 
-### `DRUN_DEBUG`
+### `DR_DEBUG`
 Enable debug output.
 
 **Usage:**
 ```bash
-export DRUN_DEBUG=1
-drun script-name          # Shows debug output
+export DR_DEBUG=1
+dr script-name          # Shows debug output
 ```
 
 ## Configuration Files
@@ -367,10 +367,10 @@ DEFAULT_TEMPLATE=advanced
 AUTO_LINT=true
 ```
 
-### `.drun-collection.yml`
+### `dotrun.collection.yml`
 Collection metadata file.
 
-**Location:** `collection-root/.drun-collection.yml`
+**Location:** `collection-root/dotrun.collection.yml`
 
 **Format:**
 ```yaml
@@ -411,7 +411,7 @@ DotRun uses standard Unix exit codes:
 #!/usr/bin/env bash
 ### DOC
 # Script description
-# Usage: drun script-name [options]
+# Usage: dr script-name [options]
 ### DOC
 set -euo pipefail
 
@@ -443,7 +443,7 @@ main "$@"
 ```bash
 usage() {
     cat << EOF
-Usage: drun script-name [OPTIONS] [ARGUMENTS]
+Usage: dr script-name [OPTIONS] [ARGUMENTS]
 
 OPTIONS:
     -h, --help      Show this help
@@ -451,9 +451,9 @@ OPTIONS:
     --option VALUE  Specify option value
 
 EXAMPLES:
-    drun script-name
-    drun script-name --verbose
-    drun script-name --option value
+    dr script-name
+    dr script-name --verbose
+    dr script-name --option value
 EOF
 }
 
@@ -501,7 +501,7 @@ command || error "Command failed"
 ### Dependency Checking
 ```bash
 # Using DotRun helpers
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker kubectl
 
 # Manual checking
@@ -520,7 +520,7 @@ check_dependencies() {
 ### Git Workflow Scripts
 ```bash
 # Access git helpers
-source "$DRUN_CONFIG/helpers/git.sh"
+source "$DR_CONFIG/helpers/git.sh"
 
 # Common patterns
 cd_repo_root                    # Change to git root
@@ -568,32 +568,32 @@ esac
 ### Debug Script Execution
 ```bash
 # Run with debug output
-bash -x ~/.local/bin/drun script-name
+bash -x ~/.local/bin/dr script-name
 
 # Check script syntax
 bash -n ~/.config/dotrun/bin/script-name.sh
 
 # Verbose DotRun execution
-DRUN_DEBUG=1 drun script-name
+DR_DEBUG=1 dr script-name
 ```
 
 ### Verify Installation
 ```bash
 # Check DotRun installation
-which drun
-drun --version
+which dr
+dr --version
 
 # Check directory structure
 ls -la ~/.config/dotrun/
 
 # Test basic functionality
-drun -l
+dr -l
 ```
 
 ### Collection Debugging
 ```bash
 # List collection details
-drun collections list --verbose
+dr collections list --verbose
 
 # Check collection structure
 ls -la ~/.config/dotrun/collections/collection-name/
@@ -608,15 +608,15 @@ find ~/.config/dotrun/collections -name "*.sh" -exec bash -n {} \;
 
 | Command | Description |
 |---------|-------------|
-| `drun -l` | List all scripts |
-| `drun -L` | List scripts with descriptions |
-| `drun add name` | Create new script |
-| `drun edit name` | Edit script |
-| `drun move old new` | Move/rename script |
-| `drun help name` | Show script help |
-| `drun docs name` | Show full documentation |
-| `drun import url name` | Import collection |
-| `drun collections list` | List collections |
-| `drun script-name` | Run script |
+| `dr -l` | List all scripts |
+| `dr -L` | List scripts with descriptions |
+| `dr add name` | Create new script |
+| `dr edit name` | Edit script |
+| `dr move old new` | Move/rename script |
+| `dr help name` | Show script help |
+| `dr docs name` | Show full documentation |
+| `dr import url name` | Import collection |
+| `dr collections list` | List collections |
+| `dr script-name` | Run script |
 
 For more examples and use cases, see the [Quick Start Tutorial](Quick-Start-Tutorial) and [Workflow Recipes](Workflow-Recipes).

@@ -19,7 +19,7 @@ DotRun features a comprehensive documentation system:
 
 - **Inline Docs**: Embedded documentation in scripts using `### DOC` blocks
 - **Markdown Files**: Standalone documentation in the `docs/` directory
-- **Auto-rendering**: View formatted docs with `drun help` command
+- **Auto-rendering**: View formatted docs with `dr help` command
 - **Cross-references**: Link between scripts and documentation
 
 ## Inline Documentation
@@ -36,7 +36,7 @@ Every script should include a `### DOC` block:
 # Detailed description of what this script does,
 # why it exists, and when to use it.
 #
-# Usage: drun scriptname [options] [arguments]
+# Usage: dr scriptname [options] [arguments]
 #
 # Options:
 #   -h, --help      Show this help message
@@ -47,8 +47,8 @@ Every script should include a `### DOC` block:
 #   arg2    Optional second argument
 #
 # Examples:
-#   drun scriptname arg1
-#   drun scriptname -v arg1 arg2
+#   dr scriptname arg1
+#   dr scriptname -v arg1 arg2
 ### DOC
 
 # Script implementation...
@@ -71,7 +71,7 @@ Every script should include a `### DOC` block:
 # Description:
 #   Detailed explanation of the script's purpose
 #
-# Usage: drun scriptname [options] arguments
+# Usage: dr scriptname [options] arguments
 #
 # Options:
 #   -h, --help          Show help
@@ -83,9 +83,9 @@ Every script should include a `### DOC` block:
 #   output    Output location (optional)
 #
 # Examples:
-#   drun scriptname input.txt
-#   drun scriptname -f input.txt output.txt
-#   drun scriptname --dry-run directory/
+#   dr scriptname input.txt
+#   dr scriptname -f input.txt output.txt
+#   dr scriptname --dry-run directory/
 #
 # Environment Variables:
 #   CONFIG_PATH    Path to configuration (default: ~/.config)
@@ -106,7 +106,7 @@ Every script should include a `### DOC` block:
 #   - Creates backup before processing
 #
 # See Also:
-#   - drun related-script
+#   - dr related-script
 #   - Documentation: docs/detailed-guide.md
 ### DOC
 ```
@@ -150,13 +150,13 @@ Every script should include a `### DOC` block:
 # Examples:
 #
 #   Basic usage:
-#     drun deploy-app myapp
+#     dr deploy-app myapp
 #
 #   With environment:
-#     ENV=staging drun deploy-app myapp
+#     ENV=staging dr deploy-app myapp
 #
 #   Full options:
-#     drun deploy-app \
+#     dr deploy-app \
 #       --environment production \
 #       --region us-east-1 \
 #       --version 1.2.3 \
@@ -164,7 +164,7 @@ Every script should include a `### DOC` block:
 #       myapp
 #
 #   Using config file:
-#     drun deploy-app --config deploy.yml myapp
+#     dr deploy-app --config deploy.yml myapp
 ### DOC
 ```
 
@@ -174,13 +174,13 @@ Every script should include a `### DOC` block:
 
 ```bash
 # Create new documentation
-drun doc create getting-started
+dr doc create getting-started
 
 # Create with category
-drun doc create guides/deployment
+dr doc create guides/deployment
 
 # Create from template
-drun doc create api-guide --template=api-doc
+dr doc create api-guide --template=api-doc
 ```
 
 ### Documentation Structure
@@ -244,14 +244,14 @@ Detailed usage instructions.
 
 ```bash
 # Example command
-drun example-script
+dr example-script
 ```
 
 ### Example 2: Advanced Usage
 
 ```bash
 # Advanced example
-drun example-script --option value
+dr example-script --option value
 ```
 
 ## Troubleshooting
@@ -261,7 +261,7 @@ Common issues and solutions.
 ## Related Documentation
 
 - [Related Guide](related-guide.md)
-- Script: `drun help scriptname`
+- Script: `dr help scriptname`
 ```
 
 ### Linking Scripts and Docs
@@ -275,7 +275,7 @@ Reference documentation from scripts:
 # Brief description
 #
 # For detailed information, see:
-#   drun doc view deployment-guide
+#   dr doc view deployment-guide
 #
 # Related documentation:
 #   - docs/guides/deployment.md
@@ -288,11 +288,11 @@ Reference scripts from documentation:
 ```markdown
 ## Related Scripts
 
-- `drun deploy-staging` - Deploy to staging environment
-- `drun deploy-production` - Deploy to production
-- `drun rollback` - Rollback deployment
+- `dr deploy-staging` - Deploy to staging environment
+- `dr deploy-production` - Deploy to production
+- `dr rollback` - Rollback deployment
 
-Run `drun help <script>` for detailed usage.
+Run `dr help <script>` for detailed usage.
 ```
 
 ## Documentation Commands
@@ -301,32 +301,32 @@ Run `drun help <script>` for detailed usage.
 
 ```bash
 # View script documentation
-drun help scriptname
-drun help git/cleanup
+dr help scriptname
+dr help git/cleanup
 
 # View markdown documentation
-drun doc view getting-started
-drun doc view guides/deployment
+dr doc view getting-started
+dr doc view guides/deployment
 
 # Open in browser (if glow installed)
-drun doc view --browser api-guide
+dr doc view --browser api-guide
 ```
 
 ### Managing Documentation
 
 ```bash
 # List all documentation
-drun doc list
+dr doc list
 
 # Search documentation
-drun doc search "deployment"
-drun doc search "api" --category guides
+dr doc search "deployment"
+dr doc search "api" --category guides
 
 # Edit documentation
-drun doc edit getting-started
+dr doc edit getting-started
 
 # Remove documentation
-drun doc rm outdated-guide
+dr doc rm outdated-guide
 ```
 
 ### Documentation Index
@@ -380,7 +380,7 @@ Use consistent documentation format:
 # Can be multiple lines.
 #
 # [Empty line]
-# Usage: drun scriptname [options] <required> [optional]
+# Usage: dr scriptname [options] <required> [optional]
 #
 # [Rest of documentation sections]
 ### DOC
@@ -393,13 +393,13 @@ Provide realistic examples:
 ```bash
 # Examples:
 #   # Deploy to staging with defaults
-#   drun deploy staging
+#   dr deploy staging
 #
 #   # Deploy specific version to production
-#   drun deploy production --version 1.2.3
+#   dr deploy production --version 1.2.3
 #
 #   # Dry run to see what would happen
-#   drun deploy production --dry-run
+#   dr deploy production --dry-run
 ```
 
 ### 3. Dependency Documentation
@@ -439,8 +439,8 @@ Link related resources:
 ```bash
 # See Also:
 #   Scripts:
-#     - drun deploy-staging (test deployment first)
-#     - drun rollback (revert deployment)
+#     - dr deploy-staging (test deployment first)
+#     - dr rollback (revert deployment)
 #   Documentation:
 #     - docs/deployment-guide.md
 #     - docs/troubleshooting.md
@@ -460,7 +460,7 @@ Link related resources:
 # Deploys the application to production environment with
 # health checks, rollback capability, and notifications.
 #
-# Usage: drun deploy/production [options] <version>
+# Usage: dr deploy/production [options] <version>
 #
 # Options:
 #   -h, --help              Show this help
@@ -474,13 +474,13 @@ Link related resources:
 #
 # Examples:
 #   # Deploy specific version
-#   drun deploy/production v1.2.3
+#   dr deploy/production v1.2.3
 #
 #   # Deploy with auto-rollback
-#   drun deploy/production --rollback-on-failure v1.2.3
+#   dr deploy/production --rollback-on-failure v1.2.3
 #
 #   # Preview deployment
-#   drun deploy/production --dry-run v1.2.3
+#   dr deploy/production --dry-run v1.2.3
 #
 # Environment Variables:
 #   DEPLOY_KEY       SSH key for deployment (required)
@@ -505,8 +505,8 @@ Link related resources:
 #   - Logs all actions to ~/.config/dotrun/logs/deploy.log
 #
 # See Also:
-#   - drun deploy/staging (test first)
-#   - drun rollback/production
+#   - dr deploy/staging (test first)
+#   - dr rollback/production
 #   - docs/deployment-guide.md
 #
 # Version: 3.2.1
@@ -546,7 +546,7 @@ Before deploying, ensure you have:
    - Deployment permissions in GitHub
 
 2. **Tools Installed**
-   - DotRun: `drun --version`
+   - DotRun: `dr --version`
    - Git: `git --version`
    - SSH: `ssh -V`
 
@@ -562,13 +562,13 @@ Always test in staging first:
 
 ```bash
 # Deploy to staging
-drun deploy/staging v1.2.3
+dr deploy/staging v1.2.3
 
 # Run integration tests
-drun test/integration staging
+dr test/integration staging
 
 # Check logs
-drun logs/staging --tail 100
+dr logs/staging --tail 100
 ```
 
 ## Production Deployment
@@ -577,23 +577,23 @@ drun logs/staging --tail 100
 
 ```bash
 # Deploy specific version
-drun deploy/production v1.2.3
+dr deploy/production v1.2.3
 
 # Monitor deployment
-drun monitor/deployment production
+dr monitor/deployment production
 ```
 
 ### Advanced Options
 
 ```bash
 # Deploy with auto-rollback
-drun deploy/production \
+dr deploy/production \
   --rollback-on-failure \
   --health-timeout 600 \
   v1.2.3
 
 # Blue-green deployment
-drun deploy/production \
+dr deploy/production \
   --strategy blue-green \
   --switch-timeout 30 \
   v1.2.3
@@ -611,7 +611,7 @@ The deployment automatically runs health checks:
 Manual health check:
 
 ```bash
-drun health/production --verbose
+dr health/production --verbose
 ```
 
 ## Rollback Procedures
@@ -629,13 +629,13 @@ If health checks fail with `--rollback-on-failure`:
 
 ```bash
 # Rollback to previous version
-drun rollback/production
+dr rollback/production
 
 # Rollback to specific version
-drun rollback/production v1.2.2
+dr rollback/production v1.2.2
 
 # Emergency rollback (skip checks)
-drun rollback/production --emergency
+dr rollback/production --emergency
 ```
 
 ## Troubleshooting
@@ -645,22 +645,22 @@ drun rollback/production --emergency
 **Deployment Hangs**
 ```bash
 # Check deployment status
-drun status/deployment production
+dr status/deployment production
 
 # View detailed logs
-drun logs/deployment --verbose
+dr logs/deployment --verbose
 
 # Force cleanup
-drun cleanup/deployment production
+dr cleanup/deployment production
 ```
 
 **Health Check Failures**
 ```bash
 # Run detailed health check
-drun health/production --debug
+dr health/production --debug
 
 # Check specific service
-drun health/production --service api
+dr health/production --service api
 ```
 
 **Permission Errors**
@@ -669,7 +669,7 @@ drun health/production --service api
 ssh -i $DEPLOY_KEY deploy@prod-server
 
 # Check deployment permissions
-drun check/permissions production
+dr check/permissions production
 ```
 
 ### Emergency Procedures
@@ -678,17 +678,17 @@ In case of critical issues:
 
 1. **Immediate Rollback**
    ```bash
-   drun rollback/production --emergency
+   dr rollback/production --emergency
    ```
 
 2. **Notify Team**
    ```bash
-   drun notify/emergency "Production deployment failed"
+   dr notify/emergency "Production deployment failed"
    ```
 
 3. **Gather Diagnostics**
    ```bash
-   drun diagnose/production > incident-report.txt
+   dr diagnose/production > incident-report.txt
    ```
 
 ## Related Documentation
@@ -699,16 +699,16 @@ In case of critical issues:
 
 ## Related Scripts
 
-- `drun deploy/staging` - Deploy to staging
-- `drun deploy/production` - Deploy to production
-- `drun rollback/production` - Rollback production
-- `drun health/production` - Health checks
-- `drun monitor/deployment` - Monitor deployment
-- `drun logs/deployment` - View deployment logs
+- `dr deploy/staging` - Deploy to staging
+- `dr deploy/production` - Deploy to production
+- `dr rollback/production` - Rollback production
+- `dr health/production` - Health checks
+- `dr monitor/deployment` - Monitor deployment
+- `dr logs/deployment` - View deployment logs
 
 ---
 
-For script-specific help, run: `drun help <script-name>`
+For script-specific help, run: `dr help <script-name>`
 ```
 
 ## Next Steps

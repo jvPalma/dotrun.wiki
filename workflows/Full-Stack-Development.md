@@ -16,7 +16,7 @@ Complete workflow guide for web development teams using React frontend, Node.js 
 ```bash
 # Initialize collection
 mkdir fullstack-tools && cd fullstack-tools
-drun export . fullstack-tools --git
+dr export . fullstack-tools --git
 
 # Create collection structure
 mkdir -p bin/{frontend,backend,database,deployment}
@@ -24,7 +24,7 @@ mkdir -p docs/{frontend,backend,database,deployment}
 mkdir -p helpers
 ```
 
-**Collection Metadata** (`.drun-collection.yml`):
+**Collection Metadata** (`dotrun.collection.yml`):
 ```yaml
 name: "fullstack-tools"
 description: "Complete web development workflow tools"
@@ -60,7 +60,7 @@ categories:
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node npm
 
 main() {
@@ -97,7 +97,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node npm
 
 main() {
@@ -135,7 +135,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node npm
 
 main() {
@@ -184,7 +184,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg node npm
 
 main() {
@@ -196,7 +196,7 @@ main() {
     echo "🚀 Starting Node.js development server..."
     
     # Check database connection
-    if ! drun backend/check-db-connection; then
+    if ! dr backend/check-db-connection; then
         echo "⚠️  Database connection failed, starting anyway..."
     fi
     
@@ -227,7 +227,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg psql
 
 main() {
@@ -264,7 +264,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg curl jq
 
 main() {
@@ -323,7 +323,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg psql docker
 
 main() {
@@ -375,7 +375,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg psql
 
 main() {
@@ -408,7 +408,7 @@ main() {
             psql "$db_url" -c "SELECT * FROM schema_migrations ORDER BY version DESC LIMIT 10;"
             ;;
         *)
-            echo "Usage: drun database/migrate [up|down|status]"
+            echo "Usage: dr database/migrate [up|down|status]"
             exit 1
             ;;
     esac
@@ -431,8 +431,8 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/git.sh"
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/git.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker
 
 main() {
@@ -449,7 +449,7 @@ main() {
     # Build frontend
     echo "🏗️  Building frontend..."
     cd frontend/
-    drun fullstack/build-production
+    dr fullstack/build-production
     cd ..
     
     # Build backend Docker image
@@ -465,13 +465,13 @@ main() {
     sleep 30
     
     # Health check
-    if drun deployment/health-check staging; then
+    if dr deployment/health-check staging; then
         echo "✅ Staging deployment successful!"
         echo "🌐 Frontend: https://staging.myapp.com"
         echo "🔗 API: https://api-staging.myapp.com"
     else
         echo "❌ Health check failed"
-        drun deployment/rollback staging
+        dr deployment/rollback staging
         exit 1
     fi
 }
@@ -489,7 +489,7 @@ main "$@"
 ### DOC
 set -euo pipefail
 
-source "$DRUN_CONFIG/helpers/pkg.sh"
+source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg curl
 
 main() {
@@ -551,35 +551,35 @@ main "$@"
 
 ```bash
 # Team member imports collection
-drun import git@github.com:company/fullstack-tools.git fs
+dr import git@github.com:company/fullstack-tools.git fs
 
 # Start development environment
-drun fs/database/setup-dev
-drun fs/backend/dev-server &
-drun fs/frontend/dev-server
+dr fs/database/setup-dev
+dr fs/backend/dev-server &
+dr fs/frontend/dev-server
 
 # Run tests before committing
-drun fs/frontend/run-tests
-drun fs/backend/test-api
+dr fs/frontend/run-tests
+dr fs/backend/test-api
 
 # Build and test
-drun fs/frontend/build-production
-drun fs/backend/run-tests
+dr fs/frontend/build-production
+dr fs/backend/run-tests
 
 # Deploy to staging
-drun fs/deployment/deploy-staging
+dr fs/deployment/deploy-staging
 ```
 
 ### Code Review Workflow
 
 ```bash
 # Reviewer runs automated checks
-drun fs/frontend/run-tests unit
-drun fs/backend/test-api http://localhost:3001
-drun fs/deployment/health-check staging
+dr fs/frontend/run-tests unit
+dr fs/backend/test-api http://localhost:3001
+dr fs/deployment/health-check staging
 
 # Performance testing
-drun fs/frontend/build-production
+dr fs/frontend/build-production
 ls -la frontend/build/  # Check bundle sizes
 ```
 
@@ -587,16 +587,16 @@ ls -la frontend/build/  # Check bundle sizes
 
 ```bash
 # Final testing
-drun fs/frontend/run-tests all
-drun fs/backend/test-api
+dr fs/frontend/run-tests all
+dr fs/backend/test-api
 
 # Deploy to staging for final QA
-drun fs/deployment/deploy-staging
-drun fs/deployment/health-check staging
+dr fs/deployment/deploy-staging
+dr fs/deployment/health-check staging
 
 # Production deployment (after approval)
-drun fs/deployment/deploy-production
-drun fs/deployment/health-check production
+dr fs/deployment/deploy-production
+dr fs/deployment/health-check production
 ```
 
 ## Integration with CI/CD
@@ -615,11 +615,11 @@ jobs:
       - name: Install DotRun
         run: curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
       - name: Import team tools
-        run: drun import . fs
+        run: dr import . fs
       - name: Run frontend tests
-        run: drun fs/frontend/run-tests
+        run: dr fs/frontend/run-tests
       - name: Run backend tests
-        run: drun fs/backend/test-api
+        run: dr fs/backend/test-api
       
   deploy:
     needs: test
@@ -627,7 +627,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to staging
-        run: drun fs/deployment/deploy-staging
+        run: dr fs/deployment/deploy-staging
 ```
 
 ## Best Practices

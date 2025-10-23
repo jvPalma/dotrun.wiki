@@ -22,11 +22,11 @@
 ### DOC
 # hello - Simple greeting script
 #
-# Usage: drun hello [name]
+# Usage: dr hello [name]
 #
 # Examples:
-#   drun hello
-#   drun hello Alice
+#   dr hello
+#   dr hello Alice
 ### DOC
 
 name="${1:-World}"
@@ -40,7 +40,7 @@ echo "Hello, $name!"
 ### DOC
 # prompt - Interactive user input example
 #
-# Usage: drun prompt
+# Usage: dr prompt
 ### DOC
 
 read -p "What's your name? " name
@@ -56,7 +56,7 @@ echo "Hello $name! $color is a great color!"
 ### DOC
 # args-demo - Demonstrate argument parsing
 #
-# Usage: drun args-demo [options] <file>
+# Usage: dr args-demo [options] <file>
 #
 # Options:
 #   -v, --verbose    Enable verbose output
@@ -108,13 +108,13 @@ done
 ### DOC
 # git/quick-commit - Fast git commit with generated message
 #
-# Usage: drun git/quick-commit [message]
+# Usage: dr git/quick-commit [message]
 #
 # If no message provided, generates one from changes
 #
 # Examples:
-#   drun git/quick-commit
-#   drun git/quick-commit "Fix typo"
+#   dr git/quick-commit
+#   dr git/quick-commit "Fix typo"
 ### DOC
 
 set -euo pipefail
@@ -157,7 +157,7 @@ echo "✓ Committed: $message"
 #
 # Safely removes local branches that have been merged to main/master
 #
-# Usage: drun git/branch-cleanup [--dry-run]
+# Usage: dr git/branch-cleanup [--dry-run]
 #
 # Options:
 #   --dry-run    Show what would be deleted
@@ -207,7 +207,7 @@ fi
 #
 # Creates a PR with a standard template and opens in browser
 #
-# Usage: drun git/pr-create [title]
+# Usage: dr git/pr-create [title]
 #
 # Requires: gh (GitHub CLI)
 ### DOC
@@ -266,14 +266,14 @@ gh pr create --title "$title" --body "$body" --web
 ### DOC
 # dev/react-component - Generate React component boilerplate
 #
-# Usage: drun dev/react-component <ComponentName> [--typescript]
+# Usage: dr dev/react-component <ComponentName> [--typescript]
 #
 # Options:
 #   --typescript    Generate TypeScript component
 #
 # Examples:
-#   drun dev/react-component Button
-#   drun dev/react-component Card --typescript
+#   dr dev/react-component Button
+#   dr dev/react-component Card --typescript
 ### DOC
 
 set -euo pipefail
@@ -363,7 +363,7 @@ echo "✓ Created $COMPONENT_NAME component in ./$COMPONENT_NAME/"
 ### DOC
 # dev/api-test - Run API endpoint tests
 #
-# Usage: drun dev/api-test <endpoint> [--method GET|POST|PUT|DELETE]
+# Usage: dr dev/api-test <endpoint> [--method GET|POST|PUT|DELETE]
 #
 # Options:
 #   --method    HTTP method (default: GET)
@@ -371,8 +371,8 @@ echo "✓ Created $COMPONENT_NAME component in ./$COMPONENT_NAME/"
 #   --token     Auth token
 #
 # Examples:
-#   drun dev/api-test /users
-#   drun dev/api-test /users --method POST --data '{"name":"John"}'
+#   dr dev/api-test /users
+#   dr dev/api-test /users --method POST --data '{"name":"John"}'
 ### DOC
 
 set -euo pipefail
@@ -433,7 +433,7 @@ eval "$CURL_CMD" | jq '.' || eval "$CURL_CMD"
 ### DOC
 # deploy/docker - Deploy application with Docker
 #
-# Usage: drun deploy/docker <environment> [--build]
+# Usage: dr deploy/docker <environment> [--build]
 #
 # Arguments:
 #   environment    Target environment (dev|staging|prod)
@@ -442,8 +442,8 @@ eval "$CURL_CMD" | jq '.' || eval "$CURL_CMD"
 #   --build        Rebuild images before deploying
 #
 # Examples:
-#   drun deploy/docker staging
-#   drun deploy/docker prod --build
+#   dr deploy/docker staging
+#   dr deploy/docker prod --build
 ### DOC
 
 set -euo pipefail
@@ -507,7 +507,7 @@ fi
 ### DOC
 # deploy/k8s - Deploy to Kubernetes cluster
 #
-# Usage: drun deploy/k8s <app> <version> [--namespace prod]
+# Usage: dr deploy/k8s <app> <version> [--namespace prod]
 #
 # Arguments:
 #   app         Application name
@@ -518,8 +518,8 @@ fi
 #   --dry-run      Show what would be deployed
 #
 # Examples:
-#   drun deploy/k8s myapp v1.2.3
-#   drun deploy/k8s myapp v1.2.3 --namespace production
+#   dr deploy/k8s myapp v1.2.3
+#   dr deploy/k8s myapp v1.2.3 --namespace production
 ### DOC
 
 set -euo pipefail
@@ -584,7 +584,7 @@ fi
 ### DOC
 # utils/backup - Backup important directories
 #
-# Usage: drun utils/backup [--compress]
+# Usage: dr utils/backup [--compress]
 #
 # Options:
 #   --compress    Compress backup with gzip
@@ -658,7 +658,7 @@ du -sh "$BACKUP_DEST/backup_$TIMESTAMP"*
 ### DOC
 # utils/sysinfo - Display system information
 #
-# Usage: drun utils/sysinfo [--json]
+# Usage: dr utils/sysinfo [--json]
 #
 # Options:
 #   --json    Output in JSON format
@@ -788,7 +788,7 @@ retry() {
 ### DOC
 # team/onboard - Set up new team member environment
 #
-# Usage: drun team/onboard <email>
+# Usage: dr team/onboard <email>
 #
 # Sets up:
 #   - Git configuration
@@ -868,10 +868,10 @@ done
 # Import team scripts
 echo "5. Importing team DotRun scripts..."
 if [[ -f ~/Downloads/team-scripts.tar.gz ]]; then
-    drun collection import ~/Downloads/team-scripts.tar.gz
+    dr collection import ~/Downloads/team-scripts.tar.gz
 else
     echo "Download team-scripts.tar.gz and run:"
-    echo "  drun collection import ~/Downloads/team-scripts.tar.gz"
+    echo "  dr collection import ~/Downloads/team-scripts.tar.gz"
 fi
 
 echo ""
@@ -879,7 +879,7 @@ echo "✓ Onboarding complete!"
 echo ""
 echo "Next steps:"
 echo "1. Review team documentation in $PROJECTS_DIR/docs"
-echo "2. Run 'drun team/setup-dev' to configure development environment"
+echo "2. Run 'dr team/setup-dev' to configure development environment"
 echo "3. Join #dev-team Slack channel"
 ```
 
@@ -892,7 +892,7 @@ echo "3. Join #dev-team Slack channel"
 ### DOC
 # advanced/parallel-process - Process files in parallel
 #
-# Usage: drun advanced/parallel-process <directory>
+# Usage: dr advanced/parallel-process <directory>
 #
 # Processes all .log files in parallel using GNU parallel
 ### DOC
@@ -939,7 +939,7 @@ echo "✓ Processing complete"
 ### DOC
 # advanced/state-machine - Example state machine implementation
 #
-# Usage: drun advanced/state-machine
+# Usage: dr advanced/state-machine
 #
 # Demonstrates a simple state machine pattern
 ### DOC

@@ -31,13 +31,13 @@ DotRun provides comprehensive script management capabilities:
 
 ```bash
 # Create a simple script
-drun add hello
+dr add hello
 
 # Create with category
-drun add git/cleanup
+dr add git/cleanup
 
 # Create nested categories
-drun add deploy/aws/production
+dr add deploy/aws/production
 ```
 
 ### Using Templates
@@ -46,10 +46,10 @@ DotRun includes built-in templates:
 
 ```bash
 # Use default template
-drun add myscript
+dr add myscript
 
 # Use specific template
-drun add deploy/prod --template=deploy
+dr add deploy/prod --template=deploy
 
 # List available templates
 ls ~/.config/dotrun/templates/
@@ -68,7 +68,7 @@ cat > ~/.config/dotrun/templates/api.sh << 'EOF'
 #
 # Description: Template for API interaction scripts
 #
-# Usage: drun {{SCRIPT_NAME}} [endpoint]
+# Usage: dr {{SCRIPT_NAME}} [endpoint]
 ### DOC
 
 API_BASE="${API_BASE:-https://api.example.com}"
@@ -79,7 +79,7 @@ curl -H "Authorization: Bearer $API_KEY" \
 EOF
 
 # Use custom template
-drun add api/users --template=api
+dr add api/users --template=api
 ```
 
 ## Organizing Scripts
@@ -144,13 +144,13 @@ EOF
 
 ```bash
 # Edit script (opens in $EDITOR)
-drun edit deploy/staging
+dr edit deploy/staging
 
 # Edit with specific editor
-EDITOR=vim drun edit utils/backup
+EDITOR=vim dr edit utils/backup
 
 # Edit category README
-drun edit git/README.md
+dr edit git/README.md
 ```
 
 ### Direct File Editing
@@ -189,16 +189,16 @@ done
 
 ```bash
 # Rename a script
-drun mv old-name new-name
+dr mv old-name new-name
 
 # Move to category
-drun mv cleanup git/cleanup
+dr mv cleanup git/cleanup
 
 # Move between categories
-drun mv utils/deploy deploy/staging
+dr mv utils/deploy deploy/staging
 
 # Rename category (move all scripts)
-drun mv docker/ containers/
+dr mv docker/ containers/
 ```
 
 ### Preserving References
@@ -207,14 +207,14 @@ When moving scripts, update references:
 
 ```bash
 # Before moving
-grep -r "drun oldname" ~/.config/dotrun/
+grep -r "dr oldname" ~/.config/dotrun/
 
 # Move script
-drun mv oldname newname
+dr mv oldname newname
 
 # Update references
 find ~/.config/dotrun -type f -exec \
-    sed -i 's/drun oldname/drun newname/g' {} \;
+    sed -i 's/dr oldname/dr newname/g' {} \;
 ```
 
 ### Moving with Git
@@ -235,13 +235,13 @@ git commit -m "Reorganize: Move old-script to new-category/new-script"
 
 ```bash
 # Remove a script
-drun rm deploy/old-version
+dr rm deploy/old-version
 
 # Remove with confirmation
-drun rm deploy/production  # Prompts for confirmation
+dr rm deploy/production  # Prompts for confirmation
 
 # Remove category (if empty)
-drun rm docker/
+dr rm docker/
 ```
 
 ### Backup Before Removal
@@ -249,7 +249,7 @@ drun rm docker/
 ```bash
 # Backup script before removing
 cp ~/.config/dotrun/bin/deploy/old ~/backup/
-drun rm deploy/old
+dr rm deploy/old
 
 # Or use Git
 cd ~/.config/dotrun
@@ -263,12 +263,12 @@ git commit -m "Remove: Deprecated deployment script"
 ```bash
 # Remove all scripts in category
 for script in ~/.config/dotrun/bin/temp/*; do
-    drun rm "temp/$(basename "$script")"
+    dr rm "temp/$(basename "$script")"
 done
 
 # Remove by pattern
 find ~/.config/dotrun/bin -name "*-old" -type f | while read -r script; do
-    drun rm "${script#~/.config/dotrun/bin/}"
+    dr rm "${script#~/.config/dotrun/bin/}"
 done
 ```
 
@@ -278,26 +278,26 @@ done
 
 ```bash
 # List all scripts
-drun -l
-drun --list
+dr -l
+dr --list
 
 # List with descriptions
-drun -L
-drun --list-verbose
+dr -L
+dr --list-verbose
 
 # List specific category
-drun -l git/
-drun -L deploy/
+dr -l git/
+dr -L deploy/
 ```
 
 ### Search Functionality
 
 ```bash
 # Search by name
-drun -l | grep deploy
+dr -l | grep deploy
 
 # Search by description
-drun -L | grep -i "cleanup"
+dr -L | grep -i "cleanup"
 
 # Find scripts by content
 grep -r "aws" ~/.config/dotrun/bin/
