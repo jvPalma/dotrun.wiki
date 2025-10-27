@@ -1,4 +1,5 @@
 # Script Development Guide
+
 **Skill Level: Intermediate**
 
 This comprehensive guide covers creating, managing, and organizing scripts in DotRun. Learn everything from basic script creation to advanced organization patterns.
@@ -19,21 +20,21 @@ This comprehensive guide covers creating, managing, and organizing scripts in Do
 
 ### Basic Script Creation
 
-The `dr add` command creates new scripts with proper structure and documentation templates:
+The `dr set` command creates new scripts with proper structure and documentation templates:
 
 ```bash
 # Create a simple script
-dr add myscript                    # Creates myscript.sh in bin/
+dr set myscript # Creates myscript.sh in bin/
 
 # Create organized scripts
-dr add git/mybranchtool           # Creates bin/git/mybranchtool.sh
-dr add deploy/staging             # Creates bin/deploy/staging.sh
-dr add utils/cleanup              # Creates bin/utils/cleanup.sh
+dr set git/mybranchtool # Creates bin/git/mybranchtool.sh
+dr set deploy/staging   # Creates bin/deploy/staging.sh
+dr set utils/cleanup    # Creates bin/utils/cleanup.sh
 ```
 
 ### What Happens During Creation
 
-When you create a new script with `dr add`, DotRun automatically:
+When you create a new script with `dr set`, DotRun automatically:
 
 - ✅ **Creates script file** with executable permissions
 - ✅ **Adds documentation template** with `### DOC` sections
@@ -58,11 +59,11 @@ source "$DR_CONFIG/helpers/pkg.sh"
 source "$DR_CONFIG/helpers/git.sh"
 
 main() {
-    echo "🚀 Running myscript..."
-    
-    # Your script logic here
-    
-    echo "✅ Script completed successfully!"
+  echo "🚀 Running myscript..."
+
+  # Your script logic here
+
+  echo "✅ Script completed successfully!"
 }
 
 main "$@"
@@ -100,27 +101,30 @@ DotRun encourages organizing scripts by category or function:
 ### Best Organization Patterns
 
 #### By Technology Stack
+
 ```bash
-dr add react/component-generator
-dr add node/api-tester
-dr add python/data-processor
-dr add go/service-builder
+dr set react/component-generator
+dr set node/api-tester
+dr set python/data-processor
+dr set go/service-builder
 ```
 
 #### By Workflow Stage
+
 ```bash
-dr add development/setup-env
-dr add testing/run-suite
-dr add staging/deploy
-dr add production/deploy
+dr set development/setup-env
+dr set testing/run-suite
+dr set staging/deploy
+dr set production/deploy
 ```
 
 #### By Team Function
+
 ```bash
-dr add frontend/build-assets
-dr add backend/migrate-db
-dr add devops/scale-cluster
-dr add qa/run-tests
+dr set frontend/build-assets
+dr set backend/migrate-db
+dr set devops/scale-cluster
+dr set qa/run-tests
 ```
 
 ---
@@ -132,6 +136,7 @@ DotRun provides powerful commands for reorganizing your scripts while maintainin
 ### Available Commands
 
 All these commands work identically:
+
 ```bash
 dr move <source> <destination>    # Primary command
 dr rename <source> <destination>  # Alias for move
@@ -150,6 +155,7 @@ dr mv backupTool enhanced-backup
 ```
 
 **What happens:**
+
 - ✅ Script file renamed: `oldName.sh` → `newName.sh`
 - ✅ Documentation renamed: `docs/oldName.md` → `docs/newName.md`
 - ✅ Script references updated in documentation
@@ -170,6 +176,7 @@ dr move gitTool git/advanced/branch-manager
 ```
 
 **What happens:**
+
 - ✅ Script moved: `deployScript.sh` → `deployment/deploy.sh`
 - ✅ Documentation moved: `docs/deployScript.md` → `docs/deployment/deploy.md`
 - ✅ Directory structure created automatically
@@ -190,6 +197,7 @@ dr move project/frontend/old-build frontend/build-optimized
 ```
 
 **What happens:**
+
 - ✅ Script moved between directories with full path update
 - ✅ Documentation follows the same path structure
 - ✅ Old directories cleaned up if empty
@@ -210,6 +218,7 @@ dr move legacy/old-git-tool git/modern/branch-manager
 ```
 
 **What happens:**
+
 - ✅ Complete relocation with new name
 - ✅ Documentation structure mirrors script organization
 - ✅ All references and links updated
@@ -220,26 +229,31 @@ dr move legacy/old-git-tool git/modern/branch-manager
 DotRun's move operation is comprehensive and updates:
 
 #### 1. Script Files
+
 - Script file physically moved/renamed
 - Executable permissions preserved
 - File modification dates maintained
 
 #### 2. Documentation Files
+
 - Markdown documentation moved to corresponding location
 - Internal documentation references updated
 - Cross-references between docs updated
 
 #### 3. Script Content
+
 - Script name references in `### DOC` sections updated
 - Usage examples updated if they reference the script name
 - Help text and error messages updated
 
 #### 4. Directory Management
+
 - New directories created as needed
 - Empty directories cleaned up automatically
 - Proper directory permissions set
 
 #### 5. Validation and Safety
+
 - Prevents overwriting existing scripts
 - Validates source script exists
 - Ensures destination path is valid
@@ -298,7 +312,7 @@ Every script includes `### DOC` sections for inline help:
 #!/usr/bin/env bash
 ### DOC
 # Git branch cleanup tool with smart merge detection
-# 
+#
 # This script safely removes merged branches after confirming
 # they have been integrated into the main branch.
 #
@@ -324,15 +338,15 @@ Comprehensive documentation lives in corresponding markdown files:
 dr edit:docs git/branch-cleanup
 
 # View documentation
-dr help git/branch-cleanup        # Shows inline ### DOC sections
-dr docs git/branch-cleanup        # Shows full markdown documentation
+dr help git/branch-cleanup # Shows inline ### DOC sections
+dr docs git/branch-cleanup # Shows full markdown documentation
 ```
 
 ### Documentation Templates
 
 When creating scripts, documentation templates include:
 
-```markdown
+````markdown
 # Script Name
 
 Brief description of what the script does.
@@ -342,6 +356,7 @@ Brief description of what the script does.
 ```bash
 dr script-name [options] [arguments]
 ```
+````
 
 ## Options
 
@@ -366,7 +381,8 @@ dr script-name --option1 value
 ## Notes
 
 Important information about the script behavior, limitations, or special considerations.
-```
+
+````
 
 ---
 
@@ -383,14 +399,14 @@ set -euo pipefail
 
 main() {
     echo "🚀 Starting script..."
-    
+
     # Script logic here
-    
+
     echo "✅ Script completed!"
 }
 
 main "$@"
-```
+````
 
 ### Advanced Script Template
 
@@ -414,7 +430,7 @@ readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_OPTION="value"
 
 usage() {
-    cat << EOF
+  cat <<EOF
 Usage: dr $SCRIPT_NAME [OPTIONS] [ARGUMENTS]
 
 Description of what this script does.
@@ -433,59 +449,59 @@ EOF
 }
 
 validate_dependencies() {
-    validatePkg git docker
-    # Add other dependency checks
+  validatePkg git docker
+  # Add other dependency checks
 }
 
 parse_arguments() {
-    local option="$DEFAULT_OPTION"
-    local verbose=false
-    
-    while [[ $# -gt 0 ]]; do
-        case $1 in
-            -h|--help)
-                usage
-                exit 0
-                ;;
-            -v|--verbose)
-                verbose=true
-                shift
-                ;;
-            --option)
-                option="$2"
-                shift 2
-                ;;
-            *)
-                echo "❌ Unknown option: $1"
-                usage
-                exit 1
-                ;;
-        esac
-    done
-    
-    # Export parsed values for use in main
-    export PARSED_OPTION="$option"
-    export PARSED_VERBOSE="$verbose"
+  local option="$DEFAULT_OPTION"
+  local verbose=false
+
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      -h | --help)
+        usage
+        exit 0
+        ;;
+      -v | --verbose)
+        verbose=true
+        shift
+        ;;
+      --option)
+        option="$2"
+        shift 2
+        ;;
+      *)
+        echo "❌ Unknown option: $1"
+        usage
+        exit 1
+        ;;
+    esac
+  done
+
+  # Export parsed values for use in main
+  export PARSED_OPTION="$option"
+  export PARSED_VERBOSE="$verbose"
 }
 
 main() {
-    # Parse command line arguments
-    parse_arguments "$@"
-    
-    # Validate dependencies
-    validate_dependencies
-    
-    # Main script logic
-    echo "🚀 Starting $SCRIPT_NAME..."
-    
-    if [[ "$PARSED_VERBOSE" == "true" ]]; then
-        echo "🔍 Verbose mode enabled"
-        echo "📝 Option value: $PARSED_OPTION"
-    fi
-    
-    # Your script implementation here
-    
-    echo "✅ $SCRIPT_NAME completed successfully!"
+  # Parse command line arguments
+  parse_arguments "$@"
+
+  # Validate dependencies
+  validate_dependencies
+
+  # Main script logic
+  echo "🚀 Starting $SCRIPT_NAME..."
+
+  if [[ "$PARSED_VERBOSE" == "true" ]]; then
+    echo "🔍 Verbose mode enabled"
+    echo "📝 Option value: $PARSED_OPTION"
+  fi
+
+  # Your script implementation here
+
+  echo "✅ $SCRIPT_NAME completed successfully!"
 }
 
 main "$@"
@@ -506,22 +522,22 @@ source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git
 
 main() {
-    # Ensure we're in a git repository
-    cd_repo_root
-    
-    # Get current branch and default branch
-    local current_branch
-    current_branch=$(git_current_branch)
-    
-    local default_branch
-    default_branch=$(git_default_branch)
-    
-    echo "🌿 Current branch: $current_branch"
-    echo "🏠 Default branch: $default_branch"
-    
-    # Your git operations here
-    
-    echo "✅ Git operations completed!"
+  # Ensure we're in a git repository
+  cd_repo_root
+
+  # Get current branch and default branch
+  local current_branch
+  current_branch=$(git_current_branch)
+
+  local default_branch
+  default_branch=$(git_default_branch)
+
+  echo "🌿 Current branch: $current_branch"
+  echo "🏠 Default branch: $default_branch"
+
+  # Your git operations here
+
+  echo "✅ Git operations completed!"
 }
 
 main "$@"
@@ -534,11 +550,13 @@ main "$@"
 ### Naming Conventions
 
 #### Script Names
+
 - Use descriptive, kebab-case names: `branch-cleanup`, `deploy-staging`
 - Include action and context: `git-merge-tool`, `docker-build-image`
 - Avoid generic names: Use `database-backup` instead of `backup`
 
 #### Organization Names
+
 - Use clear category names: `git/`, `docker/`, `deployment/`
 - Group by technology or workflow: `frontend/`, `testing/`, `monitoring/`
 - Keep hierarchy shallow: Prefer `git/branch-cleanup` over `git/branch/cleanup`
@@ -546,12 +564,14 @@ main "$@"
 ### Documentation Standards
 
 #### Inline Documentation (`### DOC`)
+
 - Start with one-line description
 - Include usage examples
 - Document important options and flags
 - Note dependencies and requirements
 
 #### Markdown Documentation
+
 - Follow consistent structure (Usage, Options, Examples, Notes)
 - Include practical examples
 - Document edge cases and limitations
@@ -560,19 +580,22 @@ main "$@"
 ### Error Handling
 
 #### Use Proper Bash Options
+
 ```bash
-set -euo pipefail  # Exit on error, undefined vars, pipe failures
+set -euo pipefail # Exit on error, undefined vars, pipe failures
 ```
 
 #### Validate Inputs
+
 ```bash
 if [[ -z "$required_param" ]]; then
-    echo "❌ Required parameter missing"
-    exit 1
+  echo "❌ Required parameter missing"
+  exit 1
 fi
 ```
 
 #### Check Dependencies
+
 ```bash
 source "$DR_CONFIG/helpers/pkg.sh"
 validatePkg git docker kubectl
@@ -581,6 +604,7 @@ validatePkg git docker kubectl
 ### Security Considerations
 
 #### Never Hardcode Secrets
+
 ```bash
 # ❌ Bad
 PASSWORD="secret123"
@@ -590,16 +614,17 @@ PASSWORD="${PASSWORD:-$(read -s -p "Enter password: ")}"
 ```
 
 #### Validate File Paths
+
 ```bash
 # ❌ Bad
 rm -rf "$user_input"
 
 # ✅ Good
 if [[ "$user_input" =~ ^[a-zA-Z0-9/_-]+$ ]]; then
-    rm -rf "$user_input"
+  rm -rf "$user_input"
 else
-    echo "❌ Invalid path format"
-    exit 1
+  echo "❌ Invalid path format"
+  exit 1
 fi
 ```
 
@@ -617,45 +642,45 @@ fi
 set -euo pipefail
 
 main() {
-    local environment="${1:-staging}"
-    
-    case "$environment" in
-        development|dev)
-            deploy_to_development
-            ;;
-        staging|stage)
-            deploy_to_staging
-            ;;
-        production|prod)
-            deploy_to_production
-            ;;
-        *)
-            echo "❌ Unknown environment: $environment"
-            echo "Valid options: development, staging, production"
-            exit 1
-            ;;
-    esac
+  local environment="${1:-staging}"
+
+  case "$environment" in
+    development | dev)
+      deploy_to_development
+      ;;
+    staging | stage)
+      deploy_to_staging
+      ;;
+    production | prod)
+      deploy_to_production
+      ;;
+    *)
+      echo "❌ Unknown environment: $environment"
+      echo "Valid options: development, staging, production"
+      exit 1
+      ;;
+  esac
 }
 
 deploy_to_development() {
-    echo "🧪 Deploying to development..."
-    # Development-specific logic
+  echo "🧪 Deploying to development..."
+  # Development-specific logic
 }
 
 deploy_to_staging() {
-    echo "🎭 Deploying to staging..."
-    # Staging-specific logic
+  echo "🎭 Deploying to staging..."
+  # Staging-specific logic
 }
 
 deploy_to_production() {
-    echo "🚀 Deploying to production..."
-    # Production-specific logic with extra validation
-    read -p "Are you sure you want to deploy to production? [y/N]: " -n 1 -r
-    echo
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-        echo "❌ Production deployment cancelled"
-        exit 1
-    fi
+  echo "🚀 Deploying to production..."
+  # Production-specific logic with extra validation
+  read -p "Are you sure you want to deploy to production? [y/N]: " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+    echo "❌ Production deployment cancelled"
+    exit 1
+  fi
 }
 
 main "$@"
@@ -672,30 +697,30 @@ set -euo pipefail
 
 # Load configuration
 load_config() {
-    local config_file="${1:-config/deploy.yml}"
-    
-    if [[ ! -f "$config_file" ]]; then
-        echo "❌ Configuration file not found: $config_file"
-        exit 1
-    fi
-    
-    # Parse YAML configuration (simplified)
-    export APP_NAME=$(grep "app_name:" "$config_file" | cut -d: -f2 | xargs)
-    export IMAGE_TAG=$(grep "image_tag:" "$config_file" | cut -d: -f2 | xargs)
-    export REPLICAS=$(grep "replicas:" "$config_file" | cut -d: -f2 | xargs)
+  local config_file="${1:-config/deploy.yml}"
+
+  if [[ ! -f "$config_file" ]]; then
+    echo "❌ Configuration file not found: $config_file"
+    exit 1
+  fi
+
+  # Parse YAML configuration (simplified)
+  export APP_NAME=$(grep "app_name:" "$config_file" | cut -d: -f2 | xargs)
+  export IMAGE_TAG=$(grep "image_tag:" "$config_file" | cut -d: -f2 | xargs)
+  export REPLICAS=$(grep "replicas:" "$config_file" | cut -d: -f2 | xargs)
 }
 
 main() {
-    local environment="$1"
-    local config_file="config/$environment.yml"
-    
-    load_config "$config_file"
-    
-    echo "📋 Deploying $APP_NAME:$IMAGE_TAG with $REPLICAS replicas"
-    
-    # Use configuration values in deployment
-    kubectl set image deployment/"$APP_NAME" app="$APP_NAME:$IMAGE_TAG"
-    kubectl scale deployment/"$APP_NAME" --replicas="$REPLICAS"
+  local environment="$1"
+  local config_file="config/$environment.yml"
+
+  load_config "$config_file"
+
+  echo "📋 Deploying $APP_NAME:$IMAGE_TAG with $REPLICAS replicas"
+
+  # Use configuration values in deployment
+  kubectl set image deployment/"$APP_NAME" app="$APP_NAME:$IMAGE_TAG"
+  kubectl scale deployment/"$APP_NAME" --replicas="$REPLICAS"
 }
 
 main "$@"
@@ -711,47 +736,47 @@ main "$@"
 set -euo pipefail
 
 show_menu() {
-    echo "🚀 Deployment Menu"
-    echo "=================="
-    echo "1) Deploy to staging"
-    echo "2) Deploy to production"
-    echo "3) Rollback deployment"
-    echo "4) Check deployment status"
-    echo "5) Exit"
-    echo
+  echo "🚀 Deployment Menu"
+  echo "=================="
+  echo "1) Deploy to staging"
+  echo "2) Deploy to production"
+  echo "3) Rollback deployment"
+  echo "4) Check deployment status"
+  echo "5) Exit"
+  echo
 }
 
 main() {
-    while true; do
-        show_menu
-        read -p "Select option [1-5]: " choice
-        
-        case $choice in
-            1)
-                dr deployment/deploy staging
-                ;;
-            2)
-                dr deployment/deploy production
-                ;;
-            3)
-                dr deployment/rollback
-                ;;
-            4)
-                dr deployment/status
-                ;;
-            5)
-                echo "👋 Goodbye!"
-                exit 0
-                ;;
-            *)
-                echo "❌ Invalid option: $choice"
-                ;;
-        esac
-        
-        echo
-        read -p "Press Enter to continue..."
-        clear
-    done
+  while true; do
+    show_menu
+    read -p "Select option [1-5]: " choice
+
+    case $choice in
+      1)
+        dr deployment/deploy staging
+        ;;
+      2)
+        dr deployment/deploy production
+        ;;
+      3)
+        dr deployment/rollback
+        ;;
+      4)
+        dr deployment/status
+        ;;
+      5)
+        echo "👋 Goodbye!"
+        exit 0
+        ;;
+      *)
+        echo "❌ Invalid option: $choice"
+        ;;
+    esac
+
+    echo
+    read -p "Press Enter to continue..."
+    clear
+  done
 }
 
 main "$@"
@@ -760,10 +785,11 @@ main "$@"
 ---
 
 **Next Steps:**
+
 - [Team Collaboration](Team-Collaboration) - Share your scripts with teams
-- [Script Examples](Script-Examples) - See real-world script implementations  
+- [Script Examples](Script-Examples) - See real-world script implementations
 - [Workflow Recipes](Workflow-Recipes) - Complete workflow examples using DotRun
 
 ---
 
-*Happy scripting! 🚀*
+_Happy scripting! 🚀_

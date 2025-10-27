@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Basic Examples](#basic-examples)
 - [Git Automation](#git-automation)
 - [Development Tools](#development-tools)
@@ -69,28 +70,28 @@ FORCE=false
 OUTPUT=""
 
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        -v|--verbose)
-            VERBOSE=true
-            shift
-            ;;
-        -f|--force)
-            FORCE=true
-            shift
-            ;;
-        -o|--output)
-            OUTPUT="$2"
-            shift 2
-            ;;
-        -*)
-            echo "Unknown option: $1"
-            exit 1
-            ;;
-        *)
-            FILE="$1"
-            shift
-            ;;
-    esac
+  case $1 in
+    -v | --verbose)
+      VERBOSE=true
+      shift
+      ;;
+    -f | --force)
+      FORCE=true
+      shift
+      ;;
+    -o | --output)
+      OUTPUT="$2"
+      shift 2
+      ;;
+    -*)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+    *)
+      FILE="$1"
+      shift
+      ;;
+  esac
 done
 
 [[ "$VERBOSE" == true ]] && echo "Verbose mode enabled"
@@ -121,24 +122,24 @@ set -euo pipefail
 
 # Check for changes
 if [[ -z $(git status --porcelain) ]]; then
-    echo "No changes to commit"
-    exit 0
+  echo "No changes to commit"
+  exit 0
 fi
 
 # Generate or use provided message
 if [[ $# -eq 0 ]]; then
-    # Auto-generate message from changes
-    added=$(git diff --cached --name-only --diff-filter=A | wc -l)
-    modified=$(git diff --cached --name-only --diff-filter=M | wc -l)
-    deleted=$(git diff --cached --name-only --diff-filter=D | wc -l)
-    
-    message="Update: "
-    [[ $added -gt 0 ]] && message+="$added added, "
-    [[ $modified -gt 0 ]] && message+="$modified modified, "
-    [[ $deleted -gt 0 ]] && message+="$deleted deleted"
-    message=${message%, }
+  # Auto-generate message from changes
+  added=$(git diff --cached --name-only --diff-filter=A | wc -l)
+  modified=$(git diff --cached --name-only --diff-filter=M | wc -l)
+  deleted=$(git diff --cached --name-only --diff-filter=D | wc -l)
+
+  message="Update: "
+  [[ $added -gt 0 ]] && message+="$added added, "
+  [[ $modified -gt 0 ]] && message+="$modified modified, "
+  [[ $deleted -gt 0 ]] && message+="$deleted deleted"
+  message=${message%, }
 else
-    message="$*"
+  message="$*"
 fi
 
 # Stage and commit
@@ -175,26 +176,26 @@ DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remote
 BRANCHES=$(git branch --merged "$DEFAULT_BRANCH" | grep -v "^[* ] $DEFAULT_BRANCH$" | sed 's/^[ *]*//')
 
 if [[ -z "$BRANCHES" ]]; then
-    echo "No merged branches to clean up"
-    exit 0
+  echo "No merged branches to clean up"
+  exit 0
 fi
 
 echo "Branches merged to $DEFAULT_BRANCH:"
 echo "$BRANCHES"
 
 if [[ "$DRY_RUN" == true ]]; then
-    echo ""
-    echo "Run without --dry-run to delete these branches"
+  echo ""
+  echo "Run without --dry-run to delete these branches"
 else
-    echo ""
-    read -p "Delete these branches? [y/N] " -n 1 -r
-    echo
-    if [[ $REPLY =~ ^[Yy]$ ]]; then
-        echo "$BRANCHES" | xargs -n 1 git branch -d
-        echo "✓ Deleted merged branches"
-    else
-        echo "Cancelled"
-    fi
+  echo ""
+  read -p "Delete these branches? [y/N] " -n 1 -r
+  echo
+  if [[ $REPLY =~ ^[Yy]$ ]]; then
+    echo "$BRANCHES" | xargs -n 1 git branch -d
+    echo "✓ Deleted merged branches"
+  else
+    echo "Cancelled"
+  fi
 fi
 ```
 
@@ -215,23 +216,24 @@ fi
 set -euo pipefail
 
 # Check for gh
-if ! command -v gh &> /dev/null; then
-    echo "Error: GitHub CLI (gh) is required"
-    echo "Install: https://cli.github.com/"
-    exit 1
+if ! command -v gh &>/dev/null; then
+  echo "Error: GitHub CLI (gh) is required"
+  echo "Install: https://cli.github.com/"
+  exit 1
 fi
 
 # Get PR title
 if [[ $# -eq 0 ]]; then
-    # Generate from branch name
-    branch=$(git branch --show-current)
-    title=$(echo "$branch" | sed 's/[-_]/ /g' | sed 's/\b\(.\)/\u\1/g')
+  # Generate from branch name
+  branch=$(git branch --show-current)
+  title=$(echo "$branch" | sed 's/[-_]/ /g' | sed 's/\b\(.\)/\u\1/g')
 else
-    title="$*"
+  title="$*"
 fi
 
 # Create PR body template
-body=$(cat << 'EOF'
+body=$(
+  cat <<'EOF'
 ## Summary
 Brief description of changes
 
@@ -279,8 +281,8 @@ gh pr create --title "$title" --body "$body" --web
 set -euo pipefail
 
 if [[ $# -eq 0 ]]; then
-    echo "Error: Component name required"
-    exit 1
+  echo "Error: Component name required"
+  exit 1
 fi
 
 COMPONENT_NAME="$1"
@@ -297,7 +299,7 @@ mkdir -p "$COMPONENT_NAME"
 
 # Component file
 if [[ "$USE_TS" == true ]]; then
-    cat > "$COMPONENT_NAME/$COMPONENT_NAME.$EXT" << EOF
+  cat >"$COMPONENT_NAME/$COMPONENT_NAME.$EXT" <<EOF
 import React from 'react';
 import './$COMPONENT_NAME.css';
 
@@ -314,7 +316,7 @@ export const $COMPONENT_NAME: React.FC<${COMPONENT_NAME}Props> = (props) => {
 };
 EOF
 else
-    cat > "$COMPONENT_NAME/$COMPONENT_NAME.$EXT" << EOF
+  cat >"$COMPONENT_NAME/$COMPONENT_NAME.$EXT" <<EOF
 import React from 'react';
 import './$COMPONENT_NAME.css';
 
@@ -329,19 +331,19 @@ EOF
 fi
 
 # CSS file
-cat > "$COMPONENT_NAME/$COMPONENT_NAME.css" << EOF
+cat >"$COMPONENT_NAME/$COMPONENT_NAME.css" <<EOF
 .$COMPONENT_NAME {
   /* Add styles here */
 }
 EOF
 
 # Index file
-cat > "$COMPONENT_NAME/index.$EXT" << EOF
+cat >"$COMPONENT_NAME/index.$EXT" <<EOF
 export { $COMPONENT_NAME } from './$COMPONENT_NAME';
 EOF
 
 # Test file
-cat > "$COMPONENT_NAME/$COMPONENT_NAME.test.$EXT" << EOF
+cat >"$COMPONENT_NAME/$COMPONENT_NAME.test.$EXT" <<EOF
 import { render, screen } from '@testing-library/react';
 import { $COMPONENT_NAME } from './$COMPONENT_NAME';
 
@@ -387,24 +389,24 @@ ENDPOINT="$1"
 shift
 
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        --method)
-            METHOD="$2"
-            shift 2
-            ;;
-        --data)
-            DATA="$2"
-            shift 2
-            ;;
-        --token)
-            TOKEN="$2"
-            shift 2
-            ;;
-        *)
-            echo "Unknown option: $1"
-            exit 1
-            ;;
-    esac
+  case $1 in
+    --method)
+      METHOD="$2"
+      shift 2
+      ;;
+    --data)
+      DATA="$2"
+      shift 2
+      ;;
+    --token)
+      TOKEN="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+  esac
 done
 
 # Build curl command
@@ -449,8 +451,8 @@ eval "$CURL_CMD" | jq '.' || eval "$CURL_CMD"
 set -euo pipefail
 
 if [[ $# -eq 0 ]]; then
-    echo "Error: Environment required (dev|staging|prod)"
-    exit 1
+  echo "Error: Environment required (dev|staging|prod)"
+  exit 1
 fi
 
 ENV="$1"
@@ -460,26 +462,26 @@ BUILD=false
 
 # Validate environment
 case "$ENV" in
-    dev|staging|prod) ;;
-    *)
-        echo "Error: Invalid environment: $ENV"
-        exit 1
-        ;;
+  dev | staging | prod) ;;
+  *)
+    echo "Error: Invalid environment: $ENV"
+    exit 1
+    ;;
 esac
 
 # Load environment config
 ENV_FILE=".env.$ENV"
 if [[ ! -f "$ENV_FILE" ]]; then
-    echo "Error: Environment file not found: $ENV_FILE"
-    exit 1
+  echo "Error: Environment file not found: $ENV_FILE"
+  exit 1
 fi
 
 echo "Deploying to $ENV environment..."
 
 # Build if requested
 if [[ "$BUILD" == true ]]; then
-    echo "Building images..."
-    docker-compose -f docker-compose.yml -f docker-compose.$ENV.yml build
+  echo "Building images..."
+  docker-compose -f docker-compose.yml -f docker-compose.$ENV.yml build
 fi
 
 # Deploy
@@ -491,12 +493,12 @@ echo "Waiting for health check..."
 sleep 5
 
 if docker-compose ps | grep -q "healthy"; then
-    echo "✓ Deployment successful!"
-    docker-compose ps
+  echo "✓ Deployment successful!"
+  docker-compose ps
 else
-    echo "✗ Health check failed!"
-    docker-compose logs --tail=50
-    exit 1
+  echo "✗ Health check failed!"
+  docker-compose logs --tail=50
+  exit 1
 fi
 ```
 
@@ -525,8 +527,8 @@ fi
 set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
-    echo "Error: App name and version required"
-    exit 1
+  echo "Error: App name and version required"
+  exit 1
 fi
 
 APP="$1"
@@ -538,40 +540,40 @@ shift 2
 
 # Parse options
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        --namespace)
-            NAMESPACE="$2"
-            shift 2
-            ;;
-        --dry-run)
-            DRY_RUN="--dry-run=client"
-            shift
-            ;;
-        *)
-            echo "Unknown option: $1"
-            exit 1
-            ;;
-    esac
+  case $1 in
+    --namespace)
+      NAMESPACE="$2"
+      shift 2
+      ;;
+    --dry-run)
+      DRY_RUN="--dry-run=client"
+      shift
+      ;;
+    *)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+  esac
 done
 
 echo "Deploying $APP:$VERSION to $NAMESPACE namespace"
 
 # Update image
 kubectl set image deployment/$APP $APP=$APP:$VERSION \
-    --namespace=$NAMESPACE \
-    $DRY_RUN
+  --namespace=$NAMESPACE \
+  $DRY_RUN
 
 if [[ -z "$DRY_RUN" ]]; then
-    # Wait for rollout
-    echo "Waiting for rollout..."
-    kubectl rollout status deployment/$APP \
-        --namespace=$NAMESPACE \
-        --timeout=300s
-    
-    echo "✓ Deployment complete!"
-    
-    # Show status
-    kubectl get pods -l app=$APP --namespace=$NAMESPACE
+  # Wait for rollout
+  echo "Waiting for rollout..."
+  kubectl rollout status deployment/$APP \
+    --namespace=$NAMESPACE \
+    --timeout=300s
+
+  echo "✓ Deployment complete!"
+
+  # Show status
+  kubectl get pods -l app=$APP --namespace=$NAMESPACE
 fi
 ```
 
@@ -604,20 +606,20 @@ BACKUP_DEST="${BACKUP_DEST:-$HOME/Backups}"
 
 # Parse options
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        --compress)
-            COMPRESS=true
-            shift
-            ;;
-        --exclude)
-            EXCLUDES+=("--exclude=$2")
-            shift 2
-            ;;
-        *)
-            echo "Unknown option: $1"
-            exit 1
-            ;;
-    esac
+  case $1 in
+    --compress)
+      COMPRESS=true
+      shift
+      ;;
+    --exclude)
+      EXCLUDES+=("--exclude=$2")
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+  esac
 done
 
 # Create backup directory
@@ -629,22 +631,22 @@ echo "Starting backup to $BACKUP_PATH"
 
 # Backup each directory
 for dir in $BACKUP_DIRS; do
-    if [[ -d "$HOME/$dir" ]]; then
-        echo "Backing up $dir..."
-        rsync -av "${EXCLUDES[@]}" "$HOME/$dir/" "$BACKUP_PATH/$dir/"
-    else
-        echo "Warning: $dir not found, skipping"
-    fi
+  if [[ -d "$HOME/$dir" ]]; then
+    echo "Backing up $dir..."
+    rsync -av "${EXCLUDES[@]}" "$HOME/$dir/" "$BACKUP_PATH/$dir/"
+  else
+    echo "Warning: $dir not found, skipping"
+  fi
 done
 
 # Compress if requested
 if [[ "$COMPRESS" == true ]]; then
-    echo "Compressing backup..."
-    tar -czf "$BACKUP_PATH.tar.gz" -C "$BACKUP_DEST" "backup_$TIMESTAMP"
-    rm -rf "$BACKUP_PATH"
-    echo "✓ Backup completed: $BACKUP_PATH.tar.gz"
+  echo "Compressing backup..."
+  tar -czf "$BACKUP_PATH.tar.gz" -C "$BACKUP_DEST" "backup_$TIMESTAMP"
+  rm -rf "$BACKUP_PATH"
+  echo "✓ Backup completed: $BACKUP_PATH.tar.gz"
 else
-    echo "✓ Backup completed: $BACKUP_PATH"
+  echo "✓ Backup completed: $BACKUP_PATH"
 fi
 
 # Show backup size
@@ -680,7 +682,7 @@ MEMORY=$(free -h 2>/dev/null | awk '/^Mem:/ {print $2}')
 DISK=$(df -h / | awk 'NR==2 {print $4 " free of " $2}')
 
 if [[ "$JSON_OUTPUT" == true ]]; then
-    cat << EOF
+  cat <<EOF
 {
   "hostname": "$HOSTNAME",
   "os": "$OS",
@@ -693,7 +695,7 @@ if [[ "$JSON_OUTPUT" == true ]]; then
 }
 EOF
 else
-    cat << EOF
+  cat <<EOF
 System Information
 ==================
 Hostname:     $HOSTNAME
@@ -737,47 +739,47 @@ info() { blue "INFO: $*"; }
 
 # Confirmation prompt
 confirm() {
-    local prompt="${1:-Continue?}"
-    local default="${2:-n}"
-    
-    if [[ "$default" == "y" ]]; then
-        prompt="$prompt [Y/n] "
-    else
-        prompt="$prompt [y/N] "
-    fi
-    
-    read -r -p "$prompt" response
-    response=${response:-$default}
-    
-    [[ "$response" =~ ^[Yy]$ ]]
+  local prompt="${1:-Continue?}"
+  local default="${2:-n}"
+
+  if [[ "$default" == "y" ]]; then
+    prompt="$prompt [Y/n] "
+  else
+    prompt="$prompt [y/N] "
+  fi
+
+  read -r -p "$prompt" response
+  response=${response:-$default}
+
+  [[ "$response" =~ ^[Yy]$ ]]
 }
 
 # Check dependencies
 require_command() {
-    local cmd="$1"
-    if ! command -v "$cmd" &> /dev/null; then
-        error "$cmd is required but not installed"
-        return 1
-    fi
+  local cmd="$1"
+  if ! command -v "$cmd" &>/dev/null; then
+    error "$cmd is required but not installed"
+    return 1
+  fi
 }
 
 # Retry function
 retry() {
-    local retries="${1:-3}"
-    local delay="${2:-1}"
-    shift 2
-    
-    local count=0
-    until "$@"; do
-        count=$((count + 1))
-        if [[ $count -lt $retries ]]; then
-            warning "Attempt $count failed, retrying in ${delay}s..."
-            sleep "$delay"
-        else
-            error "Failed after $retries attempts"
-            return 1
-        fi
-    done
+  local retries="${1:-3}"
+  local delay="${2:-1}"
+  shift 2
+
+  local count=0
+  until "$@"; do
+    count=$((count + 1))
+    if [[ $count -lt $retries ]]; then
+      warning "Attempt $count failed, retrying in ${delay}s..."
+      sleep "$delay"
+    else
+      error "Failed after $retries attempts"
+      return 1
+    fi
+  done
 }
 ```
 
@@ -800,8 +802,8 @@ retry() {
 set -euo pipefail
 
 if [[ $# -eq 0 ]]; then
-    echo "Error: Email address required"
-    exit 1
+  echo "Error: Email address required"
+  exit 1
 fi
 
 EMAIL="$1"
@@ -821,27 +823,27 @@ git config --global pull.rebase true
 # SSH key
 echo "2. Setting up SSH key..."
 if [[ ! -f ~/.ssh/id_ed25519 ]]; then
-    ssh-keygen -t ed25519 -C "$EMAIL" -f ~/.ssh/id_ed25519 -N ""
-    echo "✓ SSH key created"
-    echo ""
-    echo "Add this key to your GitHub account:"
-    cat ~/.ssh/id_ed25519.pub
-    echo ""
-    read -p "Press Enter when you've added the key..."
+  ssh-keygen -t ed25519 -C "$EMAIL" -f ~/.ssh/id_ed25519 -N ""
+  echo "✓ SSH key created"
+  echo ""
+  echo "Add this key to your GitHub account:"
+  cat ~/.ssh/id_ed25519.pub
+  echo ""
+  read -p "Press Enter when you've added the key..."
 else
-    echo "✓ SSH key already exists"
+  echo "✓ SSH key already exists"
 fi
 
 # Install tools
 echo "3. Installing required tools..."
 TOOLS="jq yq shellcheck"
 for tool in $TOOLS; do
-    if ! command -v "$tool" &> /dev/null; then
-        echo "Installing $tool..."
-        # Add platform-specific installation
-    else
-        echo "✓ $tool already installed"
-    fi
+  if ! command -v "$tool" &>/dev/null; then
+    echo "Installing $tool..."
+    # Add platform-specific installation
+  else
+    echo "✓ $tool already installed"
+  fi
 done
 
 # Clone projects
@@ -850,28 +852,28 @@ PROJECTS_DIR="$HOME/projects"
 mkdir -p "$PROJECTS_DIR"
 
 REPOS=(
-    "git@github.com:team/main-app.git"
-    "git@github.com:team/api.git"
-    "git@github.com:team/docs.git"
+  "git@github.com:team/main-app.git"
+  "git@github.com:team/api.git"
+  "git@github.com:team/docs.git"
 )
 
 for repo in "${REPOS[@]}"; do
-    repo_name=$(basename "$repo" .git)
-    if [[ ! -d "$PROJECTS_DIR/$repo_name" ]]; then
-        echo "Cloning $repo_name..."
-        git clone "$repo" "$PROJECTS_DIR/$repo_name"
-    else
-        echo "✓ $repo_name already cloned"
-    fi
+  repo_name=$(basename "$repo" .git)
+  if [[ ! -d "$PROJECTS_DIR/$repo_name" ]]; then
+    echo "Cloning $repo_name..."
+    git clone "$repo" "$PROJECTS_DIR/$repo_name"
+  else
+    echo "✓ $repo_name already cloned"
+  fi
 done
 
 # Import team scripts
 echo "5. Importing team DotRun scripts..."
 if [[ -f ~/Downloads/team-scripts.tar.gz ]]; then
-    dr collection import ~/Downloads/team-scripts.tar.gz
+  dr collection import ~/Downloads/team-scripts.tar.gz
 else
-    echo "Download team-scripts.tar.gz and run:"
-    echo "  dr collection import ~/Downloads/team-scripts.tar.gz"
+  echo "Download team-scripts.tar.gz and run:"
+  echo "  dr collection import ~/Downloads/team-scripts.tar.gz"
 fi
 
 echo ""
@@ -900,34 +902,34 @@ echo "3. Join #dev-team Slack channel"
 set -euo pipefail
 
 if [[ $# -eq 0 ]]; then
-    echo "Error: Directory required"
-    exit 1
+  echo "Error: Directory required"
+  exit 1
 fi
 
 DIR="$1"
 
-if ! command -v parallel &> /dev/null; then
-    echo "Error: GNU parallel required"
-    echo "Install: apt/brew install parallel"
-    exit 1
+if ! command -v parallel &>/dev/null; then
+  echo "Error: GNU parallel required"
+  echo "Install: apt/brew install parallel"
+  exit 1
 fi
 
 process_file() {
-    local file="$1"
-    echo "Processing: $file"
-    
-    # Simulate processing
-    grep -c ERROR "$file" || echo "0 errors"
-    
-    # Real processing would go here
-    # compress, analyze, upload, etc.
+  local file="$1"
+  echo "Processing: $file"
+
+  # Simulate processing
+  grep -c ERROR "$file" || echo "0 errors"
+
+  # Real processing would go here
+  # compress, analyze, upload, etc.
 }
 
 export -f process_file
 
 # Find and process files in parallel
-find "$DIR" -name "*.log" -type f | \
-    parallel -j 4 --progress process_file
+find "$DIR" -name "*.log" -type f \
+  | parallel -j 4 --progress process_file
 
 echo "✓ Processing complete"
 ```
@@ -957,89 +959,89 @@ CURRENT_STATE="$STATE_INIT"
 
 # State transitions
 transition() {
-    local from="$1"
-    local to="$2"
-    
-    echo "Transitioning from $from to $to"
-    CURRENT_STATE="$to"
-    
-    # Execute state entry actions
-    case "$to" in
-        "$STATE_RUNNING")
-            echo "Starting process..."
-            ;;
-        "$STATE_PAUSED")
-            echo "Pausing process..."
-            ;;
-        "$STATE_STOPPED")
-            echo "Stopping process..."
-            ;;
-    esac
+  local from="$1"
+  local to="$2"
+
+  echo "Transitioning from $from to $to"
+  CURRENT_STATE="$to"
+
+  # Execute state entry actions
+  case "$to" in
+    "$STATE_RUNNING")
+      echo "Starting process..."
+      ;;
+    "$STATE_PAUSED")
+      echo "Pausing process..."
+      ;;
+    "$STATE_STOPPED")
+      echo "Stopping process..."
+      ;;
+  esac
 }
 
 # State machine loop
 while true; do
-    echo "Current state: $CURRENT_STATE"
-    echo "Commands: start, pause, resume, stop, quit"
-    read -p "> " command
-    
-    case "$CURRENT_STATE" in
-        "$STATE_INIT")
-            case "$command" in
-                start)
-                    transition "$STATE_INIT" "$STATE_RUNNING"
-                    ;;
-                quit)
-                    break
-                    ;;
-                *)
-                    echo "Invalid command in INIT state"
-                    ;;
-            esac
-            ;;
-            
-        "$STATE_RUNNING")
-            case "$command" in
-                pause)
-                    transition "$STATE_RUNNING" "$STATE_PAUSED"
-                    ;;
-                stop)
-                    transition "$STATE_RUNNING" "$STATE_STOPPED"
-                    ;;
-                *)
-                    echo "Invalid command in RUNNING state"
-                    ;;
-            esac
-            ;;
-            
-        "$STATE_PAUSED")
-            case "$command" in
-                resume)
-                    transition "$STATE_PAUSED" "$STATE_RUNNING"
-                    ;;
-                stop)
-                    transition "$STATE_PAUSED" "$STATE_STOPPED"
-                    ;;
-                *)
-                    echo "Invalid command in PAUSED state"
-                    ;;
-            esac
-            ;;
-            
-        "$STATE_STOPPED")
-            case "$command" in
-                start)
-                    transition "$STATE_STOPPED" "$STATE_RUNNING"
-                    ;;
-                quit)
-                    break
-                    ;;
-                *)
-                    echo "Invalid command in STOPPED state"
-                    ;;
-            esac
-            ;;
-    esac
+  echo "Current state: $CURRENT_STATE"
+  echo "Commands: start, pause, resume, stop, quit"
+  read -p "> " command
+
+  case "$CURRENT_STATE" in
+    "$STATE_INIT")
+      case "$command" in
+        start)
+          transition "$STATE_INIT" "$STATE_RUNNING"
+          ;;
+        quit)
+          break
+          ;;
+        *)
+          echo "Invalid command in INIT state"
+          ;;
+      esac
+      ;;
+
+    "$STATE_RUNNING")
+      case "$command" in
+        pause)
+          transition "$STATE_RUNNING" "$STATE_PAUSED"
+          ;;
+        stop)
+          transition "$STATE_RUNNING" "$STATE_STOPPED"
+          ;;
+        *)
+          echo "Invalid command in RUNNING state"
+          ;;
+      esac
+      ;;
+
+    "$STATE_PAUSED")
+      case "$command" in
+        resume)
+          transition "$STATE_PAUSED" "$STATE_RUNNING"
+          ;;
+        stop)
+          transition "$STATE_PAUSED" "$STATE_STOPPED"
+          ;;
+        *)
+          echo "Invalid command in PAUSED state"
+          ;;
+      esac
+      ;;
+
+    "$STATE_STOPPED")
+      case "$command" in
+        start)
+          transition "$STATE_STOPPED" "$STATE_RUNNING"
+          ;;
+        quit)
+          break
+          ;;
+        *)
+          echo "Invalid command in STOPPED state"
+          ;;
+      esac
+      ;;
+  esac
 done
 
 echo "State machine terminated"
@@ -1048,6 +1050,7 @@ echo "State machine terminated"
 ---
 
 **Want more examples?** Check out:
+
 - [Git Examples](#git-automation) - Advanced Git automation
 - [Development Examples](#development-tools) - Development productivity scripts
 - [Team Examples](#team-examples) - Collaboration examples

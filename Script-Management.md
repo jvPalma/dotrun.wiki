@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [Creating Scripts](#creating-scripts)
 - [Organizing Scripts](#organizing-scripts)
@@ -31,13 +32,13 @@ DotRun provides comprehensive script management capabilities:
 
 ```bash
 # Create a simple script
-dr add hello
+dr set hello
 
 # Create with category
-dr add git/cleanup
+dr set git/cleanup
 
 # Create nested categories
-dr add deploy/aws/production
+dr set deploy/aws/production
 ```
 
 ### Using Templates
@@ -46,10 +47,10 @@ DotRun includes built-in templates:
 
 ```bash
 # Use default template
-dr add myscript
+dr set myscript
 
 # Use specific template
-dr add deploy/prod --template=deploy
+dr set deploy/prod --template=deploy
 
 # List available templates
 ls ~/.config/dotrun/templates/
@@ -61,7 +62,7 @@ Create your own templates:
 
 ```bash
 # Create template
-cat > ~/.config/dotrun/templates/api.sh << 'EOF'
+cat >~/.config/dotrun/templates/api.sh <<'EOF'
 #!/usr/bin/env bash
 ### DOC
 # API Script Template
@@ -79,7 +80,7 @@ curl -H "Authorization: Bearer $API_KEY" \
 EOF
 
 # Use custom template
-dr add api/users --template=api
+dr set api/users --template=api
 ```
 
 ## Organizing Scripts
@@ -121,7 +122,7 @@ Organize scripts hierarchically:
 
 ```bash
 # Create category README
-cat > ~/.config/dotrun/bin/git/README.md << 'EOF'
+cat >~/.config/dotrun/bin/git/README.md <<'EOF'
 # Git Scripts
 
 This category contains Git workflow automation scripts.
@@ -170,16 +171,16 @@ Update multiple scripts:
 ```bash
 # Update all scripts in a category
 for script in ~/.config/dotrun/bin/git/*; do
-    [[ -f "$script" ]] || continue
-    echo "Updating $(basename "$script")..."
-    # Add your updates here
+  [[ -f "$script" ]] || continue
+  echo "Updating $(basename "$script")..."
+  # Add your updates here
 done
 
 # Add header to all scripts
 for script in ~/.config/dotrun/bin/**/*.sh; do
-    if ! grep -q "set -euo pipefail" "$script"; then
-        sed -i '2i\set -euo pipefail' "$script"
-    fi
+  if ! grep -q "set -euo pipefail" "$script"; then
+    sed -i '2i\set -euo pipefail' "$script"
+  fi
 done
 ```
 
@@ -214,7 +215,7 @@ dr mv oldname newname
 
 # Update references
 find ~/.config/dotrun -type f -exec \
-    sed -i 's/dr oldname/dr newname/g' {} \;
+  sed -i 's/dr oldname/dr newname/g' {} \;
 ```
 
 ### Moving with Git
@@ -238,7 +239,7 @@ git commit -m "Reorganize: Move old-script to new-category/new-script"
 dr rm deploy/old-version
 
 # Remove with confirmation
-dr rm deploy/production  # Prompts for confirmation
+dr rm deploy/production # Prompts for confirmation
 
 # Remove category (if empty)
 dr rm docker/
@@ -263,12 +264,12 @@ git commit -m "Remove: Deprecated deployment script"
 ```bash
 # Remove all scripts in category
 for script in ~/.config/dotrun/bin/temp/*; do
-    dr rm "temp/$(basename "$script")"
+  dr rm "temp/$(basename "$script")"
 done
 
 # Remove by pattern
 find ~/.config/dotrun/bin -name "*-old" -type f | while read -r script; do
-    dr rm "${script#~/.config/dotrun/bin/}"
+  dr rm "${script#~/.config/dotrun/bin/}"
 done
 ```
 
@@ -314,13 +315,13 @@ Build a searchable index:
 #!/usr/bin/env bash
 # build-index.sh
 
-echo "# DotRun Script Index" > ~/.config/dotrun/INDEX.md
-echo "" >> ~/.config/dotrun/INDEX.md
+echo "# DotRun Script Index" >~/.config/dotrun/INDEX.md
+echo "" >>~/.config/dotrun/INDEX.md
 
 find ~/.config/dotrun/bin -type f -executable | sort | while read -r script; do
-    name="${script#~/.config/dotrun/bin/}"
-    desc=$(grep -A1 "^### DOC" "$script" | tail -1 | sed 's/^# *//')
-    echo "- **$name**: $desc" >> ~/.config/dotrun/INDEX.md
+  name="${script#~/.config/dotrun/bin/}"
+  desc=$(grep -A1 "^### DOC" "$script" | tail -1 | sed 's/^# *//')
+  echo "- **$name**: $desc" >>~/.config/dotrun/INDEX.md
 done
 ```
 
@@ -388,9 +389,9 @@ git tag -a v1.0.0 -m "Initial script collection"
 ```bash
 # Find unused scripts
 for script in ~/.config/dotrun/bin/**/*; do
-    [[ -f "$script" ]] || continue
-    last_used=$(stat -c %X "$script" 2>/dev/null || stat -f %a "$script")
-    # Check if unused for 90 days
+  [[ -f "$script" ]] || continue
+  last_used=$(stat -c %X "$script" 2>/dev/null || stat -f %a "$script")
+  # Check if unused for 90 days
 done
 
 # Validate all scripts

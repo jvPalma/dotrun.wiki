@@ -1,25 +1,29 @@
 # Architecture Overview
+
 **Understanding DotRun's design principles and system architecture**
 
 ## Core Design Principles
 
 ### 1. Separation of Concerns
+
 DotRun separates personal configurations from executable automation tools:
 
 ```
 Personal Configs (dotfiles)    Executable Tools (DotRun)
 ├── .bashrc                   ├── deployment scripts
-├── .vimrc                    ├── development tools  
+├── .vimrc                    ├── development tools
 ├── .gitconfig                ├── testing utilities
 └── personal settings         └── team automations
 ```
 
 **Why this matters:**
+
 - Personal configs remain private and customized
 - Automation tools can be shared across teams
 - No conflicts between personal preferences and team workflows
 
 ### 2. Non-Invasive Integration
+
 DotRun works alongside existing dotfile managers without interference:
 
 ```
@@ -29,6 +33,7 @@ Your Existing Setup + DotRun
 ```
 
 ### 3. Git-Native Collaboration
+
 Collections use standard Git workflows for team collaboration:
 
 ```
@@ -43,45 +48,49 @@ Developer C ──┘
 ### Directory Structure
 
 **Tool Files** (`~/.local/share/dotrun/`):
+
 ```bash
 ~/.local/share/dotrun/
-├── dr                        # Main binary
-├── collections.conf          # Installed collections registry
-└── shell/                    # Shell-specific files
-    ├── bash/
-    ├── zsh/
-    └── fish/
+├── dr               # Main binary
+├── collections.conf # Installed collections registry
+└── shell/           # Shell-specific files
+├── bash/
+├── zsh/
+└── fish/
 ```
 
 **User Content** (`~/.config/dotrun/`):
+
 ```bash
 ~/.config/dotrun/
-├── collections/              # Persistent git clones of collections
-│   ├── <collection-name>/
-│   │   ├── .git/            # Full git repository
-│   │   ├── dotrun.collection.yml  # Collection metadata
-│   │   ├── scripts/         # Collection scripts
-│   │   ├── aliases/         # Collection aliases
-│   │   ├── helpers/         # Collection helpers
-│   │   └── configs/         # Collection configs
+├── collections/ # Persistent git clones of collections
+│ ├── <collection-name >/
+│ │ ├── .git/                 # Full git repository
+│ │ ├── dotrun.collection.yml # Collection metadata
+│ │ ├── scripts/              # Collection scripts
+│ │ ├── aliases/              # Collection aliases
+│ │ ├── helpers/              # Collection helpers
+│ │ └── configs/              # Collection configs
 │
-├── scripts/                  # Imported (copied) scripts
-├── aliases/                  # Imported (copied) aliases
-├── helpers/                  # Imported (copied) helpers
-├── configs/                  # Imported (copied) configs
+├── scripts/ # Imported (copied) scripts
+├── aliases/ # Imported (copied) aliases
+├── helpers/ # Imported (copied) helpers
+├── configs/ # Imported (copied) configs
 │
-└── .dr-hashes/              # SHA256 tracking for imported files
-    └── <resource-basename>.sha256  # Original hash for modification detection
+└── .dr-hashes/                 # SHA256 tracking for imported files
+└── <resource-basename >.sha256 # Original hash for modification detection
 ```
 
 **Collections Tracking Format** (`~/.local/share/dotrun/collections.conf`):
+
 ```bash
 # Format: name|repository|version|last_sync_timestamp
 # Example:
-dotrun|https://github.com/jvPalma/dotrun.git|3.0.0|1729612800
+dotrun | https://github.com/jvPalma/dotrun.git | 3.0.0 | 1729612800
 ```
 
 ### Script Resolution Path
+
 When you run `dr script-name`, DotRun searches in this order:
 
 ```
@@ -92,7 +101,7 @@ When you run `dr script-name`, DotRun searches in this order:
 2. Collections (in import order)
    ~/.config/dotrun/collections/collection1/bin/script-name.sh
    ~/.config/dotrun/collections/collection2/bin/script-name.sh
-   
+
 3. Namespaced Scripts
    collection-name/script-name
    category/script-name
@@ -115,37 +124,42 @@ graph TD
 ## Component Architecture
 
 ### 1. Core CLI (`dr`)
+
 The main executable handles:
+
 - Command parsing and routing
 - Script discovery and resolution
 - Error handling and user feedback
 - Shell completion generation
 
 **Key responsibilities:**
+
 ```bash
 # Command routing
-dr add script-name        → script_create()
-dr edit script-name       → script_edit()
+dr set script-name       → script_create()
 dr script-name           → script_execute()
 dr collections list      → collections_list()
 ```
 
 ### 2. Script Management System
+
 Handles personal script lifecycle:
 
 ```
-Create → Edit → Test → Document → Share
-  ↓       ↓      ↓        ↓        ↓
- add    edit   run     edit:docs  export
+    Set  →  Test  →  Document → Share
+     ↓       ↓          ↓         ↓
+ add/edit   run     edit:docs  export
 ```
 
 **Features:**
+
 - Template generation for new scripts
 - In-place editing with `$EDITOR`
 - Documentation co-location
 - Script validation and linting
 
 ### 3. Collection Management System
+
 Manages team collaboration through Git-based collections:
 
 ```
@@ -157,6 +171,7 @@ Remote Repository → Local Import → Script Availability
 ```
 
 **Capabilities:**
+
 - Git repository cloning and updates
 - Version management with tags/branches
 - Dependency resolution between collections
@@ -169,15 +184,18 @@ Remote Repository → Local Import → Script Availability
 DotRun v3.0.0 uses a copy-based model:
 
 **Behavior:**
+
 - Import copies files from the collection clone into `~/.config/dotrun/{scripts,aliases,helpers,configs}/`
 - SHA256 hashes are recorded under `~/.config/dotrun/.dr-hashes/` to detect local edits
 
 **Why Copy-Based:**
+
 - Users can safely edit imported files without touching the collection clone
 - Updates become deterministic: hash match ⇒ safe to replace; hash mismatch ⇒ present choices
 - Clear separation between collection repository and user workspace
 
 **Why Not Symlinks:**
+
 - Symlinks couple working state to the collection clone and complicate cross-platform behavior
 - Local edits can unintentionally change the underlying repo or be blocked by permissions
 - Harder to track which files have been customized
@@ -187,7 +205,7 @@ DotRun v3.0.0 uses a copy-based model:
 ```bash
 # On import:
 cp "$source" "$dest"
-echo "$(sha256sum "$dest" | awk '{print $1}')" > "$DR_CONFIG/.dr-hashes/$(basename "$dest").sha256"
+echo "$(sha256sum "$dest" | awk '{print $1}')" >"$DR_CONFIG/.dr-hashes/$(basename "$dest").sha256"
 
 # On update:
 stored="$(cat "$DR_CONFIG/.dr-hashes/$(basename "$dest").sha256")"
@@ -196,15 +214,18 @@ current="$(sha256sum "$dest" | awk '{print $1}')"
 ```
 
 **Hash Store:**
+
 - `.dr-hashes/` files are named after the destination file's basename
 - Hashes represent the last-imported content state used for change detection
 
 **Update Conflict Resolution:**
+
 - **Unmodified** (hash matches): update-in-place or skip, with optional diff preview
 - **Modified** (hash differs): choose keep, overwrite, diff, or backup+overwrite
 - **New** (in collection, not imported): import, view, or skip
 
 ### 4. Documentation System
+
 Integrates documentation at multiple levels:
 
 ```
@@ -215,12 +236,14 @@ Script Level                Collection Level
 ```
 
 **Features:**
+
 - Inline help with `### DOC` blocks
 - Rich markdown documentation
 - Automatic help generation
 - Beautiful rendering with `glow` (if available)
 
 ### 5. Shell Integration
+
 Provides seamless shell experience:
 
 ```
@@ -234,8 +257,9 @@ Shell Features
 ## Data Flow
 
 ### Script Creation Flow
+
 ```
-User: dr add category/script-name
+User: dr set category/script-name
   ↓
 1. Validate name and category
   ↓
@@ -279,11 +303,13 @@ User: dr -col add <repository-url>
 ```
 
 **Update Behavior:**
+
 - **Unmodified** (hash match): suggest update/diff/skip
 - **Modified** (hash mismatch): suggest keep/overwrite/diff/backup
 - **New** (in collection only): suggest import/view/skip
 
 ### Script Execution Flow
+
 ```
 User: dr script-name args...
   ↓
@@ -303,9 +329,11 @@ User: dr script-name args...
 ## Integration Points
 
 ### 1. Dotfile Manager Integration
+
 DotRun integrates with existing dotfile managers:
 
 **yadm Integration:**
+
 ```bash
 # Initialize yadm tracking
 dr yadm-init
@@ -316,6 +344,7 @@ yadm commit -m "Add DotRun scripts"
 ```
 
 **chezmoi Integration:**
+
 ```bash
 # Add to chezmoi source
 chezmoi add ~/.config/dotrun
@@ -327,6 +356,7 @@ dr import git@company.com/frontend-tools.git frontend
 ```
 
 ### 2. CI/CD Integration
+
 DotRun scripts integrate seamlessly with CI/CD pipelines:
 
 ```yaml
@@ -344,25 +374,28 @@ DotRun scripts integrate seamlessly with CI/CD pipelines:
 ```
 
 ### 3. Container Integration
+
 Scripts can run in containerized environments:
 
 ```bash
 # Mount DotRun configuration
 docker run -v ~/.config/dotrun:/dotrun:ro \
-           -v $(pwd):/workspace \
-           -w /workspace \
-           ubuntu:latest \
-           /dotrun/bin/build-script.sh
+  -v $(pwd):/workspace \
+  -w /workspace \
+  ubuntu:latest \
+  /dotrun/bin/build-script.sh
 ```
 
 ## Security Architecture
 
 ### 1. Execution Model
+
 - Scripts run with user permissions (no privilege escalation)
 - No setuid/setgid binaries
 - Scripts can request elevated permissions explicitly
 
 ### 2. Collection Trust Model
+
 ```
 Trust Levels
 ├── Personal Scripts (full trust)
@@ -372,6 +405,7 @@ Trust Levels
 ```
 
 ### 3. Input Validation
+
 - Script names validated against patterns
 - Repository URLs validated before cloning
 - File paths validated to prevent directory traversal
@@ -379,6 +413,7 @@ Trust Levels
 ## Performance Characteristics
 
 ### Startup Performance
+
 ```
 Cold start: ~50ms (script discovery + resolution)
 Warm start: ~10ms (cached resolution)
@@ -386,12 +421,14 @@ Tab completion: ~100ms (full script enumeration)
 ```
 
 ### Scalability
+
 - **Script capacity**: 1000+ scripts with minimal impact
 - **Collection capacity**: 50+ collections efficiently managed
 - **Memory usage**: ~5MB for typical usage
 - **Disk usage**: Scales with number of scripts and collections
 
 ### Optimization Strategies
+
 1. **Lazy loading**: Collections loaded only when accessed
 2. **Caching**: Script locations cached for faster resolution
 3. **Parallel operations**: Collection updates run in parallel
@@ -400,7 +437,9 @@ Tab completion: ~100ms (full script enumeration)
 ## Extension Points
 
 ### 1. Helper Libraries
+
 Shared utilities in `~/.config/dotrun/helpers/`:
+
 ```bash
 source "$DR_CONFIG/helpers/pkg.sh"    # Package validation
 source "$DR_CONFIG/helpers/log.sh"    # Logging utilities
@@ -408,38 +447,50 @@ source "$DR_CONFIG/helpers/colors.sh" # Terminal colors
 ```
 
 ### 2. Plugin Architecture
+
 While not formally plugins, scripts can extend DotRun:
+
 ```bash
 # Collection management scripts
-dr add collections/update-all
-dr add collections/validate-structure
+dr set collections/update-all
+dr set collections/validate-structure
 
-# Development workflow scripts  
-dr add dev/create-feature-branch
-dr add dev/run-pre-commit-checks
+# Development workflow scripts
+dr set dev/create-feature-branch
+dr set dev/run-pre-commit-checks
 ```
 
 ### 3. Custom Commands
+
 Scripts can implement DotRun-like subcommands:
+
 ```bash
 # dr project deploy staging --verbose
 # Implemented as: ~/.config/dotrun/bin/project.sh
 case "$1" in
-    deploy) shift; deploy_command "$@" ;;
-    test) shift; test_command "$@" ;;
-    *) show_help ;;
+  deploy)
+    shift
+    deploy_command "$@"
+    ;;
+  test)
+    shift
+    test_command "$@"
+    ;;
+  *) show_help ;;
 esac
 ```
 
 ## Future Architecture Considerations
 
 ### Planned Enhancements
+
 1. **Configuration management**: Global and per-collection config files
 2. **Dependency graph**: Automatic dependency resolution between scripts
 3. **Remote execution**: Execute scripts on remote machines
 4. **Script marketplace**: Central repository of public collections
 
 ### Backward Compatibility
+
 - Core directory structure will remain stable
 - Script execution interface will maintain compatibility
 - New features will be additive, not breaking
@@ -460,4 +511,4 @@ This design enables DotRun to serve both individual developers seeking better sc
 
 ---
 
-*This architecture overview provides the foundation for understanding how DotRun works internally and how to extend it for your specific needs.*
+_This architecture overview provides the foundation for understanding how DotRun works internally and how to extend it for your specific needs._

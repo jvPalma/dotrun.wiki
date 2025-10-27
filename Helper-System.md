@@ -60,7 +60,7 @@ The numeric prefix (`01-`) controls load order and can be changed by users, brea
 The `loadHelpers` function provides flexible, pattern-based helper loading that works regardless of namespace prefixes:
 
 ```bash
-loadHelpers gcp/workstation  # Finds helper in ANY collection namespace
+loadHelpers gcp/workstation # Finds helper in ANY collection namespace
 ```
 
 The system automatically searches across all collection directories, matching patterns intelligently while respecting a 5-level specificity hierarchy.
@@ -102,6 +102,7 @@ bash "$script_path" "$@"
 #### 3. Dual-Mode Support
 
 Scripts work both via:
+
 - **DotRun execution**: `dr myscript` (environment pre-configured)
 - **Direct execution**: `bash ~/.config/dotrun/scripts/myscript.sh` (sources function via `DR_LOAD_HELPERS`)
 
@@ -163,6 +164,7 @@ The loadHelpers system uses a 5-level specificity hierarchy to resolve patterns,
 **Use Case**: Loading helpers outside DotRun's helper directory (advanced use).
 
 **Example**:
+
 ```bash
 loadHelpers /opt/custom/helpers/special.sh
 ```
@@ -180,6 +182,7 @@ loadHelpers /opt/custom/helpers/special.sh
 **Use Case**: When you know the exact namespace prefix and want guaranteed match.
 
 **Example**:
+
 ```bash
 loadHelpers helpers/01-dotrun-anc/gcp/workstation.sh
 ```
@@ -197,6 +200,7 @@ loadHelpers helpers/01-dotrun-anc/gcp/workstation.sh
 **Use Case**: Slightly cleaner syntax than Level 2 while maintaining specificity.
 
 **Example**:
+
 ```bash
 loadHelpers 01-dotrun-anc/gcp/workstation
 ```
@@ -212,16 +216,19 @@ loadHelpers 01-dotrun-anc/gcp/workstation
 **Behavior**: Searches all collections, with collection name normalization.
 
 **Collection Name Normalization**:
+
 - Pattern `dotrun-anc` matches `*-dotrun-anc` directories
 - Example: `01-dotrun-anc`, `02-dotrun-anc`, etc.
 
 **Search Patterns**:
+
 1. `*/[0-9]*-collection/path.sh` (numbered namespace directories)
 2. `*/collection/path.sh` (non-numbered directories)
 
 **Use Case**: Standard usage in collection scripts (namespace-agnostic).
 
 **Examples**:
+
 ```bash
 # Path without collection name - searches all collections
 loadHelpers gcp/workstation
@@ -245,6 +252,7 @@ loadHelpers dotrun-anc/gcp/workstation
 **Warning**: May load multiple files with the same name from different collections.
 
 **Example**:
+
 ```bash
 loadHelpers workstation
 ```
@@ -255,20 +263,21 @@ loadHelpers workstation
 
 ### Specificity Hierarchy Summary
 
-| Level | Pattern Example | Specificity | Guaranteed Unique? |
-|-------|----------------|-------------|-------------------|
-| 1 | `/opt/custom/helpers/special.sh` | Absolute path | ✅ Yes |
-| 2 | `helpers/01-dotrun-anc/gcp/workstation.sh` | Exact relative | ✅ Yes |
-| 3 | `01-dotrun-anc/gcp/workstation` | Exact + auto .sh | ✅ Yes |
-| 4 | `dotrun-anc/gcp/workstation` | Path search | ⚠️ Usually |
-| 4 | `gcp/workstation` | Path search | ⚠️ Usually |
-| 5 | `workstation` | Filename only | ❌ No |
+| Level | Pattern Example                            | Specificity      | Guaranteed Unique? |
+| ----- | ------------------------------------------ | ---------------- | ------------------ |
+| 1     | `/opt/custom/helpers/special.sh`           | Absolute path    | ✅ Yes             |
+| 2     | `helpers/01-dotrun-anc/gcp/workstation.sh` | Exact relative   | ✅ Yes             |
+| 3     | `01-dotrun-anc/gcp/workstation`            | Exact + auto .sh | ✅ Yes             |
+| 4     | `dotrun-anc/gcp/workstation`               | Path search      | ⚠️ Usually         |
+| 4     | `gcp/workstation`                          | Path search      | ⚠️ Usually         |
+| 5     | `workstation`                              | Filename only    | ❌ No              |
 
 **Recommendation**: Use Level 4 (path search with collection name) for collection scripts - it balances flexibility and specificity.
 
 ## Pattern Examples
 
 For a helper located at:
+
 ```
 ~/.config/dotrun/helpers/01-dotrun-anc/gcp/workstation.sh
 ```
@@ -303,9 +312,9 @@ set -euo pipefail
 [[ -n "${DR_LOAD_HELPERS:-}" ]] && source "$DR_LOAD_HELPERS"
 
 # Load helpers using different specificity levels
-loadHelpers dotrun-anc/gcp/workstation  # Level 4: Collection + path
-loadHelpers utils/logging               # Level 4: Path in any collection
-loadHelpers @dotrun-anc                 # Special: All helpers from collection
+loadHelpers dotrun-anc/gcp/workstation # Level 4: Collection + path
+loadHelpers utils/logging              # Level 4: Path in any collection
+loadHelpers @dotrun-anc                # Special: All helpers from collection
 
 main() {
   # Functions from all loaded helpers now available
@@ -327,11 +336,13 @@ loadHelpers @dotrun-anc
 ```
 
 **Behavior**:
+
 - Finds collection directory matching `*-dotrun-anc`
 - Recursively loads all `.sh` files in that directory
 - Useful for collections with many interdependent helpers
 
 **Example Output**:
+
 ```
 Loading all helpers from collection: dotrun-anc
   ✓ Loaded: ~/.config/dotrun/helpers/01-dotrun-anc/gcp/workstation.sh
@@ -351,18 +362,21 @@ loadHelpers gcp/workstation --list
 ```
 
 **Example Output**:
+
 ```
 Found 1 helper(s) matching 'gcp/workstation' (level: path):
   /home/user/.config/dotrun/helpers/01-dotrun-anc/gcp/workstation.sh
 ```
 
 **Use Cases**:
+
 - Verify pattern matches expected helper
 - Debug pattern specificity issues
 - Discover available helpers during development
 - Preview collection scope loading
 
 **List Mode with Collection Scope**:
+
 ```bash
 loadHelpers @dotrun-anc --list
 
@@ -384,11 +398,13 @@ loadHelpers utils
 ```
 
 **Behavior**:
+
 - Searches all collections for `utils.sh`
 - Loads **all** matches if multiple found
 - Displays warning with list of matches
 
 **Example Output**:
+
 ```
 Warning: Multiple helpers matched 'utils' (level: filename)
   - /home/user/.config/dotrun/helpers/01-dotrun-anc/utils.sh
@@ -397,10 +413,12 @@ Loading all matches...
 ```
 
 **When This Is Useful**:
+
 - Intentionally loading helpers with same name from different collections
 - Collecting utilities from multiple sources
 
 **When to Avoid**:
+
 - Use more specific pattern if you need only one helper
 - Example: `loadHelpers dotrun-anc/utils` instead of `loadHelpers utils`
 
@@ -415,11 +433,13 @@ Control loadHelpers output verbosity using environment variables.
 **Effect**: Enable detailed output showing the search process.
 
 **Example**:
+
 ```bash
 DR_HELPERS_VERBOSE=1 loadHelpers gcp/workstation
 ```
 
 **Output**:
+
 ```
 [DEBUG] Searching for helper: gcp/workstation
 [DEBUG] Trying level 4 (path search)
@@ -431,6 +451,7 @@ DR_HELPERS_VERBOSE=1 loadHelpers gcp/workstation
 ```
 
 **Use Cases**:
+
 - Debugging pattern matching issues
 - Understanding search behavior
 - Troubleshooting failed loads
@@ -444,6 +465,7 @@ DR_HELPERS_VERBOSE=1 loadHelpers gcp/workstation
 **Effect**: Suppress all output except errors.
 
 **Example**:
+
 ```bash
 DR_HELPERS_QUIET=1 loadHelpers gcp/workstation
 ```
@@ -451,6 +473,7 @@ DR_HELPERS_QUIET=1 loadHelpers gcp/workstation
 **Output**: (none, unless error occurs)
 
 **Use Cases**:
+
 - Production scripts where output clutters logs
 - Automated workflows
 - Scripts that load many helpers
@@ -478,6 +501,7 @@ The loadHelpers system implements three critical security mechanisms to prevent 
 **Protection**: All resolved helper paths are validated to ensure they exist within `$DR_CONFIG/helpers`.
 
 **Implementation**:
+
 ```bash
 # Security check using canonical paths
 allowed_base="$(readlink -f "$DR_CONFIG/helpers")"
@@ -490,11 +514,13 @@ fi
 ```
 
 **What This Prevents**:
+
 - Path traversal attacks: `loadHelpers ../../../../etc/passwd`
 - Symlinks pointing outside helper directory
 - Absolute paths to sensitive system files
 
 **Example Error**:
+
 ```bash
 loadHelpers /etc/passwd
 
@@ -510,6 +536,7 @@ loadHelpers /etc/passwd
 **Protection**: Maximum loading depth of 10 prevents infinite recursion when helpers load each other.
 
 **Implementation**:
+
 ```bash
 # Global counter and limit
 declare -gri _DR_LOAD_DEPTH_MAX=10
@@ -529,17 +556,19 @@ source "$helper"
 ```
 
 **What This Prevents**:
+
 - **Circular dependencies**: Helper A loads Helper B, Helper B loads Helper A
 - **Deep chains**: Helper A → B → C → D → E → F → G → H → I → J → K (exceeds limit)
 - **Stack overflow**: Infinite recursion crashing the shell
 
 **Example Scenario**:
+
 ```bash
 # In helpers/01-dotrun-anc/utils/a.sh
 loadHelpers utils/b
 
 # In helpers/01-dotrun-anc/utils/b.sh
-loadHelpers utils/a  # Circular dependency!
+loadHelpers utils/a # Circular dependency!
 
 # Loading either helper triggers:
 # Error: Maximum helper loading depth exceeded
@@ -547,6 +576,7 @@ loadHelpers utils/a  # Circular dependency!
 ```
 
 **Depth Limit Rationale**:
+
 - 10 levels allows complex helper chains
 - Prevents runaway recursion
 - Constant `_DR_LOAD_DEPTH_MAX` can be adjusted if needed (requires modifying `loadHelpers.sh`)
@@ -558,6 +588,7 @@ loadHelpers utils/a  # Circular dependency!
 **Protection**: Tracks loaded helpers by canonical path to prevent re-sourcing the same file.
 
 **Implementation**:
+
 ```bash
 # Global associative array tracking loaded helpers
 declare -gA _DR_LOADED_HELPERS
@@ -577,15 +608,17 @@ _DR_LOADED_HELPERS["$canonical_path"]=1
 ```
 
 **What This Prevents**:
+
 - **Redundant sourcing**: Loading same helper multiple times wastes time
 - **Variable redefinition**: Helpers re-defining functions/variables unnecessarily
 - **Side effects**: Helpers with side effects executing multiple times
 
 **Example Scenario**:
+
 ```bash
 # Script loads same helper via different patterns
-loadHelpers dotrun-anc/utils/logging  # Loaded
-loadHelpers utils/logging             # Skipped (already loaded)
+loadHelpers dotrun-anc/utils/logging    # Loaded
+loadHelpers utils/logging               # Skipped (already loaded)
 loadHelpers 01-dotrun-anc/utils/logging # Skipped (already loaded)
 
 # Output:
@@ -595,6 +628,7 @@ loadHelpers 01-dotrun-anc/utils/logging # Skipped (already loaded)
 ```
 
 **Canonical Path Resolution**:
+
 - `readlink -f` resolves symlinks and relative paths to absolute paths
 - Same file loaded via different patterns resolves to same canonical path
 - Associative array key is canonical path, ensuring true uniqueness
@@ -612,6 +646,7 @@ loadHelpers 01-dotrun-anc/utils/logging # Skipped (already loaded)
 ### Security Limitations
 
 **What loadHelpers Does NOT Protect Against**:
+
 - **Malicious helper code**: If a helper contains malicious commands, they will execute
 - **Collection supply-chain attacks**: Compromised collection repositories
 - **User error**: Loading wrong helper due to typo (use `--list` to verify)
@@ -644,9 +679,9 @@ set -euo pipefail
 [[ -n "${DR_LOAD_HELPERS:-}" ]] && source "$DR_LOAD_HELPERS"
 
 # Load required helpers using flexible patterns
-loadHelpers gcp/workstation  # Works regardless of namespace prefix
-loadHelpers utils/common      # Another helper
-loadHelpers @dotrun-anc       # Or load all from collection at once
+loadHelpers gcp/workstation # Works regardless of namespace prefix
+loadHelpers utils/common    # Another helper
+loadHelpers @dotrun-anc     # Or load all from collection at once
 
 # Script functions
 show_help() {
@@ -755,6 +790,7 @@ my-collection/
 ```
 
 **Benefits**:
+
 - Logical categorization by domain (gcp, kubernetes, utils)
 - Easier discovery for users
 - Predictable patterns for loading (`gcp/auth`, `kubernetes/context`)
@@ -771,11 +807,13 @@ loadHelpers my-collection/utils/logging
 ```
 
 **Pros**:
+
 - Explicit about source collection
 - Avoids conflicts with other collections
 - Works regardless of namespace prefix
 
 **Cons**:
+
 - Slightly more verbose than path-only pattern
 
 ---
@@ -788,10 +826,12 @@ loadHelpers utils/logging
 ```
 
 **Pros**:
+
 - Cleaner, shorter syntax
 - Works if helper path is unique across collections
 
 **Cons**:
+
 - May load wrong helper if multiple collections have same path
 - Less explicit about dependencies
 
@@ -806,10 +846,12 @@ loadHelpers @my-collection
 ```
 
 **Pros**:
+
 - Loads all helpers from collection at once
 - Simplifies scripts with many helper dependencies
 
 **Cons**:
+
 - Loads helpers that may not be needed
 - Slower for scripts needing only specific helpers
 - Less clear what dependencies script actually uses
@@ -824,17 +866,18 @@ Before publishing your collection, test scripts with different namespace prefixe
 
 ```bash
 # Install collection with different prefixes
-dr -col add https://github.com/you/my-collection  # May install as 01-my-collection
+dr -col add https://github.com/you/my-collection # May install as 01-my-collection
 
 # Manually rename namespace directory
 cd ~/.config/dotrun/helpers
 mv 01-my-collection 05-my-collection
 
 # Test scripts still work
-dr myscript  # Should load helpers correctly despite prefix change
+dr myscript # Should load helpers correctly despite prefix change
 ```
 
 **What to Verify**:
+
 - All `loadHelpers` calls succeed
 - Script functions work as expected
 - No hardcoded paths break due to namespace change
@@ -858,6 +901,7 @@ These helpers are automatically loaded when scripts are executed via `dr scriptn
 ```
 
 **Why This Matters**:
+
 - Users understand what helpers do
 - Easier debugging if helper loading fails
 - Clear documentation of collection structure
@@ -935,6 +979,7 @@ export -f myteam_gcp_login myteam_gcp_set_project
 ```
 
 **Why These Practices Matter**:
+
 - **Exported functions**: Available in scripts that load the helper
 - **No side effects**: Helper can be sourced without unexpected behavior
 - **Documentation**: Users understand function purpose
@@ -950,13 +995,15 @@ Follow these practices to use the loadHelpers system effectively and avoid commo
 **Rule**: More specific patterns guarantee unique matches and prevent surprises.
 
 **✅ Good**:
+
 ```bash
-loadHelpers dotrun-anc/gcp/workstation  # Level 4: Collection + path
+loadHelpers dotrun-anc/gcp/workstation # Level 4: Collection + path
 ```
 
 **⚠️ Risky**:
+
 ```bash
-loadHelpers workstation  # Level 5: Filename only - may match multiple files
+loadHelpers workstation # Level 5: Filename only - may match multiple files
 ```
 
 **Why**: Filename-only patterns may load helpers from unexpected collections if multiple collections have helpers with the same name.
@@ -968,13 +1015,15 @@ loadHelpers workstation  # Level 5: Filename only - may match multiple files
 **Rule**: Include collection name in pattern for clarity and reliability.
 
 **✅ Good**:
+
 ```bash
-loadHelpers dotrun-anc/utils/common  # Explicit about source collection
+loadHelpers dotrun-anc/utils/common # Explicit about source collection
 ```
 
 **⚠️ Less Specific**:
+
 ```bash
-loadHelpers utils/common  # Works, but may match wrong collection
+loadHelpers utils/common # Works, but may match wrong collection
 ```
 
 **Why**: Including collection name makes dependencies explicit and prevents loading helpers from unintended collections.
@@ -986,6 +1035,7 @@ loadHelpers utils/common  # Works, but may match wrong collection
 **Rule**: Preview pattern matches during development before loading.
 
 **Example**:
+
 ```bash
 loadHelpers gcp/workstation --list
 
@@ -997,6 +1047,7 @@ loadHelpers gcp/workstation --list
 **Why**: Verifies pattern matches expected helper, catches typos early, prevents unexpected multiple matches.
 
 **When to Use**:
+
 - Developing new scripts with helper dependencies
 - Debugging failed helper loads
 - Verifying pattern specificity before committing code
@@ -1008,6 +1059,7 @@ loadHelpers gcp/workstation --list
 **Rule**: Source loadHelpers function and load dependencies before defining main logic.
 
 **✅ Good Structure**:
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1029,6 +1081,7 @@ main "$@"
 ```
 
 **❌ Bad Structure**:
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1036,7 +1089,7 @@ set -euo pipefail
 main() {
   # Loading helpers inside main function
   [[ -n "${DR_LOAD_HELPERS:-}" ]] && source "$DR_LOAD_HELPERS"
-  loadHelpers dotrun-anc/gcp/workstation  # Too late if main uses helpers
+  loadHelpers dotrun-anc/gcp/workstation # Too late if main uses helpers
 }
 
 main "$@"
@@ -1051,6 +1104,7 @@ main "$@"
 **Rule**: Organize helper loads logically by category or purpose.
 
 **✅ Good**:
+
 ```bash
 # GCP helpers
 loadHelpers dotrun-anc/gcp/auth
@@ -1066,6 +1120,7 @@ loadHelpers dotrun-anc/utils/validation
 ```
 
 **❌ Unorganized**:
+
 ```bash
 loadHelpers dotrun-anc/gcp/auth
 loadHelpers dotrun-anc/utils/logging
@@ -1084,6 +1139,7 @@ loadHelpers dotrun-anc/kubernetes/deploy
 **Rule**: Add comments explaining what each helper provides.
 
 **✅ Good**:
+
 ```bash
 # Load GCP authentication utilities (gcp_login, gcp_set_project)
 loadHelpers dotrun-anc/gcp/auth
@@ -1104,11 +1160,13 @@ loadHelpers dotrun-anc/utils/logging
 **Rule**: Use `loadHelpers @collection` sparingly - prefer explicit helper loads.
 
 **⚠️ Use With Caution**:
+
 ```bash
-loadHelpers @dotrun-anc  # Loads ALL helpers - may be slow
+loadHelpers @dotrun-anc # Loads ALL helpers - may be slow
 ```
 
 **✅ Prefer Explicit**:
+
 ```bash
 loadHelpers dotrun-anc/gcp/auth
 loadHelpers dotrun-anc/utils/logging
@@ -1118,6 +1176,7 @@ loadHelpers dotrun-anc/utils/logging
 **Why**: Collection scope loads all helpers (slow for large collections), makes actual dependencies unclear, may load helpers with side effects.
 
 **When Collection Scope Is Appropriate**:
+
 - Script genuinely needs most/all helpers from collection
 - Development/debugging (temporary usage)
 - Collection has few helpers (< 5)
@@ -1129,6 +1188,7 @@ loadHelpers dotrun-anc/utils/logging
 **Rule**: Check if critical helpers loaded successfully.
 
 **✅ Good**:
+
 ```bash
 if ! loadHelpers dotrun-anc/gcp/auth 2>/dev/null; then
   echo "Error: Required helper not found: dotrun-anc/gcp/auth" >&2
@@ -1146,6 +1206,7 @@ fi
 **Rule**: Suppress helper loading output in scripts running in production/automation.
 
 **✅ Production Script**:
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -1169,6 +1230,7 @@ loadHelpers dotrun-anc/utils/logging
 **Rule**: Understand which specificity level your pattern uses.
 
 **Use `--list` to Check**:
+
 ```bash
 loadHelpers gcp/workstation --list
 
@@ -1177,6 +1239,7 @@ loadHelpers gcp/workstation --list
 ```
 
 **Level Priority**:
+
 - **Level 1-3**: Guaranteed unique match
 - **Level 4**: Usually unique, but verify with `--list`
 - **Level 5**: Often matches multiple files - avoid unless intentional
@@ -1185,15 +1248,15 @@ loadHelpers gcp/workstation --list
 
 ### Quick Reference: Pattern Selection
 
-| Scenario | Recommended Pattern | Specificity Level |
-|----------|-------------------|------------------|
-| Collection script loading own helper | `collection/path/helper` | Level 4 |
-| Script loading from specific collection | `collection/path/helper` | Level 4 |
-| Loading unique helper (any collection) | `path/helper` | Level 4 |
-| Loading all helpers from collection | `@collection` | Special |
-| Debugging/development | `path/helper --list` | Level 4 + list |
-| Loading external helper | `/absolute/path.sh` | Level 1 |
-| **Avoid** (too broad) | `helper` | Level 5 ❌ |
+| Scenario                                | Recommended Pattern      | Specificity Level |
+| --------------------------------------- | ------------------------ | ----------------- |
+| Collection script loading own helper    | `collection/path/helper` | Level 4           |
+| Script loading from specific collection | `collection/path/helper` | Level 4           |
+| Loading unique helper (any collection)  | `path/helper`            | Level 4           |
+| Loading all helpers from collection     | `@collection`            | Special           |
+| Debugging/development                   | `path/helper --list`     | Level 4 + list    |
+| Loading external helper                 | `/absolute/path.sh`      | Level 1           |
+| **Avoid** (too broad)                   | `helper`                 | Level 5 ❌        |
 
 ## Troubleshooting
 
@@ -1202,6 +1265,7 @@ Common errors and how to resolve them.
 ### Error: No helpers found matching 'pattern'
 
 **Symptom**:
+
 ```bash
 loadHelpers gcp/workstation
 
@@ -1267,6 +1331,7 @@ DR_HELPERS_VERBOSE=1 loadHelpers gcp/workstation
 ### Error: Maximum helper loading depth exceeded
 
 **Symptom**:
+
 ```bash
 loadHelpers utils/a
 
@@ -1280,13 +1345,15 @@ loadHelpers utils/a
 **Example Scenario**:
 
 **File**: `~/.config/dotrun/helpers/01-myteam/utils/a.sh`
+
 ```bash
-loadHelpers utils/b  # Loads helper B
+loadHelpers utils/b # Loads helper B
 ```
 
 **File**: `~/.config/dotrun/helpers/01-myteam/utils/b.sh`
+
 ```bash
-loadHelpers utils/a  # Loads helper A - CIRCULAR!
+loadHelpers utils/a # Loads helper A - CIRCULAR!
 ```
 
 **Solutions**:
@@ -1305,6 +1372,7 @@ grep -r "loadHelpers" ~/.config/dotrun/helpers/
 **Option A**: Extract shared logic to third helper
 
 **Before** (circular):
+
 ```bash
 # utils/a.sh
 loadHelpers utils/b
@@ -1316,6 +1384,7 @@ do_b_thing() { do_a_thing; }
 ```
 
 **After** (refactored):
+
 ```bash
 # utils/common.sh (new)
 shared_function() { ... }
@@ -1339,7 +1408,7 @@ If legitimate deep helper chain (rare), edit `loadHelpers.sh`:
 
 ```bash
 # In ~/.local/share/dotrun/helpers/loadHelpers.sh
-declare -gri _DR_LOAD_DEPTH_MAX=20  # Increase from 10 to 20
+declare -gri _DR_LOAD_DEPTH_MAX=20 # Increase from 10 to 20
 ```
 
 **Warning**: Only increase if you're certain there's no circular dependency. Deep chains often indicate poor helper design.
@@ -1349,6 +1418,7 @@ declare -gri _DR_LOAD_DEPTH_MAX=20  # Increase from 10 to 20
 ### Warning: Multiple helpers matched
 
 **Symptom**:
+
 ```bash
 loadHelpers utils
 
@@ -1362,6 +1432,7 @@ loadHelpers utils
 **Cause**: Pattern is too broad (Level 5 - filename only) and multiple collections have helpers with the same name.
 
 **Impact**:
+
 - **All** matching helpers are loaded
 - May load unintended helper from different collection
 - Functions may be redefined if helpers export same function names
@@ -1371,18 +1442,21 @@ loadHelpers utils
 #### 1. Use More Specific Pattern
 
 **Instead of**:
+
 ```bash
-loadHelpers utils  # Too broad - matches multiple files
+loadHelpers utils # Too broad - matches multiple files
 ```
 
 **Use**:
+
 ```bash
-loadHelpers dotrun-anc/utils  # Specific to collection
+loadHelpers dotrun-anc/utils # Specific to collection
 ```
 
 Or even more specific:
+
 ```bash
-loadHelpers dotrun-anc/utils/logging  # Exact path
+loadHelpers dotrun-anc/utils/logging # Exact path
 ```
 
 #### 2. Verify Which Helper You Need
@@ -1415,6 +1489,7 @@ loadHelpers myteam/utils
 ```
 
 **When This Is Appropriate**:
+
 - Helpers provide different, non-conflicting functions
 - You intentionally want utilities from multiple collections
 
@@ -1423,6 +1498,7 @@ loadHelpers myteam/utils
 ### Error: Helper outside allowed directory
 
 **Symptom**:
+
 ```bash
 loadHelpers /etc/passwd
 
@@ -1466,6 +1542,7 @@ readlink -f ~/.config/dotrun/helpers/01-dotrun-anc/gcp/workstation.sh
 ```
 
 If symlink points outside `~/.config/dotrun/helpers/`, either:
+
 - Copy the actual file instead of symlinking
 - Move target file into helpers directory
 
@@ -1486,11 +1563,11 @@ If trying to load external helper for legitimate reason, copy it into helpers di
 
 ```bash
 # Instead of:
-loadHelpers /opt/custom/helper.sh  # Error: outside allowed directory
+loadHelpers /opt/custom/helper.sh # Error: outside allowed directory
 
 # Copy to helpers first:
 cp /opt/custom/helper.sh ~/.config/dotrun/helpers/custom-helper.sh
-loadHelpers custom-helper  # Now works
+loadHelpers custom-helper # Now works
 ```
 
 ---
@@ -1500,34 +1577,39 @@ loadHelpers custom-helper  # Now works
 **General Debugging Steps**:
 
 1. **Enable Verbose Mode**:
+
    ```bash
    DR_HELPERS_VERBOSE=1 loadHelpers pattern
    ```
 
 2. **Use List Mode**:
+
    ```bash
    loadHelpers pattern --list
    ```
 
 3. **Check Environment**:
+
    ```bash
-   echo "$DR_CONFIG"          # Should be ~/.config/dotrun
-   echo "$DR_LOAD_HELPERS"    # Should be ~/.local/share/dotrun/helpers/loadHelpers.sh
+   echo "$DR_CONFIG"       # Should be ~/.config/dotrun
+   echo "$DR_LOAD_HELPERS" # Should be ~/.local/share/dotrun/helpers/loadHelpers.sh
    ```
 
 4. **Verify Helper Exists**:
+
    ```bash
    find ~/.config/dotrun/helpers -name "helper.sh"
    ```
 
 5. **Check Helper Syntax**:
+
    ```bash
-   bash -n ~/.config/dotrun/helpers/01-dotrun-anc/utils.sh  # Check for syntax errors
+   bash -n ~/.config/dotrun/helpers/01-dotrun-anc/utils.sh # Check for syntax errors
    ```
 
 6. **Test Direct Source**:
    ```bash
-   source ~/.config/dotrun/helpers/01-dotrun-anc/utils.sh  # Test if helper sources cleanly
+   source ~/.config/dotrun/helpers/01-dotrun-anc/utils.sh # Test if helper sources cleanly
    ```
 
 ---
@@ -1537,16 +1619,19 @@ loadHelpers custom-helper  # Now works
 If issues persist after troubleshooting:
 
 1. **Check DotRun version**:
+
    ```bash
-   dr --help  # Shows version
+   dr --help # Shows version
    ```
 
 2. **Review helper file** for syntax errors or issues:
+
    ```bash
    cat ~/.config/dotrun/helpers/01-dotrun-anc/gcp/workstation.sh
    ```
 
 3. **Check collection metadata**:
+
    ```bash
    cat ~/.config/dotrun/collections/dotrun-anc/dotrun.collection.yml
    ```
@@ -1566,6 +1651,7 @@ If issues persist after troubleshooting:
 ---
 
 **Related Topics**:
+
 - [Collections System](Collections.md) - Importing and managing collections
 - [Script Management](Script-Management.md) - Creating and organizing scripts
 - [Configuration System](Configuration.md) - Global configuration variables
@@ -1573,6 +1659,7 @@ If issues persist after troubleshooting:
 ---
 
 **Quick Links**:
+
 - [Back to Home](Home.md)
 - [Quick Start Guide](Quick-Start.md)
 - [Command Reference](Command-Reference.md)

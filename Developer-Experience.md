@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [Shell Completions](#shell-completions)
   - [Bash Completion](#bash-completion)
@@ -55,6 +56,7 @@ source ~/.config/dotrun/completions/drun-completion.bash
 ```
 
 Usage examples:
+
 ```bash
 dr <TAB>                 # List all scripts
 dr git/<TAB>             # List scripts in git category
@@ -67,6 +69,7 @@ dr --<TAB>               # List all options
 This section documents the DotRun v3.0.0 Zsh completion experience. It's designed to make script discovery and management fast and predictable through a two-tier, namespace-based model with intuitive color cues and consistent navigation.
 
 #### Overview: Two-tier namespace-based system
+
 - Tier 1 (Primary): Optimized for running scripts quickly. You get folders, scripts, and a small set of special commands. No noise.
 - Tier 2 (Namespaced Management): Organized by command type. Use flags or subcommands to access management commands for scripts, aliases, config, and collections.
 
@@ -75,34 +78,39 @@ This makes "run things" the default and "manage things" discoverable but out of 
 ---
 
 #### Tier 1 — Primary (Script Execution)
+
 When you type `dr <TAB>`, completion shows:
+
 - Folders: yellow, with a trailing slash to indicate deeper navigation
 - Scripts: cyan, no .sh extension
 - Special commands: green (help, -l, -L, -h, --help)
 - Hint: dark gray (a discoverability nudge for Tier 2)
 
 Example (visual — comments indicate colors):
+
 ```bash
 # dr <TAB>
 
-apps/         # yellow (fg=33) folder
-services/     # yellow (fg=33) folder
-deploy        # cyan   (fg=36) script (no .sh)
-test          # cyan   (fg=36) script (no .sh)
-help          # green  (fg=32) special
--l            # green  (fg=32) special (list)
--L            # green  (fg=32) special (list:details)
--h            # green  (fg=32) special (help)
---help        # green  (fg=32) special (help)
-(hint: -s/scripts, -a/aliases, -c/config, -col/collections)  # dark gray (fg=90)
+apps/                                                       # yellow (fg=33) folder
+services/                                                   # yellow (fg=33) folder
+deploy                                                      # cyan   (fg=36) script (no .sh)
+test                                                        # cyan   (fg=36) script (no .sh)
+help                                                        # green  (fg=32) special
+-l                                                          # green  (fg=32) special (list)
+-L                                                          # green  (fg=32) special (list:details)
+-h                                                          # green  (fg=32) special (help)
+--help                                                      # green  (fg=32) special (help)
+(hint: -s/scripts, -a/aliases, -c/config, -col/collections) # dark gray (fg=90)
 ```
 
 Notes:
+
 - Trailing slash "/" means you can keep navigating into folders.
 - Scripts appear without ".sh" to keep the surface clean.
 - Special commands are always visible; they don't pollute script listings.
 
 Real-world usage examples:
+
 ```bash
 # List available scripts quickly
 dr -l
@@ -125,25 +133,27 @@ dr services/<TAB>
 ---
 
 #### Tier 2 — Namespaced Management
+
 Tier 2 groups management operations by type. You can enter Tier 2 with either flags or subcommands (dual interface).
 
 - Scripts: `dr -s <TAB>` or `dr scripts <TAB>`
-  - add, edit, move, rename, help, list
+  - set, move, rename, docs
   - Colored green (fg=32) because they are management commands closely tied to execution
 
 - Aliases: `dr -a <TAB>` or `dr aliases <TAB>`
-  - init, add, list, edit, remove, reload
+  - set, list, remove, reload
   - Colored purple (fg=35)
 
 - Config: `dr -c <TAB>` or `dr config <TAB>`
-  - init, set, get, list, edit, unset, reload
+  - set, get, list, edit, unset, reload
   - Colored red (fg=31)
 
 - Collections: `dr -col <TAB>` or `dr collections <TAB>`
-  - list, list:details, remove
+  - add, list, list:details, sync, update
   - Uses default completion color in v3.0.0 (no dedicated color)
 
 Examples (visual):
+
 ```bash
 # Scripts namespace
 dr -s <TAB>
@@ -181,10 +191,10 @@ dr -col <TAB>
 ```
 
 Real-world flows:
+
 ```bash
 # Add a new script, then open it in your editor
-dr -s add build
-dr -s edit build
+dr -s set build
 
 # Move / rename scripts
 dr scripts move old/path/build new/path/build
@@ -211,7 +221,9 @@ dr collections remove legacy-set
 ---
 
 #### Color scheme
+
 DotRun v3.0.0 completion uses the following colors consistently:
+
 - Green (fg=32): Special + Script management
 - Yellow (fg=33): Folders with trailing slash "/"
 - Cyan (fg=36): Scripts without ".sh"
@@ -220,6 +232,7 @@ DotRun v3.0.0 completion uses the following colors consistently:
 - Dark Gray (fg=90): Hint text
 
 Visual reference:
+
 ```bash
 # Green   (fg=32)  -> help, -l, -L, -h, --help; scripts namespace management
 # Yellow  (fg=33)  -> apps/, services/, ...
@@ -232,6 +245,7 @@ Visual reference:
 ---
 
 #### Hierarchical navigation
+
 Directories are navigable, and completion keeps you oriented:
 
 ```bash
@@ -253,6 +267,7 @@ dr services/api/start
 ```
 
 Key behaviors:
+
 - Trailing slash "/" indicates more levels.
 - Scripts always appear extensionless.
 - Completion is context-aware: once you're inside a folder, only valid children appear.
@@ -260,18 +275,21 @@ Key behaviors:
 ---
 
 #### Dual interface (flags vs subcommands)
+
 DotRun supports both short/long flag style and subcommand style for Tier 2. Choose what fits your workflow.
 
 Parity mappings:
+
 - Scripts: -s == scripts
 - Aliases: -a == aliases
 - Config: -c == config
 - Collections: -col == collections
 
 Equivalent examples:
+
 ```bash
-dr -s add build
-dr scripts add build
+dr -s set build
+dr scripts set build
 
 dr -a list
 dr aliases list
@@ -284,15 +302,18 @@ dr collections list:details
 ```
 
 Guidance:
+
 - Flags are compact and fast for habitual users.
 - Subcommands are explicit and self-documenting for teams and new contributors.
 
 ---
 
 #### Customization (advanced users)
+
 Zsh completion is highly configurable. Below are safe, optional tweaks that play nicely with DotRun's UX.
 
 Enable menu selection and richer matching:
+
 ```bash
 # ~/.zshrc
 autoload -Uz compinit
@@ -313,6 +334,7 @@ zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 ```
 
 Optional: Adjust list colors to align with your terminal theme:
+
 ```bash
 # Example: retain clear grouping without overpowering your theme
 # (Leave DotRun's semantic colors intact; this only affects general list rendering.)
@@ -320,6 +342,7 @@ zstyle ':completion:*' list-colors ''
 ```
 
 Shell aliases for personal ergonomics:
+
 ```bash
 # Prefer flags
 alias drs='dr -s'
@@ -335,12 +358,14 @@ alias drcol='dr collections'
 ```
 
 Note:
+
 - We recommend keeping DotRun's semantic color scheme; the above zstyles are optional quality-of-life improvements.
 - If you use a completion framework (Oh My Zsh, zinit, etc.), put these after its initialization so they aren't overridden.
 
 ---
 
 #### Comparison with other shells
+
 - Bash
   - Pros: Ubiquitous; basic completion support.
   - Cons: Less expressive UI (no menu-select by default), weaker hint/description formatting, limited colorization vs Zsh.
@@ -354,6 +379,7 @@ Note:
 ---
 
 #### Tips and tricks (power users)
+
 - Type-ahead narrowing: Start typing path segments and use "/" to filter only folders, e.g., `dr s/a/<TAB>` to focus on services/api.
 - Rapid list + run: `dr -L` to recall details, then up-arrow and complete the script name.
 - Bulk rename with preview: Use `dr -s list` to confirm, then `dr -s rename` with completion to avoid typos.
@@ -364,6 +390,7 @@ Note:
 ---
 
 #### Troubleshooting
+
 - Completions don't appear for `dr`
   - Ensure compinit is initialized:
     ```bash
@@ -391,7 +418,7 @@ Note:
 - Tier 2 commands not showing
   - Verify version:
     ```bash
-    dr --version  # should be 3.0.0+
+    dr --version # should be 3.0.0+
     ```
   - Try a fresh compinit to clear stale caches:
     ```bash
@@ -437,6 +464,7 @@ Fish shell automatic completion:
 ```
 
 Fish usage:
+
 ```bash
 dr <TAB>                 # Visual completion menu
 dr --help<TAB>           # Shows option description
@@ -450,12 +478,12 @@ Add custom completion logic:
 ```bash
 # In completion file
 _dr_custom_complete() {
-    local cur="${COMP_WORDS[COMP_CWORD]}"
-    
-    # Add dynamic completions
-    if [[ "$cur" == "project:"* ]]; then
-        COMPREPLY=($(compgen -W "$(ls ~/projects)" -- "${cur#project:}"))
-    fi
+  local cur="${COMP_WORDS[COMP_CWORD]}"
+
+  # Add dynamic completions
+  if [[ "$cur" == "project:"* ]]; then
+    COMPREPLY=($(compgen -W "$(ls ~/projects)" -- "${cur#project:}"))
+  fi
 }
 ```
 
@@ -468,55 +496,56 @@ Create VS Code tasks:
 ```json
 // .vscode/tasks.json
 {
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "DotRun: List Scripts",
-            "type": "shell",
-            "command": "dr -L",
-            "problemMatcher": []
-        },
-        {
-            "label": "DotRun: Run Script",
-            "type": "shell",
-            "command": "dr ${input:scriptName}",
-            "problemMatcher": []
-        }
-    ],
-    "inputs": [
-        {
-            "id": "scriptName",
-            "type": "promptString",
-            "description": "Script name to run"
-        }
-    ]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DotRun: List Scripts",
+      "type": "shell",
+      "command": "dr -L",
+      "problemMatcher": []
+    },
+    {
+      "label": "DotRun: Run Script",
+      "type": "shell",
+      "command": "dr ${input:scriptName}",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "scriptName",
+      "type": "promptString",
+      "description": "Script name to run"
+    }
+  ]
 }
 ```
 
 VS Code snippets:
+
 ```json
 // snippets/dotrun.json
 {
-    "DotRun Script": {
-        "prefix": "dr-script",
-        "body": [
-            "#!/usr/bin/env bash",
-            "### DOC",
-            "# ${1:Script Name} - ${2:Brief description}",
-            "#",
-            "# ${3:Detailed description}",
-            "#",
-            "# Usage: dr ${TM_FILENAME_BASE} ${4:[options]}",
-            "#",
-            "# Examples:",
-            "#   dr ${TM_FILENAME_BASE}",
-            "### DOC",
-            "",
-            "set -euo pipefail",
-            "",
-            "$0"
-        ]
-    }
+  "DotRun Script": {
+    "prefix": "dr-script",
+    "body": [
+      "#!/usr/bin/env bash",
+      "### DOC",
+      "# ${1:Script Name} - ${2:Brief description}",
+      "#",
+      "# ${3:Detailed description}",
+      "#",
+      "# Usage: dr ${TM_FILENAME_BASE} ${4:[options]}",
+      "#",
+      "# Examples:",
+      "#   dr ${TM_FILENAME_BASE}",
+      "### DOC",
+      "",
+      "set -euo pipefail",
+      "",
+      "$0"
+    ]
+  }
 }
 ```
 
@@ -538,7 +567,7 @@ command! DRunList :!dr -L
 
 " Create new script
 function! DRunNew(name)
-    execute '!dr add ' . a:name
+    execute '!dr set ' . a:name
     execute 'e ~/.config/dotrun/bin/' . a:name
 endfunction
 command! -nargs=1 DRunNew :call DRunNew(<q-args>)
@@ -555,7 +584,7 @@ Emacs configuration:
 (defun dr-run-script ()
   "Run current script with DotRun"
   (interactive)
-  (shell-command 
+  (shell-command
     (concat "dr " (file-name-base (buffer-file-name)))))
 
 (defun dr-list-scripts ()
@@ -576,9 +605,9 @@ DotRun automatically runs ShellCheck:
 
 ```bash
 # Automatic linting on:
-dr add newscript         # After creation
-dr edit existingscript   # After editing
-dr lint                  # Manual lint all scripts
+dr set newscript       # After creation
+dr edit existingscript # After editing
+dr lint                # Manual lint all scripts
 ```
 
 Configure linting:
@@ -591,7 +620,7 @@ export DR_NO_LINT=1
 export SHELLCHECK_OPTS="-e SC2034 -e SC2154"
 
 # Lint specific severity
-export DR_LINT_LEVEL="error"  # error, warning, info, style
+export DR_LINT_LEVEL="error" # error, warning, info, style
 ```
 
 ### Custom Linters
@@ -604,23 +633,23 @@ Add custom validation:
 
 # Check for common issues
 check_script() {
-    local script="$1"
-    
-    # Must have documentation
-    if ! grep -q "^### DOC" "$script"; then
-        echo "Error: Missing ### DOC section"
-        return 1
-    fi
-    
-    # Check for hardcoded paths
-    if grep -q "/home/$(whoami)" "$script"; then
-        echo "Warning: Hardcoded home path detected"
-    fi
-    
-    # Verify shebang
-    if ! head -1 "$script" | grep -q "^#!/usr/bin/env"; then
-        echo "Warning: Use #!/usr/bin/env for portability"
-    fi
+  local script="$1"
+
+  # Must have documentation
+  if ! grep -q "^### DOC" "$script"; then
+    echo "Error: Missing ### DOC section"
+    return 1
+  fi
+
+  # Check for hardcoded paths
+  if grep -q "/home/$(whoami)" "$script"; then
+    echo "Warning: Hardcoded home path detected"
+  fi
+
+  # Verify shebang
+  if ! head -1 "$script" | grep -q "^#!/usr/bin/env"; then
+    echo "Warning: Use #!/usr/bin/env for portability"
+  fi
 }
 
 check_script "$1"
@@ -643,7 +672,7 @@ dr alias list
 dr alias rm gc
 
 # Export aliases
-dr alias export > ~/.aliases
+dr alias export >~/.aliases
 ```
 
 ### Category-based Aliases
@@ -687,15 +716,15 @@ Built-in productivity commands:
 
 ```bash
 # Quick navigation
-dr cd git          # cd ~/.config/dotrun/bin/git
-dr cd docs         # cd ~/.config/dotrun/docs
+dr cd git  # cd ~/.config/dotrun/bin/git
+dr cd docs # cd ~/.config/dotrun/docs
 
 # Quick creation
-dr quick deploy-fix  # Create and edit immediately
+dr quick deploy-fix # Create and edit immediately
 
 # Batch operations
-dr lint --all        # Lint all scripts
-dr test --all        # Run all test scripts
+dr lint --all # Lint all scripts
+dr test --all # Run all test scripts
 ```
 
 ### Script Templates
@@ -707,13 +736,13 @@ Use templates for common patterns:
 dr template list
 
 # Create from template
-dr add api/newservice --template=rest-api
+dr set api/newservice --template=rest-api
 
 # Create custom template
 dr template create mytemplate
 
 # Share templates
-dr template export mytemplate > mytemplate.sh
+dr template export mytemplate >mytemplate.sh
 ```
 
 ### Workflow Automation
@@ -725,7 +754,7 @@ Automate common workflows:
 dr workflow git-feature "feature-name"
 # Creates branch, sets up PR template, etc.
 
-# Release workflow  
+# Release workflow
 dr workflow release "1.2.3"
 # Tags, builds, deploys, notifies
 
@@ -798,12 +827,12 @@ Customize output colors:
 
 ```bash
 # ~/.config/dotrun/theme
-DR_COLOR_SUCCESS="32"     # Green
-DR_COLOR_ERROR="31"       # Red  
-DR_COLOR_WARNING="33"     # Yellow
-DR_COLOR_INFO="34"        # Blue
-DR_COLOR_HEADER="35"      # Magenta
-DR_COLOR_CATEGORY="36"    # Cyan
+DR_COLOR_SUCCESS="32"  # Green
+DR_COLOR_ERROR="31"    # Red
+DR_COLOR_WARNING="33"  # Yellow
+DR_COLOR_INFO="34"     # Blue
+DR_COLOR_HEADER="35"   # Magenta
+DR_COLOR_CATEGORY="36" # Cyan
 
 # Unicode symbols
 DR_SYMBOL_SUCCESS="✓"
@@ -821,10 +850,10 @@ Create DotRun plugins:
 
 # Auto-detect git repos
 dr_git_detect() {
-    if [[ -d .git ]]; then
-        export DR_GIT_REPO=$(basename "$PWD")
-        export DR_GIT_BRANCH=$(git branch --show-current)
-    fi
+  if [[ -d .git ]]; then
+    export DR_GIT_REPO=$(basename "$PWD")
+    export DR_GIT_BRANCH=$(git branch --show-current)
+  fi
 }
 
 # Add to prompt
@@ -832,11 +861,11 @@ PROMPT_COMMAND="dr_git_detect; $PROMPT_COMMAND"
 
 # Context-aware scripts
 dr() {
-    if [[ -n "$DR_GIT_REPO" && "$1" == "commit" ]]; then
-        command dr git/quick-commit "${@:2}"
-    else
-        command dr "$@"
-    fi
+  if [[ -n "$DR_GIT_REPO" && "$1" == "commit" ]]; then
+    command dr git/quick-commit "${@:2}"
+  else
+    command dr "$@"
+  fi
 }
 ```
 

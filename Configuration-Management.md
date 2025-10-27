@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [v3.0.0 File-Based Workflow](#v30-file-based-workflow)
 - [File Structure and Naming](#file-structure-and-naming)
@@ -25,6 +26,7 @@
 DotRun v3.0.0 uses a simple, file-based configuration system using plain Bash exports. Configuration files are automatically sourced at shell startup, providing a clean and maintainable way to manage environment variables, PATH configuration, API keys, and development tool settings.
 
 **Key Features**:
+
 - **File-based**: Config files in `~/.config/dotrun/configs/`
 - **Auto-loaded**: Sourced automatically via `~/.drrc` at shell startup
 - **Load order**: NN-category naming controls load sequence
@@ -86,6 +88,7 @@ Files are sourced in **lexicographic order** by filename. The numeric prefix enf
 3. **Intentional Overrides**: Later files can override earlier exports
 
 **Critical Rule**: All PATH setup must happen in `01-paths.config` before any other config that:
+
 - Appends to PATH
 - Executes commands found via PATH
 - Loads tools that modify PATH (nvm, pyenv, etc.)
@@ -94,13 +97,13 @@ Files are sourced in **lexicographic order** by filename. The numeric prefix enf
 
 ```bash
 # Good: Clear ordering with room for additions
-01-paths.config          # Baseline PATH
-02-xdg.config            # XDG directories
-05-api.config            # API keys
-10-development.config    # Dev tools
-15-languages.config      # Language-specific (if needed later)
-20-cloud.config          # Cloud providers
-90-local.config          # Local overrides
+01-paths.config       # Baseline PATH
+02-xdg.config         # XDG directories
+05-api.config         # API keys
+10-development.config # Dev tools
+15-languages.config   # Language-specific (if needed later)
+20-cloud.config       # Cloud providers
+90-local.config       # Local overrides
 
 # Bad: No room for additions
 1-paths.config
@@ -281,9 +284,9 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Language-specific paths
-export PATH="$HOME/.cargo/bin:$PATH"        # Rust
-export PATH="$HOME/go/bin:$PATH"            # Go
-export PATH="$HOME/.npm-global/bin:$PATH"   # npm global
+export PATH="$HOME/.cargo/bin:$PATH"      # Rust
+export PATH="$HOME/go/bin:$PATH"          # Go
+export PATH="$HOME/.npm-global/bin:$PATH" # npm global
 
 # Homebrew (macOS)
 # Intel Macs
@@ -488,6 +491,7 @@ export COMPOSE_DOCKER_CLI_BUILD=1
 ```
 
 **Why it works**:
+
 - PATH is ready before any tools try to use it
 - Development configs can safely append to PATH
 - Cloud configs can execute tools found via PATH
@@ -502,6 +506,7 @@ export COMPOSE_DOCKER_CLI_BUILD=1
 ```
 
 **What breaks**:
+
 - Development config tries to run `go` or `node` before PATH is set
 - Tools may not be found or wrong versions execute
 - PATH modifications happen in wrong order
@@ -516,6 +521,7 @@ export COMPOSE_DOCKER_CLI_BUILD=1
 ```
 
 **What breaks**:
+
 - `nvm.sh` sourcing can fail if it expects PATH to be configured
 - NVM_DIR may not be set or may point to wrong location
 - Tools added by nvm won't be found in correct order
@@ -633,12 +639,14 @@ If you're migrating from a hypothetical v2.x system with command-driven configs 
 ### What Changed
 
 **v2.x** (hypothetical):
+
 - Command-driven: `dr config set KEY value`
 - Complex formats: YAML/JSON configs
 - Special variables: `DR_HOME`, `DR_BIN`, `DR_DOCS`
 - Tool-managed: Configs stored in database or single file
 
 **v3.0.0** (actual):
+
 - File-based: Manual `.config` files
 - Simple format: Plain Bash `export` statements
 - Standard paths: `~/.config/dotrun/configs/`
@@ -650,7 +658,7 @@ If you're migrating from a hypothetical v2.x system with command-driven configs 
 
 ```bash
 # Edit shell RC files
-vim ~/.bashrc  # or ~/.zshrc
+vim ~/.bashrc # or ~/.zshrc
 
 # Comment out or remove v2.x-specific lines
 # OLD: source ~/.dotrun/env
@@ -722,9 +730,9 @@ exec $SHELL
 
 ```bash
 # Remove obsolete v2.x files
-rm -rf ~/.dotrun/  # If this was v2.x location
+rm -rf ~/.dotrun/               # If this was v2.x location
 rm ~/.config/dotrun/config.yml  # If YAML configs existed
-rm ~/.config/dotrun/config.json  # If JSON configs existed
+rm ~/.config/dotrun/config.json # If JSON configs existed
 
 # Clean shell history (optional)
 history -c
@@ -732,13 +740,13 @@ history -c
 
 ### Variable Translation Table
 
-| v2.x Variable | v3.0.0 Approach |
-|---------------|-----------------|
-| `DR_HOME` | Not used; use `~/.config/dotrun` directly |
-| `DR_BIN` | Not used; scripts in `~/.config/dotrun/scripts` |
-| `DR_DOCS` | Not used |
-| Custom configs | Export in appropriate `.config` file |
-| Secrets | Store in `05-api.config` or use secrets manager |
+| v2.x Variable  | v3.0.0 Approach                                 |
+| -------------- | ----------------------------------------------- |
+| `DR_HOME`      | Not used; use `~/.config/dotrun` directly       |
+| `DR_BIN`       | Not used; scripts in `~/.config/dotrun/scripts` |
+| `DR_DOCS`      | Not used                                        |
+| Custom configs | Export in appropriate `.config` file            |
+| Secrets        | Store in `05-api.config` or use secrets manager |
 
 ## Best Practices
 
@@ -762,11 +770,11 @@ export GOPATH="$HOME/go"
 
 # ❌ BAD: Complex logic
 if [ -x "$(command -v code)" ]; then
-    export EDITOR="$(which code) --wait"
+  export EDITOR="$(which code) --wait"
 elif [ -x "$(command -v vim)" ]; then
-    export EDITOR="vim"
+  export EDITOR="vim"
 else
-    export EDITOR="nano"
+  export EDITOR="nano"
 fi
 # This belongs in a script, not a config file
 ```
@@ -775,26 +783,26 @@ fi
 
 ```bash
 # ✅ GOOD: Many focused files
-01-paths.config          # Only PATH
-02-xdg.config            # Only XDG
-05-api.config            # Only secrets
-10-development.config    # Only dev tools
+01-paths.config       # Only PATH
+02-xdg.config         # Only XDG
+05-api.config         # Only secrets
+10-development.config # Only dev tools
 
 # ❌ BAD: One huge file
-00-everything.config     # 500 lines of mixed concerns
+00-everything.config # 500 lines of mixed concerns
 ```
 
 ### 4. Separate Secrets
 
 ```bash
 # ✅ GOOD: Secrets isolated
-05-api.config            # All secrets here
-90-local.config          # Machine-specific secrets
+05-api.config   # All secrets here
+90-local.config # Machine-specific secrets
 # Both excluded from git
 
 # ❌ BAD: Secrets scattered
-10-development.config    # export GITHUB_TOKEN="..."
-20-cloud.config          # export AWS_SECRET_KEY="..."
+10-development.config # export GITHUB_TOKEN="..."
+20-cloud.config       # export AWS_SECRET_KEY="..."
 # Hard to manage, easy to accidentally commit
 ```
 
@@ -806,8 +814,8 @@ export GOPATH="$HOME/go"
 export CARGO_HOME="$HOME/.cargo"
 
 # ❌ BAD: Relative or tilde in exports
-export GOPATH="~/go"           # Tilde may not expand correctly
-export CARGO_HOME="../.cargo"  # Relative paths break
+export GOPATH="~/go"          # Tilde may not expand correctly
+export CARGO_HOME="../.cargo" # Relative paths break
 ```
 
 ### 6. Idempotent Sourcing
@@ -819,7 +827,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # ✅ BETTER: Check before adding to PATH (advanced)
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-    export PATH="$HOME/.local/bin:$PATH"
+  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 # Note: Generally prefer opening new shell over re-sourcing
@@ -874,10 +882,10 @@ git add ~/.config/dotrun/configs/10-development.config
 git add ~/.config/dotrun/configs/20-cloud.config
 
 # Never track secrets
-echo "configs/05-api.config" >> .gitignore
-echo "configs/90-local.config" >> .gitignore
-echo "configs/*local.config" >> .gitignore
-echo "configs/*secrets.config" >> .gitignore
+echo "configs/05-api.config" >>.gitignore
+echo "configs/90-local.config" >>.gitignore
+echo "configs/*local.config" >>.gitignore
+echo "configs/*secrets.config" >>.gitignore
 ```
 
 ## Troubleshooting
@@ -903,9 +911,9 @@ ls -1 ~/.config/dotrun/configs/*.config
 
 ```bash
 # Ensure ~/.drrc is sourced in shell RC
-echo '[ -f "$HOME/.drrc" ] && . "$HOME/.drrc"' >> ~/.bashrc
+echo '[ -f "$HOME/.drrc" ] && . "$HOME/.drrc"' >>~/.bashrc
 # or for zsh:
-echo '[ -f "$HOME/.drrc" ] && . "$HOME/.drrc"' >> ~/.zshrc
+echo '[ -f "$HOME/.drrc" ] && . "$HOME/.drrc"' >>~/.zshrc
 
 # Reload shell
 exec $SHELL
@@ -930,10 +938,10 @@ ls -1 ~/.config/dotrun/configs
 ```bash
 # Rename to use two-digit prefixes
 mv ~/.config/dotrun/configs/1-paths.config \
-   ~/.config/dotrun/configs/01-paths.config
+  ~/.config/dotrun/configs/01-paths.config
 
 mv ~/.config/dotrun/configs/2-xdg.config \
-   ~/.config/dotrun/configs/02-xdg.config
+  ~/.config/dotrun/configs/02-xdg.config
 
 # Reload
 source ~/.drrc
@@ -966,7 +974,7 @@ vim ~/.config/dotrun/configs/01-paths.config
 export PATH="$HOME/.local/bin:$PATH"
 
 # NOT this (reset):
-export PATH="$HOME/.local/bin"  # Wrong! Loses system paths
+export PATH="$HOME/.local/bin" # Wrong! Loses system paths
 
 # Reload
 source ~/.drrc
@@ -1078,7 +1086,7 @@ export VAR="value"
 
 ```bash
 # Export syntax is the same
-export VAR="value"  # Works in both
+export VAR="value" # Works in both
 
 # But sourcing differs slightly
 # Bash: source or .
@@ -1108,11 +1116,11 @@ printf "%s\n" "${PATH//:/$'\n'}" | sort | uniq -c | grep -v "^ *1 "
 ```bash
 # Use conditional PATH additions (advanced)
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-    export PATH="$HOME/.local/bin:$PATH"
+  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 # Or: Prefer new shell over re-sourcing
-exec $SHELL  # Instead of: source ~/.drrc
+exec $SHELL # Instead of: source ~/.drrc
 ```
 
 ### Quick Verification Commands
@@ -1135,8 +1143,8 @@ exec $SHELL
 
 # Validate syntax
 for f in ~/.config/dotrun/configs/*.config; do
-    echo "Checking: $f"
-    bash -n "$f" || echo "Syntax error in $f"
+  echo "Checking: $f"
+  bash -n "$f" || echo "Syntax error in $f"
 done
 ```
 

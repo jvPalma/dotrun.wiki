@@ -7,6 +7,7 @@ The content from this page has been split into focused, topic-specific guides ba
 ## 🔗 New Structure
 
 ### **Script Development**
+
 - **[Script Development Best Practices](Script-Development-Best-Practices)** - Essential practices for creating maintainable, secure scripts
   - Naming conventions and organization
   - Script structure and documentation
@@ -14,6 +15,7 @@ The content from this page has been split into focused, topic-specific guides ba
   - Platform compatibility
 
 ### **Team Collaboration**
+
 - **[Team Collaboration Best Practices](Team-Collaboration-Best-Practices)** - Effective team workflows with DotRun
   - Collection management strategy
   - Team adoption and onboarding
@@ -21,6 +23,7 @@ The content from this page has been split into focused, topic-specific guides ba
   - Communication guidelines
 
 ### **Organization & Maintenance**
+
 - **[Collection Organization Guide](Collection-Organization-Guide)** - Structuring scripts and collections
 - **[Performance Optimization](Performance-Optimization)** - Making scripts and workflows faster
 - **[Security Patterns](Security-Patterns)** - Security-focused development practices
@@ -31,16 +34,16 @@ The content from this page has been split into focused, topic-specific guides ba
 
 **Looking for specific content?** Here's where to find it now:
 
-| Old Section | New Location |
-|-------------|--------------|
+| Old Section               | New Location                                                           |
+| ------------------------- | ---------------------------------------------------------------------- |
 | Script naming conventions | [Script Development Best Practices](Script-Development-Best-Practices) |
-| Error handling patterns | [Script Development Best Practices](Script-Development-Best-Practices) |
-| Security considerations | [Script Development Best Practices](Script-Development-Best-Practices) |
-| Team adoption strategy | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
-| Collection management | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
-| Code review processes | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
-| Performance optimization | [Performance Optimization](Performance-Optimization) |
-| Platform compatibility | [Script Development Best Practices](Script-Development-Best-Practices) |
+| Error handling patterns   | [Script Development Best Practices](Script-Development-Best-Practices) |
+| Security considerations   | [Script Development Best Practices](Script-Development-Best-Practices) |
+| Team adoption strategy    | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
+| Collection management     | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
+| Code review processes     | [Team Collaboration Best Practices](Team-Collaboration-Best-Practices) |
+| Performance optimization  | [Performance Optimization](Performance-Optimization)                   |
+| Platform compatibility    | [Script Development Best Practices](Script-Development-Best-Practices) |
 
 ---
 
@@ -53,4 +56,4 @@ The content from this page has been split into focused, topic-specific guides ba
 
 ---
 
-*This reorganization makes the documentation more accessible and actionable. Each new page provides comprehensive guidance for its specific area.*
+_This reorganization makes the documentation more accessible and actionable. Each new page provides comprehensive guidance for its specific area._

@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Prerequisites](#prerequisites)
 - [Quick Install](#quick-install)
 - [Manual Installation](#manual-installation)
@@ -45,6 +46,7 @@ bash <(wget -qO- https://raw.githubusercontent.com/jvPalma/dotrun/master/install
 ```
 
 The installer will:
+
 1. Download the `dr` script to `~/.local/bin/`
 2. Create the workspace directory at `~/.config/dotrun/`
 3. Initialize a Git repository for version control
@@ -122,7 +124,7 @@ dr -l
 dr --info
 
 # Test creating a script
-dr add test
+dr set test
 dr test
 dr rm test
 ```
@@ -157,16 +159,20 @@ export DR_NO_LINT=1
 ### Common Issues
 
 **Command not found: drun**
+
 - Ensure `~/.local/bin` is in your PATH
 - Reload your shell configuration: `source ~/.bashrc` (or equivalent)
 
 **Permission denied**
+
 - Make sure the dr script is executable: `chmod +x ~/.local/bin/dr`
 
 **Git not initialized**
+
 - Run `cd ~/.config/dotrun && git init`
 
 **Shell completions not working**
+
 - Ensure completion files exist in `~/.config/dotrun/completions/`
 - Check that your shell rc file sources the completion script
 

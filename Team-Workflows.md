@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Team Collaboration Overview](#team-collaboration-overview)
 - [Collections Management](#collections-management)
 - [Sharing Strategies](#sharing-strategies)
@@ -54,14 +55,14 @@ dr collection create git-tools --category git/
 
 # Create from specific scripts
 dr collection create deploy-scripts \
-    deploy/staging \
-    deploy/production \
-    deploy/rollback
+  deploy/staging \
+  deploy/production \
+  deploy/rollback
 
 # Create with documentation
 dr collection create dev-toolkit \
-    --category dev/ \
-    --docs dev-toolkit.md
+  --category dev/ \
+  --docs dev-toolkit.md
 ```
 
 ### Collection Structure
@@ -89,8 +90,8 @@ dr collection export dev-tools ~/dev-tools.tar.gz --include-deps
 
 # Export with metadata
 dr collection export deploy-kit ~/deploy-kit.tar.gz \
-    --author "Team Name" \
-    --version "1.0.0"
+  --author "Team Name" \
+  --version "1.0.0"
 ```
 
 ### Importing Collections
@@ -132,29 +133,30 @@ Create a team repository for shared scripts:
 # Team repository structure
 team-dotrun/
 ├── collections/
-│   ├── git-tools.tar.gz
-│   ├── deploy-scripts.tar.gz
-│   └── dev-utils.tar.gz
+│ ├── git-tools.tar.gz
+│ ├── deploy-scripts.tar.gz
+│ └── dev-utils.tar.gz
 ├── docs/
-│   └── team-standards.md
+│ └── team-standards.md
 ├── install-team.sh
 └── README.md
 ```
 
 Team installation script:
+
 ```bash
 #!/usr/bin/env bash
 # install-team.sh
 
 # Install DotRun if needed
-if ! command -v dr &> /dev/null; then
-    bash <(curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh)
+if ! command -v dr &>/dev/null; then
+  bash <(curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh)
 fi
 
 # Import team collections
 for collection in collections/*.tar.gz; do
-    echo "Importing $(basename "$collection")..."
-    dr collection import "$collection"
+  echo "Importing $(basename "$collection")..."
+  dr collection import "$collection"
 done
 
 echo "Team scripts installed!"
@@ -275,7 +277,7 @@ Enforce documentation standards:
 git checkout -b review/new-deploy-script
 
 # Add script
-dr add deploy/new-feature
+dr set deploy/new-feature
 
 # Push for review
 git push origin review/new-deploy-script
@@ -371,7 +373,7 @@ dr collection create tools --include-tests
 
 ```bash
 # Add team notifications
-cat >> ~/.config/dotrun/bin/deploy/production << 'EOF'
+cat >>~/.config/dotrun/bin/deploy/production <<'EOF'
 # Notify team
 slack-notify "#deployments" "Production deploy started by $(whoami)"
 EOF

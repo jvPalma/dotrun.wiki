@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Script Structure](#script-structure)
 - [Documentation Standards](#documentation-standards)
 - [Error Handling](#error-handling)
@@ -77,62 +78,62 @@ DRY_RUN=false
 
 # Functions
 usage() {
-    grep '^#' "$0" | grep -v '^#!/' | grep -v '^### DOC' | sed 's/^# *//'
+  grep '^#' "$0" | grep -v '^#!/' | grep -v '^### DOC' | sed 's/^# *//'
 }
 
 error() {
-    echo "Error: $1" >&2
-    exit "${2:-1}"
+  echo "Error: $1" >&2
+  exit "${2:-1}"
 }
 
 info() {
-    if [[ "$VERBOSE" == true ]]; then
-        echo "Info: $1"
-    fi
+  if [[ "$VERBOSE" == true ]]; then
+    echo "Info: $1"
+  fi
 }
 
 # Argument parsing
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        -h|--help)
-            usage
-            exit 0
-            ;;
-        -v|--verbose)
-            VERBOSE=true
-            shift
-            ;;
-        -d|--dry-run)
-            DRY_RUN=true
-            shift
-            ;;
-        -*)
-            error "Unknown option: $1" 2
-            ;;
-        *)
-            break
-            ;;
-    esac
+  case $1 in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -v | --verbose)
+      VERBOSE=true
+      shift
+      ;;
+    -d | --dry-run)
+      DRY_RUN=true
+      shift
+      ;;
+    -*)
+      error "Unknown option: $1" 2
+      ;;
+    *)
+      break
+      ;;
+  esac
 done
 
 # Main logic
 main() {
-    # Validate arguments
-    if [[ $# -eq 0 ]]; then
-        error "Missing required argument" 2
-    fi
-    
-    local arg1="$1"
-    local arg2="${2:-default}"
-    
-    info "Processing $arg1 with $arg2"
-    
-    if [[ "$DRY_RUN" == true ]]; then
-        echo "Would execute: command $arg1 $arg2"
-    else
-        # Actual implementation
-        echo "Executing: command $arg1 $arg2"
-    fi
+  # Validate arguments
+  if [[ $# -eq 0 ]]; then
+    error "Missing required argument" 2
+  fi
+
+  local arg1="$1"
+  local arg2="${2:-default}"
+
+  info "Processing $arg1 with $arg2"
+
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "Would execute: command $arg1 $arg2"
+  else
+    # Actual implementation
+    echo "Executing: command $arg1 $arg2"
+  fi
 }
 
 # Run main function with remaining arguments
@@ -147,8 +148,8 @@ main "$@"
 # Simple progress
 echo -n "Processing files..."
 for file in *.txt; do
-    process_file "$file"
-    echo -n "."
+  process_file "$file"
+  echo -n "."
 done
 echo " done!"
 
@@ -156,10 +157,10 @@ echo " done!"
 total=$(find . -name "*.log" | wc -l)
 current=0
 while IFS= read -r file; do
-    current=$((current + 1))
-    percent=$((current * 100 / total))
-    printf "\rProcessing: %3d%%" "$percent"
-    process_file "$file"
+  current=$((current + 1))
+  percent=$((current * 100 / total))
+  printf "\rProcessing: %3d%%" "$percent"
+  process_file "$file"
 done < <(find . -name "*.log")
 printf "\rProcessing: 100%% - Complete!\n"
 ```
@@ -194,11 +195,13 @@ blue "ℹ Info: Processing started"
 ### Documentation Sections
 
 #### Required Sections
+
 - Script name and description
 - Usage syntax
 - At least one example
 
 #### Recommended Sections
+
 - Options (if any)
 - Arguments (if any)
 - Dependencies
@@ -207,6 +210,7 @@ blue "ℹ Info: Processing started"
 - Notes/warnings
 
 #### Optional Sections
+
 - Author information
 - Version history
 - Related scripts
@@ -225,18 +229,18 @@ trap 'echo "Error on line $LINENO"' ERR
 
 # 3. Cleanup function
 cleanup() {
-    # Remove temporary files
-    rm -f "$TEMP_FILE"
-    # Restore state
-    cd "$ORIGINAL_DIR"
+  # Remove temporary files
+  rm -f "$TEMP_FILE"
+  # Restore state
+  cd "$ORIGINAL_DIR"
 }
 trap cleanup EXIT
 
 # 4. Check dependencies
 check_dependency() {
-    if ! command -v "$1" &> /dev/null; then
-        error "$1 is required but not installed" 3
-    fi
+  if ! command -v "$1" &>/dev/null; then
+    error "$1 is required but not installed" 3
+  fi
 }
 
 check_dependency git
@@ -248,23 +252,23 @@ check_dependency jq
 ```bash
 # File operations
 if [[ ! -f "$file" ]]; then
-    error "File not found: $file"
+  error "File not found: $file"
 fi
 
 # Directory operations
 if [[ ! -d "$dir" ]]; then
-    error "Directory not found: $dir"
+  error "Directory not found: $dir"
 fi
 
 # Command success
 if ! command_that_might_fail; then
-    error "Command failed"
+  error "Command failed"
 fi
 
 # Pipeline errors
 set -o pipefail
-if ! curl -s "$url" | jq '.data' > output.json; then
-    error "Failed to fetch and parse data"
+if ! curl -s "$url" | jq '.data' >output.json; then
+  error "Failed to fetch and parse data"
 fi
 ```
 
@@ -275,28 +279,28 @@ fi
 ```bash
 # Required arguments
 if [[ $# -lt 1 ]]; then
-    usage
-    error "Missing required argument" 2
+  usage
+  error "Missing required argument" 2
 fi
 
 # Numeric validation
 if ! [[ "$port" =~ ^[0-9]+$ ]]; then
-    error "Port must be a number: $port" 2
+  error "Port must be a number: $port" 2
 fi
 
 # Range validation
-if (( port < 1 || port > 65535 )); then
-    error "Port must be between 1 and 65535: $port" 2
+if ((port < 1 || port > 65535)); then
+  error "Port must be between 1 and 65535: $port" 2
 fi
 
 # File path validation
 if [[ "$path" =~ \.\. ]]; then
-    error "Path cannot contain '..': $path" 2
+  error "Path cannot contain '..': $path" 2
 fi
 
 # Email validation
 if ! [[ "$email" =~ ^[^@]+@[^@]+\.[^@]+$ ]]; then
-    error "Invalid email format: $email" 2
+  error "Invalid email format: $email" 2
 fi
 ```
 
@@ -304,26 +308,26 @@ fi
 
 ```bash
 confirm() {
-    local prompt="${1:-Continue?}"
-    local default="${2:-n}"
-    
-    if [[ "$default" == "y" ]]; then
-        prompt="$prompt [Y/n] "
-    else
-        prompt="$prompt [y/N] "
-    fi
-    
-    read -r -p "$prompt" response
-    response=${response:-$default}
-    
-    [[ "$response" =~ ^[Yy]$ ]]
+  local prompt="${1:-Continue?}"
+  local default="${2:-n}"
+
+  if [[ "$default" == "y" ]]; then
+    prompt="$prompt [Y/n] "
+  else
+    prompt="$prompt [y/N] "
+  fi
+
+  read -r -p "$prompt" response
+  response=${response:-$default}
+
+  [[ "$response" =~ ^[Yy]$ ]]
 }
 
 # Usage
 if confirm "Delete all files?" "n"; then
-    rm -rf ./*
+  rm -rf ./*
 else
-    echo "Cancelled"
+  echo "Cancelled"
 fi
 ```
 
@@ -341,21 +345,21 @@ source "$(dirname "$0")/../bin/myscript"
 
 # Test function
 test_validation() {
-    # Test valid input
-    if validate_email "user@example.com"; then
-        echo "✓ Valid email test passed"
-    else
-        echo "✗ Valid email test failed"
-        return 1
-    fi
-    
-    # Test invalid input
-    if ! validate_email "invalid-email"; then
-        echo "✓ Invalid email test passed"
-    else
-        echo "✗ Invalid email test failed"
-        return 1
-    fi
+  # Test valid input
+  if validate_email "user@example.com"; then
+    echo "✓ Valid email test passed"
+  else
+    echo "✗ Valid email test failed"
+    return 1
+  fi
+
+  # Test invalid input
+  if ! validate_email "invalid-email"; then
+    echo "✓ Invalid email test passed"
+  else
+    echo "✗ Invalid email test failed"
+    return 1
+  fi
 }
 
 # Run tests
@@ -367,26 +371,26 @@ test_validation
 ```bash
 # Test script execution
 test_script_execution() {
-    local output
-    local exit_code
-    
-    # Capture output and exit code
-    output=$(dr myscript arg1 2>&1) || exit_code=$?
-    
-    # Verify output
-    if [[ "$output" =~ "expected string" ]]; then
-        echo "✓ Output test passed"
-    else
-        echo "✗ Output test failed"
-        echo "Got: $output"
-    fi
-    
-    # Verify exit code
-    if [[ "${exit_code:-0}" -eq 0 ]]; then
-        echo "✓ Exit code test passed"
-    else
-        echo "✗ Exit code test failed: $exit_code"
-    fi
+  local output
+  local exit_code
+
+  # Capture output and exit code
+  output=$(dr myscript arg1 2>&1) || exit_code=$?
+
+  # Verify output
+  if [[ "$output" =~ "expected string" ]]; then
+    echo "✓ Output test passed"
+  else
+    echo "✗ Output test failed"
+    echo "Got: $output"
+  fi
+
+  # Verify exit code
+  if [[ "${exit_code:-0}" -eq 0 ]]; then
+    echo "✓ Exit code test passed"
+  else
+    echo "✗ Exit code test failed: $exit_code"
+  fi
 }
 ```
 
@@ -410,19 +414,19 @@ echo "${string%%:*}"
 # 3. Avoid repeated command calls
 # Bad
 for file in *.txt; do
-    $(dirname "$file")/process.sh "$file"
+  $(dirname "$file")/process.sh "$file"
 done
 # Good
 dir=$(dirname "$file")
 for file in *.txt; do
-    "$dir/process.sh" "$file"
+  "$dir/process.sh" "$file"
 done
 
 # 4. Use process substitution
 # Bad
 temp_file=$(mktemp)
-command1 > "$temp_file"
-command2 < "$temp_file"
+command1 >"$temp_file"
+command2 <"$temp_file"
 rm "$temp_file"
 # Good
 command2 < <(command1)
@@ -432,13 +436,13 @@ command2 < <(command1)
 
 ```bash
 # Process files in batches
-find . -name "*.log" -print0 | \
-    xargs -0 -P 4 -n 100 process_batch
+find . -name "*.log" -print0 \
+  | xargs -0 -P 4 -n 100 process_batch
 
 # Parallel execution
 export -f process_file
-find . -name "*.txt" | \
-    parallel -j 4 process_file
+find . -name "*.txt" \
+  | parallel -j 4 process_file
 ```
 
 ## Security Considerations
@@ -448,7 +452,7 @@ find . -name "*.txt" | \
 ```bash
 # Escape special characters
 sanitize() {
-    printf '%q' "$1"
+  printf '%q' "$1"
 }
 
 # Use sanitized input
@@ -472,13 +476,13 @@ chmod 600 sensitive_file
 
 # Validate file paths
 if [[ "$file_path" =~ ^/ ]]; then
-    error "Absolute paths not allowed"
+  error "Absolute paths not allowed"
 fi
 
 # Prevent directory traversal
 real_path=$(realpath "$file_path")
 if [[ ! "$real_path" =~ ^"$SAFE_DIR" ]]; then
-    error "Access denied: $file_path"
+  error "Access denied: $file_path"
 fi
 ```
 
@@ -490,11 +494,11 @@ unset PASSWORD
 unset API_KEY
 
 # Use secure defaults
-umask 077  # Files created with 600 permissions
+umask 077 # Files created with 600 permissions
 
 # Validate environment
 if [[ -z "${HOME:-}" ]]; then
-    error "HOME environment variable not set"
+  error "HOME environment variable not set"
 fi
 ```
 

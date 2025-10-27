@@ -9,6 +9,7 @@
 DotRun 3.0.0 introduces a **unified file-based workflow** for aliases and configs, aligning them with the existing scripts pattern. This is a breaking change that significantly improves organization and reduces clutter.
 
 **What Changed:**
+
 - ✅ Scripts workflow: No changes (fully backward compatible)
 - ✅ Collections workflow: No changes (fully backward compatible)
 - ⚠️ **Aliases workflow**: Changed from command-line values to file-based editing
@@ -23,6 +24,7 @@ DotRun 3.0.0 introduces a **unified file-based workflow** for aliases and config
 ### 1. Aliases Workflow
 
 #### Before (2.x)
+
 ```bash
 # Single alias per command
 dr aliases add gs 'git status'
@@ -33,9 +35,10 @@ dr aliases add gp 'git push'
 ```
 
 #### After (3.0.0)
+
 ```bash
 # Multiple aliases in one file
-dr aliases set 01-git  # Opens editor
+dr aliases set 01-git # Opens editor
 
 # In the editor, add all git aliases:
 alias gs='git status'
@@ -46,6 +49,7 @@ alias gp='git push'
 ```
 
 **Why This Is Better:**
+
 - ✅ Organize related aliases together (all git, all docker, etc.)
 - ✅ Numbered files control load order (01 loads before 02)
 - ✅ Edit multiple aliases at once
@@ -54,6 +58,7 @@ alias gp='git push'
 ### 2. Config Workflow
 
 #### Before (2.x)
+
 ```bash
 # Single config per command
 dr config set API_KEY "abc123"
@@ -65,9 +70,10 @@ dr config set SECRET "sensitive" --secure
 ```
 
 #### After (3.0.0)
+
 ```bash
 # Multiple exports in one file
-dr config set api/keys  # Opens editor
+dr config set api/keys # Opens editor
 
 # In the editor, add all related configs:
 export API_KEY="abc123"
@@ -80,6 +86,7 @@ export SECRET="sensitive"
 ```
 
 **Why This Is Better:**
+
 - ✅ Organize related configs together (all API keys, all database settings)
 - ✅ Category folders for better organization (api/keys, database/prod)
 - ✅ Standard bash syntax (can copy-paste between files)
@@ -102,9 +109,10 @@ ls ~/.config/dotrun/aliases/
 ```
 
 **Export your aliases** before upgrading:
+
 ```bash
 # Save current aliases to a file
-alias > ~/dotrun-2x-aliases-backup.txt
+alias >~/dotrun-2x-aliases-backup.txt
 ```
 
 ### Step 2: Upgrade to 3.0.0
@@ -141,6 +149,7 @@ dr aliases set 10-custom
 ```
 
 **Reload aliases** in current shell:
+
 ```bash
 dr aliases reload
 ```
@@ -164,6 +173,7 @@ dr config set database/prod
 ```
 
 **Restart shell** to load new configs:
+
 ```bash
 exec $SHELL
 ```
@@ -172,10 +182,10 @@ exec $SHELL
 
 ```bash
 # Check aliases loaded
-alias gs  # Should show: gs='git status'
+alias gs # Should show: gs='git status'
 
 # Check configs loaded
-echo $API_KEY  # Should show your API key
+echo $API_KEY # Should show your API key
 
 # List all alias files
 dr aliases list
@@ -194,6 +204,7 @@ dr -l
 ### Example 1: Simple Git Aliases
 
 **Before (2.x):**
+
 ```bash
 dr aliases add gs 'git status'
 dr aliases add gc 'git commit'
@@ -202,6 +213,7 @@ dr aliases add gl 'git log --oneline'
 ```
 
 **After (3.0.0):**
+
 ```bash
 # Create one file with all git aliases
 dr aliases set 01-git
@@ -219,6 +231,7 @@ alias gl='git log --oneline'
 ### Example 2: API Configuration
 
 **Before (2.x):**
+
 ```bash
 dr config set GITHUB_TOKEN "ghp_xxx"
 dr config set OPENAI_API_KEY "sk-xxx"
@@ -227,6 +240,7 @@ dr config set AWS_SECRET_KEY "..." --secure
 ```
 
 **After (3.0.0):**
+
 ```bash
 # Organize by service
 dr config set api/github
@@ -247,6 +261,7 @@ dr config set api/aws
 ### Example 3: Complex Workflow
 
 **Before (2.x):**
+
 ```bash
 # 20 different aliases added one by one
 dr aliases add gs 'git status'
@@ -260,6 +275,7 @@ dr config set API_KEY_2 "..."
 ```
 
 **After (3.0.0):**
+
 ```bash
 # Organize into logical groups
 
@@ -302,6 +318,7 @@ Use a **two-digit number prefix** to control load order:
 ```
 
 **Why numbered?**
+
 - Controls execution order (PATH setup before tools that need it)
 - Visual organization in directory listings
 - Matches established DotRun patterns
@@ -330,6 +347,7 @@ Use **folders** to organize by topic or service:
 ```
 
 **Best Practices:**
+
 - Use numbers for load order (01, 02, 03)
 - Use folders for categorization (api/, database/, etc.)
 - Keep related items together (all git aliases in one file)
@@ -344,6 +362,7 @@ Use **folders** to organize by topic or service:
 **Problem:** Database tools need database configs loaded first
 
 **Solution:**
+
 ```bash
 # Load database config early
 dr config set 01-database
@@ -361,6 +380,7 @@ dr config set 05-db-tools
 **Problem:** API keys and secrets need special handling
 
 **Current (3.0.0):**
+
 ```bash
 dr config set api/secrets
 # export API_KEY="sensitive-value"
@@ -368,6 +388,7 @@ dr config set api/secrets
 ```
 
 **Future (3.1.0):**
+
 ```bash
 dr config set api/secrets
 # # SECURE
@@ -380,6 +401,7 @@ dr config set api/secrets
 **Problem:** Different aliases for different environments
 
 **Solution:**
+
 ```bash
 # Development aliases
 dr aliases set dev/shortcuts
@@ -401,9 +423,10 @@ dr aliases set prod/shortcuts
 ### Issue: "EDITOR environment variable is not set"
 
 **Solution:**
+
 ```bash
 # Set EDITOR in your shell config (~/.bashrc, ~/.zshrc, etc.)
-export EDITOR="nano"  # or code, vim, etc.
+export EDITOR="nano" # or code, vim, etc.
 
 # Reload shell
 exec $SHELL
@@ -442,6 +465,7 @@ dr aliases reload
 ### Issue: "Config values not available"
 
 **Check load order:**
+
 ```bash
 # List configs
 dr config list

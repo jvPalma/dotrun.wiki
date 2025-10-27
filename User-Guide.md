@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Quick Start Tutorial](#quick-start-tutorial)
 - [Core Commands](#core-commands)
 - [Script Management](#script-management)
@@ -22,7 +23,7 @@ Let's create and use your first DotRun script:
 
 ```bash
 # Create a new script called 'hello'
-dr add hello
+dr set hello
 
 # This opens your editor with a template. Add this content:
 #!/usr/bin/env bash
@@ -69,6 +70,7 @@ dr help hello
 ## Core Commands
 
 ### Script Execution
+
 ```bash
 dr <script>           # Run a script
 dr <script> [args]    # Run with arguments
@@ -76,8 +78,9 @@ dr <category>/<script> # Run categorized script
 ```
 
 ### Script Management
+
 ```bash
-dr add <name>         # Create new script
+dr set <name>         # Create new script
 dr edit <name>        # Edit existing script
 dr rm <name>          # Remove script
 dr mv <old> <new>     # Move/rename script
@@ -85,6 +88,7 @@ dr cp <source> <dest> # Copy script
 ```
 
 ### Discovery & Help
+
 ```bash
 dr -l, --list         # List all scripts
 dr -L, --list-verbose # List with descriptions
@@ -97,7 +101,8 @@ dr --info             # Show installation info
 
 ### Creating Scripts
 
-When you create a script with `dr add`, you get:
+When you create a script with `dr set`, you get:
+
 - Executable permissions set automatically
 - Documentation template included
 - ShellCheck linting (if installed)
@@ -105,10 +110,10 @@ When you create a script with `dr add`, you get:
 
 ```bash
 # Create in a category
-dr add git/cleanup
+dr set git/cleanup
 
 # Create with custom template
-dr add deploy/prod --template=deploy
+dr set deploy/prod --template=deploy
 ```
 
 ### Organizing with Categories
@@ -117,13 +122,13 @@ Categories help organize related scripts:
 
 ```bash
 # Create categorized scripts
-dr add git/branch-cleanup
-dr add docker/cleanup
-dr add deploy/staging
+dr set git/branch-cleanup
+dr set docker/cleanup
+dr set deploy/staging
 
 # List scripts by category
-dr -l git/     # List only git scripts
-dr -L docker/  # Verbose list of docker scripts
+dr -l git/    # List only git scripts
+dr -L docker/ # Verbose list of docker scripts
 ```
 
 ### Moving and Copying
@@ -206,6 +211,7 @@ Organize scripts by purpose:
 4. **Shared Functions**: Use `_lib.sh` for shared code
 
 Example structure:
+
 ```
 ~/.config/dotrun/bin/
 ├── git/
@@ -225,21 +231,25 @@ Example structure:
 ## Best Practices
 
 ### 1. Documentation First
+
 - Always include `### DOC` sections
 - Document parameters and examples
 - Keep documentation up-to-date
 
 ### 2. Error Handling
+
 ```bash
-set -euo pipefail  # Exit on error, undefined vars, pipe failures
+set -euo pipefail # Exit on error, undefined vars, pipe failures
 ```
 
 ### 3. Consistent Style
+
 - Use ShellCheck for linting
 - Follow naming conventions
 - Include progress messages
 
 ### 4. Version Control
+
 ```bash
 # Commit changes regularly
 cd ~/.config/dotrun
@@ -264,7 +274,7 @@ second_arg="${2:-default}"
 
 # Number of arguments
 if [ $# -eq 0 ]; then
-    echo "No arguments provided"
+  echo "No arguments provided"
 fi
 ```
 
@@ -273,11 +283,11 @@ fi
 DotRun provides these variables to scripts:
 
 ```bash
-DR_HOME       # DotRun workspace directory
-DR_BIN        # Scripts directory
-DR_DOCS       # Documentation directory
-DR_SCRIPT     # Current script name
-DR_CATEGORY   # Current script category (if any)
+DR_HOME     # DotRun workspace directory
+DR_BIN      # Scripts directory
+DR_DOCS     # Documentation directory
+DR_SCRIPT   # Current script name
+DR_CATEGORY # Current script category (if any)
 ```
 
 ### Shared Libraries
@@ -287,7 +297,7 @@ Create reusable functions:
 ```bash
 # In git/_lib.sh
 git_current_branch() {
-    git rev-parse --abbrev-ref HEAD
+  git rev-parse --abbrev-ref HEAD
 }
 
 # In git/push-upstream

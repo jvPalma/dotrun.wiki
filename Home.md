@@ -22,16 +22,19 @@ New to DotRun? Start here:
 Master the essentials:
 
 ### Scripts
+
 - **[Script Management](Script-Management.md)** - Creating, organizing, and discovering scripts
 - **[Script Development](Script-Development.md)** - Best practices for writing robust scripts
 - **[Script Examples](Script-Examples.md)** - Real-world patterns and ready-to-use templates
 - **[Documentation System](Documentation-System.md)** - Self-documenting scripts with DOC markers
 
 ### Aliases & Configuration (v3.0.0)
+
 - **[Alias Management](Alias-Management.md)** - 🆕 File-based workflow with NN-category naming and load order control
 - **[Configuration Management](Configuration-Management.md)** - 🆕 File-based configs for portable environment settings
 
 ### Collections
+
 - **[Collection Management Advanced](Collection-Management-Advanced.md)** - 🆕 SHA256 tracking, conflict resolution, and collection authoring
 - **[Team Collaboration](Team-Collaboration.md)** - Sharing collections with your team
 
@@ -56,11 +59,13 @@ For power users and developers:
 Share workflows and collections with your team:
 
 ### Best Practices & Workflows
+
 - **[Team Collaboration Best Practices](Team-Collaboration-Best-Practices.md)** - Standards, naming conventions, and review processes
 - **[Team Workflows](Team-Workflows.md)** - Proven patterns for collaboration and maintenance
 - **[CI/CD Integration](CI-CD-Integration.md)** - Integrate DotRun into your deployment pipelines
 
 ### Team Workflow Examples
+
 Browse 8 real-world workflow templates in the **[workflows/](workflows/)** directory:
 
 - **[DevOps Pipeline](workflows/DevOps-Pipeline.md)** - CI/CD automation and infrastructure management
@@ -91,26 +96,31 @@ Quick answers and troubleshooting:
 Major features and breaking changes:
 
 ### File-Based Workflows
+
 - **Alias Management** - Multiple `.aliases` files with NN-category naming for load order control
 - **Configuration Management** - Multiple `.config` files replacing single-variable commands
 - **Namespace Commands** - `-s`/`scripts`, `-a`/`aliases`, `-c`/`config`, `-col`/`collections` for organized management
 
 ### Helper System
+
 - **loadHelpers** - Pattern-based helper loading with 5 specificity levels
 - **Collection Scope** - Load all helpers from a collection with `@collection-name`
 - **Security Features** - Path traversal prevention, circular dependency detection, de-duplication
 
 ### Collections Enhancement
+
 - **SHA256 Tracking** - Detect local modifications to imported files
 - **Conflict Resolution** - Interactive update workflow for modified files
 - **Version Management** - Git tag synchronization with semantic versioning
 
 ### Developer Experience
+
 - **Zsh Completion UX** - Color-coded hierarchical navigation with folder support
 - **Namespace Organization** - Cleaner tab completion with management commands namespaced
 - **Dual Interface** - Both flag (`-s`) and subcommand (`scripts`) styles supported
 
 ### Documentation
+
 - **Migration Guide** - Complete v2.x → v3.0 upgrade path with mapping tables
 - **Expanded FAQ** - 52 new Q&A entries covering v3.0.0 features
 - **Helper System Docs** - Comprehensive loadHelpers documentation
@@ -122,16 +132,19 @@ Major features and breaking changes:
 ## 🎯 Quick Paths by Role
 
 ### For Individual Developers
+
 1. [Installation](Installation-Guide.md) → [Quick Start](Quick-Start-Tutorial.md) → [User Guide](User-Guide.md)
 2. [Create Scripts](Script-Management.md) → [Best Practices](Script-Development.md) → [Examples](Script-Examples.md)
 3. Browse [Advanced Patterns](Advanced-Script-Patterns.md) → Customize with [Helper System](Helper-System.md)
 
 ### For Team Leads
+
 1. [Team Setup](Team-Collaboration-Best-Practices.md) → [Collections](Collection-Management-Advanced.md)
 2. [Standards](Team-Workflows.md) → [CI/CD Integration](CI-CD-Integration.md)
 3. Choose [Workflow Template](workflows/) → [Onboard Team](workflows/Team-Onboarding-Workflow.md)
 
 ### For DevOps Engineers
+
 1. [Configuration](Configuration-Management.md) → [CI/CD](CI-CD-Integration.md) → [Security](Security-Patterns.md)
 2. [DevOps Pipeline](workflows/DevOps-Pipeline.md) → [Performance](Performance-Optimization.md)
 3. [Helper System](Helper-System.md) → [Advanced Patterns](Advanced-Script-Patterns.md)
@@ -141,11 +154,13 @@ Major features and breaking changes:
 ## 📋 Additional Resources
 
 ### Integration Guides
+
 - **[Dotfile Manager Integration](Dotfile-Manager-Integration.md)** - Use DotRun with existing dotfile managers
 - **[Workflow Recipes](Workflow-Recipes.md)** - Common automation patterns and recipes
 - **[Workflow Recipes Overview](Workflow-Recipes-Overview.md)** - Index of all available recipes
 
 ### Development Guides
+
 - **[Script Development Best Practices](Script-Development-Best-Practices.md)** - Comprehensive development guidelines
 - **[Script Development Guide](Script-Development-Guide.md)** - Step-by-step development workflow
 - **[Advanced Usage](Advanced-Usage.md)** - Power user features and techniques

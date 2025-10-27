@@ -41,6 +41,7 @@ dr yadm-init
 ```
 
 **What this command does:**
+
 1. Moves your existing DotRun configuration into your yadm-managed directory
 2. Creates proper symlinks for seamless operation
 3. Sets up `.gitignore` entries for team collections
@@ -63,7 +64,7 @@ yadm add ~/.config/dotrun/bin
 yadm add ~/.config/dotrun/docs
 
 # Step 4: Ignore team collections (not part of personal dotfiles)
-echo ".config/dotrun/collections/" >> ~/.yadm/gitignore
+echo ".config/dotrun/collections/" >>~/.yadm/gitignore
 yadm add ~/.yadm/gitignore
 
 # Step 5: Install DotRun binary
@@ -80,19 +81,19 @@ With YADM integration, your workflow becomes:
 
 ```bash
 # Create personal scripts (tracked by yadm)
-dr add git/my-branch-tool
+dr set git/my-branch-tool
 dr edit git/my-branch-tool
 
 # Import team collections (not tracked by yadm)
 dr import https://github.com/team/scripts.git team-tools
 
 # Your personal scripts are automatically backed up with your dotfiles
-yadm status     # Shows your scripts as part of dotfiles
+yadm status # Shows your scripts as part of dotfiles
 yadm add ~/.config/dotrun/bin/git/my-branch-tool.sh
 yadm commit -m "Add personal branch management tool"
 
 # Team collections remain separate
-ls ~/.config/dotrun/collections/  # Team stuff, not in yadm
+ls ~/.config/dotrun/collections/ # Team stuff, not in yadm
 ```
 
 ### YADM Configuration Example
@@ -149,13 +150,13 @@ chezmoi edit ~/.config/dotrun/install.sh.tmpl
 
 # Install DotRun framework
 if [ ! -d "{{ .chezmoi.homeDir }}/.config/dotrun-framework" ]; then
-    git clone https://github.com/jvPalma/dotrun.git \
-        "{{ .chezmoi.homeDir }}/.config/dotrun-framework"
+  git clone https://github.com/jvPalma/dotrun.git \
+    "{{ .chezmoi.homeDir }}/.config/dotrun-framework"
 fi
 
 # Set up DotRun binary
 ln -sf "{{ .chezmoi.homeDir }}/.config/dotrun-framework/drun" \
-       "{{ .chezmoi.homeDir }}/.local/bin/dr"
+  "{{ .chezmoi.homeDir }}/.local/bin/dr"
 
 # Import team collections based on environment
 {{ if eq .work true }}
@@ -180,7 +181,7 @@ data:
     team_repos:
       - name: "devops"
         url: "git@github.com:company/devops-scripts.git"
-      - name: "frontend"  
+      - name: "frontend"
         url: "git@github.com:company/frontend-tools.git"
 ```
 
@@ -196,7 +197,7 @@ cd ~/dotfiles
 git submodule add https://github.com/jvPalma/dotrun.git config/dotrun-framework
 
 # Create symlinks in your dotfiles install script
-cat >> install.sh << 'EOF'
+cat >>install.sh <<'EOF'
 # DotRun setup
 mkdir -p ~/.config/dotrun
 # dr binary already available at ~/.local/bin/dr
@@ -207,7 +208,7 @@ mkdir -p ~/.config/dotrun/{bin,docs,helpers}
 EOF
 
 # Ignore team collections in your dotfiles repo
-echo "config/dotrun/collections/" >> .gitignore
+echo "config/dotrun/collections/" >>.gitignore
 git add .gitignore
 
 # Commit the integration
@@ -223,13 +224,13 @@ Include DotRun directly in your dotfiles repository:
 # Clone DotRun into your dotfiles
 cd ~/dotfiles
 git clone https://github.com/jvPalma/dotrun.git tools/dotrun
-rm -rf tools/dotrun/.git  # Remove git history
+rm -rf tools/dotrun/.git # Remove git history
 
 # Integrate into your dotfiles structure
 mkdir -p config/dotrun/{bin,docs,helpers}
 
 # Add to your install script
-cat >> install.sh << 'EOF'
+cat >>install.sh <<'EOF'
 # Install DotRun
 cp -r ~/dotfiles/tools/dotrun/* ~/.config/dotrun/
 chmod +x ~/.local/bin/dr
@@ -265,7 +266,7 @@ git clone https://github.com/jvPalma/dotrun.git framework
 mkdir -p {bin,docs,helpers}
 
 # Create collections ignore file
-echo "collections/" > .gitignore
+echo "collections/" >.gitignore
 
 # Stow the package
 cd ~/dotfiles
@@ -326,7 +327,7 @@ For infrastructure-as-code dotfile management:
       loop:
         - { name: "devops", url: "git@github.com:company/devops-scripts.git" }
         - { name: "frontend", url: "git@github.com:company/frontend-tools.git" }
-      ignore_errors: yes  # Collections might already exist
+      ignore_errors: yes # Collections might already exist
 ```
 
 ## Homebrew Bundle Integration
@@ -361,8 +362,8 @@ FROM ubuntu:22.04
 
 # Install dependencies
 RUN apt-get update && apt-get install -y \
-    bash git curl shellcheck && \
-    rm -rf /var/lib/apt/lists/*
+ bash git curl shellcheck \
+ && rm -rf /var/lib/apt/lists/*
 
 # Install DotRun
 RUN curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | sh
@@ -380,7 +381,7 @@ COPY --chown=developer:developer dotrun/docs/ /home/developer/.config/dotrun/doc
 
 ```yaml
 # docker-compose.yml
-version: '3.8'
+version: "3.8"
 services:
   dev-environment:
     build: .
@@ -430,15 +431,15 @@ git pull origin main
 mkdir -p ~/.config/dotrun/environments/{work,personal,lab}
 
 # Work environment setup
-cat > ~/.config/dotrun/environments/work/setup.sh << 'EOF'
+cat >~/.config/dotrun/environments/work/setup.sh <<'EOF'
 #!/bin/bash
 dr import git@company.github.com:team/scripts.git work
 dr import git@company.github.com:security/tools.git security
 export WORK_ENV=true
 EOF
 
-# Personal environment setup  
-cat > ~/.config/dotrun/environments/personal/setup.sh << 'EOF'
+# Personal environment setup
+cat >~/.config/dotrun/environments/personal/setup.sh <<'EOF'
 #!/bin/bash
 dr import https://github.com/personal/utilities.git personal
 export PERSONAL_ENV=true
@@ -457,7 +458,7 @@ For users with multiple profiles or roles:
 mkdir -p ~/.config/dotrun/profiles/{developer,devops,manager}
 
 # Developer profile
-cat > ~/.config/dotrun/profiles/developer/.profile << 'EOF'
+cat >~/.config/dotrun/profiles/developer/.profile <<'EOF'
 # Development-focused collections
 dr import git@github.com:company/dev-tools.git dev
 dr import git@github.com:company/frontend-tools.git frontend
@@ -465,7 +466,7 @@ dr import git@github.com:company/testing-tools.git test
 EOF
 
 # DevOps profile
-cat > ~/.config/dotrun/profiles/devops/.profile << 'EOF'
+cat >~/.config/dotrun/profiles/devops/.profile <<'EOF'
 # Operations-focused collections
 dr import git@github.com:company/devops-scripts.git ops
 dr import git@github.com:company/monitoring-tools.git monitoring
@@ -473,7 +474,7 @@ dr import git@github.com:company/deployment-scripts.git deploy
 EOF
 
 # Profile switching script
-cat > ~/.local/bin/dr-profile << 'EOF'
+cat >~/.local/bin/dr-profile <<'EOF'
 #!/bin/bash
 PROFILE="${1:-developer}"
 PROFILE_DIR="$HOME/.config/dotrun/profiles/$PROFILE"
@@ -507,12 +508,14 @@ dr-profile devops
 ### What to Track vs. Ignore
 
 **Track in your dotfiles:**
+
 - Personal scripts (`~/.config/dotrun/bin/`)
 - Personal documentation (`~/.config/dotrun/docs/`)
 - Personal helpers (`~/.config/dotrun/helpers/`)
 - DotRun configuration files
 
 **Don't track in your dotfiles:**
+
 - Team collections (`~/.config/dotrun/collections/`)
 - Temporary files (`*.tmp`, `gpt.out`)
 - Cache files
@@ -565,7 +568,7 @@ find ~/.config/dotrun/bin -name "*.sh" -exec chmod +x {} \;
 echo $PATH | grep -o "$HOME/.local/bin"
 
 # Add to PATH if missing
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="$HOME/.local/bin:$PATH"' >>~/.bashrc
 source ~/.bashrc
 ```
 
@@ -602,6 +605,7 @@ cp -r home/*/.config/dotrun/docs ~/.config/dotrun/
 ---
 
 **Next Steps:**
+
 - [Script Development Guide](Script-Development-Guide) - Learn to create and manage scripts
 - [Team Collaboration](Team-Collaboration) - Set up team script sharing
 - [Best Practices](Best-Practices) - Follow recommended patterns and conventions

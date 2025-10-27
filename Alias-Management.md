@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [File Structure and Naming](#file-structure-and-naming)
 - [Load Order Control](#load-order-control)
@@ -23,6 +24,7 @@
 DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in plain text `.aliases` files, not via command-based operations.
 
 **Key Features**:
+
 - **File-based**: Aliases defined in `.aliases` files in `~/.config/dotrun/aliases/`
 - **Load Order Control**: Two-digit numeric prefix (NN) controls load order
 - **Automatic Loading**: Files loaded in alphabetical order when shell starts
@@ -47,6 +49,7 @@ DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in 
 ### Examples
 
 **Flat Structure**:
+
 ```
 ~/.config/dotrun/aliases/
 ├── 01-navigation.aliases    # Core navigation (cd shortcuts)
@@ -57,6 +60,7 @@ DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in 
 ```
 
 **Nested Structure**:
+
 ```
 ~/.config/dotrun/aliases/
 ├── 01-core.aliases
@@ -70,6 +74,7 @@ DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in 
 ```
 
 **Nested Sorting**: Full paths are sorted lexicographically:
+
 - `05-git.aliases` loads before `05-git/shortcuts.aliases` (`.` sorts before `/`)
 - `10-docker.aliases` loads before `10-docker/compose.aliases`
 
@@ -78,11 +83,13 @@ DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in 
 ### How It Works
 
 Files are loaded using:
+
 ```bash
 find ~/.config/dotrun/aliases -name "*.aliases" -type f | sort
 ```
 
 **Load Order Rules**:
+
 1. Lower NN loads first (01 before 05, 05 before 10)
 2. Flat files load before nested files in same category
 3. Later files can override earlier aliases by redefining them
@@ -90,6 +97,7 @@ find ~/.config/dotrun/aliases -name "*.aliases" -type f | sort
 ### Load Order Example
 
 **Execution Order** (earliest to latest):
+
 ```
 01-core.aliases
 05-docker.aliases
@@ -102,6 +110,7 @@ find ~/.config/dotrun/aliases -name "*.aliases" -type f | sort
 ### Preview Load Order
 
 Check actual load order:
+
 ```bash
 # Using DotRun command
 dr aliases list
@@ -115,11 +124,13 @@ find ~/.config/dotrun/aliases -type f -name "*.aliases" | sort
 ### Method 1: Using DotRun Commands
 
 **Initialize** (run once):
+
 ```bash
 dr aliases init
 ```
 
 **Create or Edit Files**:
+
 ```bash
 # Create/edit flat file
 dr aliases set 01-git
@@ -137,17 +148,19 @@ dr aliases set 05-git/shortcuts
 ### Method 2: Manual Creation
 
 **Create Directory** (if needed):
+
 ```bash
 mkdir -p ~/.config/dotrun/aliases
 ```
 
 **Create File**:
+
 ```bash
 # Create with your editor
 vim ~/.config/dotrun/aliases/05-git.aliases
 
 # Or use echo
-cat > ~/.config/dotrun/aliases/05-git.aliases << 'EOF'
+cat >~/.config/dotrun/aliases/05-git.aliases <<'EOF'
 # Git shortcuts
 alias gs='git status'
 alias ga='git add'
@@ -156,6 +169,7 @@ EOF
 ```
 
 **Requirements**:
+
 - File extension must be `.aliases`
 - Use standard shell alias syntax: `alias name='command'`
 - Save with Unix line endings (LF)
@@ -167,6 +181,7 @@ EOF
 ### Navigation Aliases
 
 **File**: `~/.config/dotrun/aliases/01-navigation.aliases`
+
 ```bash
 # Navigation shortcuts
 alias ..='cd ..'
@@ -189,6 +204,7 @@ alias l='ls -CF'
 ### Git Aliases
 
 **File**: `~/.config/dotrun/aliases/05-git.aliases`
+
 ```bash
 # Git basics
 alias g='git'
@@ -214,6 +230,7 @@ alias gbD='git branch -D'
 ### Docker Aliases
 
 **File**: `~/.config/dotrun/aliases/07-docker.aliases`
+
 ```bash
 # Docker and Docker Compose
 alias d='docker'
@@ -244,6 +261,7 @@ alias dex='docker exec -it'
 ### Kubernetes Aliases
 
 **File**: `~/.config/dotrun/aliases/10-kubernetes.aliases`
+
 ```bash
 # Kubernetes
 alias k='kubectl'
@@ -275,18 +293,19 @@ alias kns='kubectl config set-context --current --namespace'
 ### Personal Overrides
 
 **File**: `~/.config/dotrun/aliases/90-personal.aliases`
+
 ```bash
 # Personal overrides (loads last)
 
 # Override ls with eza if installed
-if command -v eza &> /dev/null; then
+if command -v eza &>/dev/null; then
   alias ls='eza --group-directories-first --icons=auto -F'
   alias ll='eza -la --group-directories-first --icons=auto'
   alias lt='eza --tree --level=2'
 fi
 
 # Override cat with bat if installed
-if command -v bat &> /dev/null; then
+if command -v bat &>/dev/null; then
   alias cat='bat --style=plain'
 fi
 
@@ -298,6 +317,7 @@ alias personal='cd ~/personal-projects'
 ### Nested File Example
 
 **File**: `~/.config/dotrun/aliases/05-git/advanced.aliases`
+
 ```bash
 # Advanced Git shortcuts (loads after 05-git.aliases)
 
@@ -350,6 +370,7 @@ dr aliases reload
 ### Command Examples
 
 **List Aliases**:
+
 ```bash
 # List all alias files
 dr aliases list
@@ -362,6 +383,7 @@ dr aliases list --category git
 ```
 
 **Edit Aliases**:
+
 ```bash
 # Edit existing file
 dr aliases set 05-git
@@ -374,6 +396,7 @@ vim ~/.config/dotrun/aliases/05-git.aliases
 ```
 
 **Remove Aliases**:
+
 ```bash
 # Remove entire file
 dr aliases remove 07-docker.aliases
@@ -383,13 +406,14 @@ dr aliases remove 10-git/shortcuts.aliases
 ```
 
 **Reload Aliases**:
+
 ```bash
 # Apply changes without restarting shell
 dr aliases reload
 
 # Or source directly
-source ~/.config/dotrun/shell/bash/aliases.sh  # bash
-source ~/.config/dotrun/shell/zsh/aliases.sh   # zsh
+source ~/.config/dotrun/shell/bash/aliases.sh # bash
+source ~/.config/dotrun/shell/zsh/aliases.sh  # zsh
 ```
 
 ## Common Patterns
@@ -402,7 +426,7 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 alias ~='cd ~'
-alias -- -='cd -'  # Go back to previous directory
+alias -- -='cd -' # Go back to previous directory
 
 # Quick jumps
 alias dl='cd ~/Downloads'
@@ -416,7 +440,7 @@ alias desk='cd ~/Desktop'
 # Status and staging
 alias gst='git status -sb'
 alias ga='git add'
-alias gap='git add -p'  # Interactive staging
+alias gap='git add -p' # Interactive staging
 
 # Committing
 alias gc='git commit'
@@ -470,7 +494,7 @@ alias ll='ls -la'
 
 # 90-personal.aliases (loads last)
 # Override with better tool if available
-if command -v eza &> /dev/null; then
+if command -v eza &>/dev/null; then
   alias ls='eza --group-directories-first -F'
   alias ll='eza -la --group-directories-first'
 fi
@@ -488,7 +512,7 @@ alias ll='ls -la'
 # ❌ BAD: 50-tools.aliases (loads after core)
 # This gets OVERRIDDEN by 01-core because alphabetical sort
 # puts 01 before 50, so 50 loads AFTER and wins
-alias ls='eza -F'  # This actually wins (bad organization)
+alias ls='eza -F' # This actually wins (bad organization)
 ```
 
 **Fix**: Use consistent numbering strategy where lower = foundation, higher = overrides.
@@ -527,7 +551,7 @@ alias ls='eza -F'  # This actually wins (bad organization)
 export PATH="$HOME/.local/bin:$PATH"
 
 # 10-custom.aliases (uses tools from PATH)
-alias mytool='/path/from/custom/bin/tool'  # Tool is in PATH
+alias mytool='/path/from/custom/bin/tool' # Tool is in PATH
 ```
 
 **Bad**: Using tools before PATH is set.
@@ -546,6 +570,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ### v2.x Command-Based System
 
 **Old Workflow** (v2.x):
+
 ```bash
 # Add individual aliases
 dr alias add ll "ls -la"
@@ -562,17 +587,20 @@ dr alias remove ll
 ### Migration Steps
 
 **Step 1: Initialize v3.0.0 System**
+
 ```bash
 dr aliases init
 ```
 
 **Step 2: Export v2.x Aliases** (if possible)
+
 ```bash
 # If v2.x has export command
-dr alias list > ~/old-aliases.txt
+dr alias list >~/old-aliases.txt
 ```
 
 **Step 3: Create Category Files**
+
 ```bash
 # Create files for different categories
 dr aliases set 05-git
@@ -585,6 +613,7 @@ dr aliases set 10-personal
 **Example Migration**:
 
 From v2.x commands:
+
 ```bash
 dr alias add ll "ls -la"
 dr alias add gst "git status"
@@ -595,12 +624,14 @@ dr alias add dps "docker ps"
 To v3.0.0 files:
 
 **File**: `~/.config/dotrun/aliases/01-core.aliases`
+
 ```bash
 # Core utilities
 alias ll='ls -la'
 ```
 
 **File**: `~/.config/dotrun/aliases/05-git.aliases`
+
 ```bash
 # Git shortcuts
 alias gst='git status'
@@ -608,12 +639,14 @@ alias gco='git checkout'
 ```
 
 **File**: `~/.config/dotrun/aliases/07-docker.aliases`
+
 ```bash
 # Docker shortcuts
 alias dps='docker ps'
 ```
 
 **Step 5: Reload and Test**
+
 ```bash
 # Reload in current shell
 dr aliases reload
@@ -631,10 +664,12 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ### Migration Tips
 
 **Quoting Rules**: Keep the same quoting from v2.x commands:
+
 - Single quotes prevent variable expansion: `alias mydir='cd ~/projects'`
 - Double quotes allow expansion: `alias today="date +%Y-%m-%d"`
 
 **Grouping**: Organize migrated aliases into logical categories:
+
 - Split by tool (git, docker, npm)
 - Split by purpose (navigation, development, system)
 - Use NN prefixes to control load order
@@ -644,6 +679,7 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ### 1. Use Descriptive Categories
 
 **Good**:
+
 ```bash
 01-navigation.aliases
 05-git.aliases
@@ -655,6 +691,7 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ```
 
 **Avoid**:
+
 ```bash
 01-stuff.aliases
 02-more.aliases
@@ -664,6 +701,7 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ### 2. Leave Numbering Gaps
 
 **Good**: Gaps allow future insertions
+
 ```bash
 01-core.aliases
 05-git.aliases
@@ -673,6 +711,7 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ```
 
 **Avoid**: No gaps
+
 ```bash
 01-core.aliases
 02-git.aliases
@@ -683,6 +722,7 @@ Remove any v2.x alias storage files (location varies by v2.x implementation).
 ### 3. Group Related Aliases
 
 **Good**: Logical grouping within files
+
 ```bash
 # 05-git.aliases
 
@@ -703,6 +743,7 @@ alias gb='git branch'
 ```
 
 **Avoid**: Random order
+
 ```bash
 # 05-git.aliases
 alias gco='git checkout'
@@ -715,6 +756,7 @@ alias gcm='git commit -m'
 ### 4. Comment Sections
 
 **Good**: Clear section headers
+
 ```bash
 # Git aliases
 
@@ -731,9 +773,10 @@ alias gcb='git checkout -b'
 ### 5. Avoid Command Name Conflicts
 
 **Good**: Check before defining
+
 ```bash
 # Check if name is already a command
-command -v ll &> /dev/null && echo "ll exists"
+command -v ll &>/dev/null && echo "ll exists"
 
 # Use unique prefixes if needed
 alias my-ll='ls -la'
@@ -741,29 +784,33 @@ alias dr-ll='ls -la'
 ```
 
 **Risky**: Overriding system commands
+
 ```bash
 # Dangerous: overrides system commands
-alias rm='rm -i'    # Can break scripts expecting standard rm
-alias cp='cp -i'    # Can break scripts expecting standard cp
+alias rm='rm -i' # Can break scripts expecting standard rm
+alias cp='cp -i' # Can break scripts expecting standard cp
 ```
 
 ### 6. Prefer Single Quotes
 
 **Good**: Single quotes prevent early expansion
+
 ```bash
-alias today='date +%Y-%m-%d'        # Runs date when alias is used
-alias mydir='cd ~/projects'         # Expands ~ when used
+alias today='date +%Y-%m-%d' # Runs date when alias is used
+alias mydir='cd ~/projects'  # Expands ~ when used
 ```
 
 **Careful**: Double quotes expand immediately
+
 ```bash
-alias today="date +%Y-%m-%d"        # Expands when alias is DEFINED
-alias mydir="cd $HOME/projects"     # Expands $HOME when defined
+alias today="date +%Y-%m-%d"    # Expands when alias is DEFINED
+alias mydir="cd $HOME/projects" # Expands $HOME when defined
 ```
 
 ### 7. Test After Changes
 
 **Workflow**:
+
 ```bash
 # 1. Edit alias file
 dr aliases set 05-git
@@ -781,6 +828,7 @@ gst
 ### 8. Version Control Your Aliases
 
 **Setup**:
+
 ```bash
 cd ~/.config/dotrun
 git init
@@ -789,6 +837,7 @@ git commit -m "Initial aliases setup"
 ```
 
 **Track Changes**:
+
 ```bash
 # After modifying aliases
 cd ~/.config/dotrun
@@ -805,29 +854,34 @@ git commit -m "Add git stash aliases"
 **Solutions**:
 
 **Check file location**:
+
 ```bash
 ls ~/.config/dotrun/aliases/
 ```
 
 **Check file extension**:
+
 ```bash
 # Must end with .aliases
 ls ~/.config/dotrun/aliases/*.aliases
 ```
 
 **Check file permissions**:
+
 ```bash
 # Files must be readable
 chmod +r ~/.config/dotrun/aliases/*.aliases
 ```
 
 **Check line endings**:
+
 ```bash
 # Should be LF (Unix), not CRLF (Windows)
 file ~/.config/dotrun/aliases/05-git.aliases
 ```
 
 **Reload shell or run reload**:
+
 ```bash
 # Option 1: Reload in current shell
 dr aliases reload
@@ -846,6 +900,7 @@ source ~/.drrc
 **Solutions**:
 
 **Check numeric prefixes**:
+
 ```bash
 # Files should have consistent NN- prefixes
 ls -1 ~/.config/dotrun/aliases/
@@ -857,6 +912,7 @@ ls -1 ~/.config/dotrun/aliases/
 ```
 
 **Preview actual load order**:
+
 ```bash
 # See order DotRun will use
 dr aliases list
@@ -866,16 +922,18 @@ find ~/.config/dotrun/aliases -name "*.aliases" -type f | sort
 ```
 
 **Fix numbering**:
+
 ```bash
 # Rename files to correct order
 mv ~/.config/dotrun/aliases/personal.aliases \
-   ~/.config/dotrun/aliases/90-personal.aliases
+  ~/.config/dotrun/aliases/90-personal.aliases
 
 mv ~/.config/dotrun/aliases/git.aliases \
-   ~/.config/dotrun/aliases/05-git.aliases
+  ~/.config/dotrun/aliases/05-git.aliases
 ```
 
 **Reload after fixing**:
+
 ```bash
 dr aliases reload
 ```
@@ -887,12 +945,14 @@ dr aliases reload
 **Solutions**:
 
 **Check current definition**:
+
 ```bash
 # See what alias currently points to
 alias gst
 ```
 
 **Find all definitions**:
+
 ```bash
 # Search for alias in all files
 grep -R "^alias gst=" ~/.config/dotrun/aliases/
@@ -901,6 +961,7 @@ grep -R "^alias gst=" ~/.config/dotrun/aliases/
 **Fix conflicts**:
 
 **Option 1: Remove earlier definition**:
+
 ```bash
 # Edit file with unwanted definition
 dr aliases set 05-git
@@ -908,12 +969,14 @@ dr aliases set 05-git
 ```
 
 **Option 2: Move intended definition to later file**:
+
 ```bash
 # Move to higher NN (loads later, overrides earlier)
 # Copy to 90-personal.aliases, remove from 05-git.aliases
 ```
 
 **Option 3: Use different name**:
+
 ```bash
 # Rename to avoid conflict
 alias my-gst='git status -sb'
@@ -926,11 +989,13 @@ alias my-gst='git status -sb'
 **Solutions**:
 
 **Reload in current shell**:
+
 ```bash
 dr aliases reload
 ```
 
 **Check you edited correct file**:
+
 ```bash
 # Verify file path matches what dr aliases set creates
 dr aliases set 05-git
@@ -938,12 +1003,14 @@ dr aliases set 05-git
 ```
 
 **Check for syntax errors**:
+
 ```bash
 # Try sourcing manually to see errors
 source ~/.config/dotrun/aliases/05-git.aliases
 ```
 
 **Check quoting**:
+
 ```bash
 # ✅ Good: Matched quotes
 alias gst='git status'
@@ -954,6 +1021,7 @@ alias gco="git checkout'
 ```
 
 **Start new shell**:
+
 ```bash
 # If reload doesn't work, start fresh shell
 exec $SHELL
@@ -966,6 +1034,7 @@ exec $SHELL
 **Solutions**:
 
 **Check category name**:
+
 ```bash
 # Category is derived from path after NN-
 # 05-git/shortcuts.aliases → category is "git"
@@ -976,6 +1045,7 @@ dr aliases list --categories
 ```
 
 **Fix file naming**:
+
 ```bash
 # Ensure files follow NN-category naming
 # ✅ Good: 05-git.aliases
@@ -984,12 +1054,13 @@ dr aliases list --categories
 ```
 
 **Use correct category name**:
+
 ```bash
 # If file is 05-git.aliases
-dr aliases list --category git  # ✅ Correct
+dr aliases list --category git # ✅ Correct
 
 # Not:
-dr aliases list --category 05-git  # ❌ Wrong
+dr aliases list --category 05-git # ❌ Wrong
 ```
 
 ## Next Steps

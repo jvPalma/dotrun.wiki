@@ -5,6 +5,7 @@ This workflow demonstrates how to use dotrun to create a streamlined onboarding 
 ## Overview
 
 A team onboarding workflow with dotrun provides:
+
 - Standardized development environment setup
 - Automated tool installation and configuration
 - Team-specific script collections
@@ -29,6 +30,7 @@ mkdir -p {onboarding,development,deployment,utilities,configs,templates}
 #### Master Onboarding Script
 
 **onboarding/setup-developer.sh**
+
 ```bash
 #!/bin/bash
 # Complete developer environment setup
@@ -47,7 +49,7 @@ GITHUB_USERNAME=""
 # Welcome message
 clear
 echo -e "${BBLUE}"
-cat << 'EOF'
+cat <<'EOF'
  _____                    ____        _             
 |_   _|__  __ _ _ __ ___  / ___|  ___ | |_ _   _ _ __ 
   | |/ _ \/ _` | '_ ` _ \ \___ \ / _ \| __| | | | '_ \
@@ -101,7 +103,7 @@ bash "$SCRIPT_DIR/verify-setup.sh"
 
 # Final instructions
 echo -e "\n${BGREEN}=== Setup Complete! ===${NC}"
-cat << EOF
+cat <<EOF
 
 🎉 Welcome to the team, $DEVELOPER_NAME!
 
@@ -134,6 +136,7 @@ log_success "Onboarding completed successfully for $DEVELOPER_NAME"
 #### Requirements Check Script
 
 **onboarding/check-requirements.sh**
+
 ```bash
 #!/bin/bash
 # Check system requirements
@@ -148,16 +151,16 @@ echo -e "${BLUE}Checking system requirements...${NC}\n"
 
 # Check OS
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    OS="Linux"
-    DISTRO=$(lsb_release -si 2>/dev/null || echo "Unknown")
-    echo -e "OS: ${GREEN}$OS ($DISTRO)${NC}"
+  OS="Linux"
+  DISTRO=$(lsb_release -si 2>/dev/null || echo "Unknown")
+  echo -e "OS: ${GREEN}$OS ($DISTRO)${NC}"
 elif [[ "$OSTYPE" == "darwin"* ]]; then
-    OS="macOS"
-    VERSION=$(sw_vers -productVersion)
-    echo -e "OS: ${GREEN}$OS ($VERSION)${NC}"
+  OS="macOS"
+  VERSION=$(sw_vers -productVersion)
+  echo -e "OS: ${GREEN}$OS ($VERSION)${NC}"
 else
-    echo -e "OS: ${RED}Unsupported ($OSTYPE)${NC}"
-    exit 1
+  echo -e "OS: ${RED}Unsupported ($OSTYPE)${NC}"
+  exit 1
 fi
 
 # Check available disk space (minimum 10GB)
@@ -165,31 +168,31 @@ available_space=$(df / | awk 'NR==2 {print $4}')
 available_gb=$((available_space / 1024 / 1024))
 
 if [[ $available_gb -ge 10 ]]; then
-    echo -e "Disk Space: ${GREEN}${available_gb}GB available${NC}"
+  echo -e "Disk Space: ${GREEN}${available_gb}GB available${NC}"
 else
-    echo -e "Disk Space: ${RED}${available_gb}GB available (minimum 10GB required)${NC}"
-    exit 1
+  echo -e "Disk Space: ${RED}${available_gb}GB available (minimum 10GB required)${NC}"
+  exit 1
 fi
 
 # Check memory (minimum 8GB)
 if [[ "$OS" == "Linux" ]]; then
-    total_mem=$(free -g | awk 'NR==2{print $2}')
+  total_mem=$(free -g | awk 'NR==2{print $2}')
 elif [[ "$OS" == "macOS" ]]; then
-    total_mem=$(($(sysctl -n hw.memsize) / 1024 / 1024 / 1024))
+  total_mem=$(($(sysctl -n hw.memsize) / 1024 / 1024 / 1024))
 fi
 
 if [[ $total_mem -ge 8 ]]; then
-    echo -e "Memory: ${GREEN}${total_mem}GB${NC}"
+  echo -e "Memory: ${GREEN}${total_mem}GB${NC}"
 else
-    echo -e "Memory: ${YELLOW}${total_mem}GB (8GB+ recommended)${NC}"
+  echo -e "Memory: ${YELLOW}${total_mem}GB (8GB+ recommended)${NC}"
 fi
 
 # Check internet connectivity
-if ping -c 1 google.com &> /dev/null; then
-    echo -e "Internet: ${GREEN}Connected${NC}"
+if ping -c 1 google.com &>/dev/null; then
+  echo -e "Internet: ${GREEN}Connected${NC}"
 else
-    echo -e "Internet: ${RED}No connection${NC}"
-    exit 1
+  echo -e "Internet: ${RED}No connection${NC}"
+  exit 1
 fi
 
 echo -e "\n${GREEN}System requirements check passed!${NC}"
@@ -198,6 +201,7 @@ echo -e "\n${GREEN}System requirements check passed!${NC}"
 #### Tools Installation Script
 
 **onboarding/install-tools.sh**
+
 ```bash
 #!/bin/bash
 # Install development tools
@@ -209,41 +213,41 @@ source "$SCRIPT_DIR/../utilities/colors.sh"
 source "$SCRIPT_DIR/../utilities/logging.sh"
 
 install_tool() {
-    local tool_name=$1
-    local install_cmd=$2
-    local check_cmd=$3
-    
-    if command -v $check_cmd &> /dev/null; then
-        log_success "$tool_name already installed"
-        return
-    fi
-    
-    log_info "Installing $tool_name..."
-    eval "$install_cmd"
-    
-    if command -v $check_cmd &> /dev/null; then
-        log_success "$tool_name installed successfully"
-    else
-        log_error "Failed to install $tool_name"
-        exit 1
-    fi
+  local tool_name=$1
+  local install_cmd=$2
+  local check_cmd=$3
+
+  if command -v $check_cmd &>/dev/null; then
+    log_success "$tool_name already installed"
+    return
+  fi
+
+  log_info "Installing $tool_name..."
+  eval "$install_cmd"
+
+  if command -v $check_cmd &>/dev/null; then
+    log_success "$tool_name installed successfully"
+  else
+    log_error "Failed to install $tool_name"
+    exit 1
+  fi
 }
 
 # Detect OS and set package manager
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    if command -v apt &> /dev/null; then
-        PKG_MANAGER="apt"
-        UPDATE_CMD="sudo apt update"
-        INSTALL_CMD="sudo apt install -y"
-    elif command -v yum &> /dev/null; then
-        PKG_MANAGER="yum"
-        UPDATE_CMD="sudo yum update"
-        INSTALL_CMD="sudo yum install -y"
-    fi
+  if command -v apt &>/dev/null; then
+    PKG_MANAGER="apt"
+    UPDATE_CMD="sudo apt update"
+    INSTALL_CMD="sudo apt install -y"
+  elif command -v yum &>/dev/null; then
+    PKG_MANAGER="yum"
+    UPDATE_CMD="sudo yum update"
+    INSTALL_CMD="sudo yum install -y"
+  fi
 elif [[ "$OSTYPE" == "darwin"* ]]; then
-    PKG_MANAGER="brew"
-    UPDATE_CMD="brew update"
-    INSTALL_CMD="brew install"
+  PKG_MANAGER="brew"
+  UPDATE_CMD="brew update"
+  INSTALL_CMD="brew install"
 fi
 
 # Update package manager
@@ -263,9 +267,9 @@ echo -e "\n${BLUE}Installing programming languages...${NC}"
 
 # Node.js (via NodeSource)
 if [[ "$PKG_MANAGER" == "apt" ]]; then
-    install_tool "Node.js" "curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - && sudo apt-get install -y nodejs" "node"
+  install_tool "Node.js" "curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - && sudo apt-get install -y nodejs" "node"
 elif [[ "$PKG_MANAGER" == "brew" ]]; then
-    install_tool "Node.js" "brew install node" "node"
+  install_tool "Node.js" "brew install node" "node"
 fi
 
 # Python 3
@@ -274,39 +278,39 @@ install_tool "Python 3" "$INSTALL_CMD python3 python3-pip" "python3"
 # Docker
 echo -e "\n${BLUE}Installing Docker...${NC}"
 if [[ "$PKG_MANAGER" == "apt" ]]; then
-    if ! command -v docker &> /dev/null; then
-        log_info "Installing Docker..."
-        curl -fsSL https://get.docker.com -o get-docker.sh
-        sudo sh get-docker.sh
-        sudo usermod -aG docker $USER
-        rm get-docker.sh
-        log_success "Docker installed (restart required to use without sudo)"
-    else
-        log_success "Docker already installed"
-    fi
+  if ! command -v docker &>/dev/null; then
+    log_info "Installing Docker..."
+    curl -fsSL https://get.docker.com -o get-docker.sh
+    sudo sh get-docker.sh
+    sudo usermod -aG docker $USER
+    rm get-docker.sh
+    log_success "Docker installed (restart required to use without sudo)"
+  else
+    log_success "Docker already installed"
+  fi
 elif [[ "$PKG_MANAGER" == "brew" ]]; then
-    install_tool "Docker" "brew install --cask docker" "docker"
+  install_tool "Docker" "brew install --cask docker" "docker"
 fi
 
 # Development tools
 echo -e "\n${BLUE}Installing development tools...${NC}"
 
 if [[ "$PKG_MANAGER" == "brew" ]]; then
-    install_tool "VS Code" "brew install --cask visual-studio-code" "code"
-    install_tool "iTerm2" "brew install --cask iterm2" "open"
+  install_tool "VS Code" "brew install --cask visual-studio-code" "code"
+  install_tool "iTerm2" "brew install --cask iterm2" "open"
 else
-    # VS Code for Linux
-    if ! command -v code &> /dev/null; then
-        log_info "Installing VS Code..."
-        wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
-        sudo install -o root -g root -m 644 packages.microsoft.gpg /etc/apt/trusted.gpg.d/
-        sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/trusted.gpg.d/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
-        sudo apt update
-        sudo apt install -y code
-        log_success "VS Code installed"
-    else
-        log_success "VS Code already installed"
-    fi
+  # VS Code for Linux
+  if ! command -v code &>/dev/null; then
+    log_info "Installing VS Code..."
+    wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor >packages.microsoft.gpg
+    sudo install -o root -g root -m 644 packages.microsoft.gpg /etc/apt/trusted.gpg.d/
+    sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/trusted.gpg.d/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+    sudo apt update
+    sudo apt install -y code
+    log_success "VS Code installed"
+  else
+    log_success "VS Code already installed"
+  fi
 fi
 
 log_success "All development tools installed successfully!"
@@ -315,6 +319,7 @@ log_success "All development tools installed successfully!"
 #### Repository Cloning Script
 
 **onboarding/clone-repositories.sh**
+
 ```bash
 #!/bin/bash
 # Clone team repositories
@@ -331,11 +336,11 @@ PROJECTS_DIR="$HOME/projects"
 
 # Repository list (customize for your team)
 REPOSITORIES=(
-    "frontend-app"
-    "backend-api"
-    "shared-components"
-    "documentation"
-    "deployment-scripts"
+  "frontend-app"
+  "backend-api"
+  "shared-components"
+  "documentation"
+  "deployment-scripts"
 )
 
 # Create projects directory
@@ -345,42 +350,42 @@ cd "$PROJECTS_DIR"
 log_info "Cloning team repositories to $PROJECTS_DIR"
 
 for repo in "${REPOSITORIES[@]}"; do
-    if [[ -d "$repo" ]]; then
-        log_info "$repo already exists, pulling latest changes..."
-        cd "$repo"
-        git pull origin main || git pull origin master
-        cd ..
-    else
-        log_info "Cloning $repo..."
-        git clone "git@github.com:$ORG_NAME/$repo.git"
-        
-        # Set up repository-specific configuration
-        cd "$repo"
-        
-        # Install dependencies if package.json exists
-        if [[ -f "package.json" ]]; then
-            log_info "Installing Node.js dependencies for $repo..."
-            npm install
-        fi
-        
-        # Install Python dependencies if requirements.txt exists
-        if [[ -f "requirements.txt" ]]; then
-            log_info "Installing Python dependencies for $repo..."
-            pip3 install -r requirements.txt
-        fi
-        
-        cd ..
+  if [[ -d "$repo" ]]; then
+    log_info "$repo already exists, pulling latest changes..."
+    cd "$repo"
+    git pull origin main || git pull origin master
+    cd ..
+  else
+    log_info "Cloning $repo..."
+    git clone "git@github.com:$ORG_NAME/$repo.git"
+
+    # Set up repository-specific configuration
+    cd "$repo"
+
+    # Install dependencies if package.json exists
+    if [[ -f "package.json" ]]; then
+      log_info "Installing Node.js dependencies for $repo..."
+      npm install
     fi
+
+    # Install Python dependencies if requirements.txt exists
+    if [[ -f "requirements.txt" ]]; then
+      log_info "Installing Python dependencies for $repo..."
+      pip3 install -r requirements.txt
+    fi
+
+    cd ..
+  fi
 done
 
 log_success "All repositories cloned and configured!"
 
 # Create workspace file for VS Code
-cat > "$PROJECTS_DIR/team-workspace.code-workspace" << EOF
+cat >"$PROJECTS_DIR/team-workspace.code-workspace" <<EOF
 {
     "folders": [
 $(for repo in "${REPOSITORIES[@]}"; do
-    echo "        { \"path\": \"./$repo\" },"
+  echo "        { \"path\": \"./$repo\" },"
 done | sed '$ s/,$//')
     ],
     "settings": {
@@ -398,6 +403,7 @@ log_info "VS Code workspace file created: $PROJECTS_DIR/team-workspace.code-work
 #### Project Starter Script
 
 **development/start-project.sh**
+
 ```bash
 #!/bin/bash
 # Interactive project starter
@@ -415,10 +421,10 @@ cd "$PROJECTS_DIR"
 
 echo -e "${BLUE}Available projects:${NC}"
 select project in */; do
-    if [[ -n "$project" ]]; then
-        PROJECT_NAME=${project%/}
-        break
-    fi
+  if [[ -n "$project" ]]; then
+    PROJECT_NAME=${project%/}
+    break
+  fi
 done
 
 echo -e "\n${BLUE}Starting development environment for: ${BGREEN}$PROJECT_NAME${NC}\n"
@@ -428,28 +434,28 @@ cd "$PROJECT_NAME"
 # Show project info
 echo -e "${BLUE}Project Information:${NC}"
 if [[ -f "package.json" ]]; then
-    echo "  Type: Node.js/JavaScript"
-    echo "  Name: $(node -p "require('./package.json').name" 2>/dev/null || echo "N/A")"
-    echo "  Version: $(node -p "require('./package.json').version" 2>/dev/null || echo "N/A")"
+  echo "  Type: Node.js/JavaScript"
+  echo "  Name: $(node -p "require('./package.json').name" 2>/dev/null || echo "N/A")"
+  echo "  Version: $(node -p "require('./package.json').version" 2>/dev/null || echo "N/A")"
 elif [[ -f "requirements.txt" ]]; then
-    echo "  Type: Python"
+  echo "  Type: Python"
 elif [[ -f "Cargo.toml" ]]; then
-    echo "  Type: Rust"
+  echo "  Type: Rust"
 elif [[ -f "go.mod" ]]; then
-    echo "  Type: Go"
+  echo "  Type: Go"
 fi
 
 # Git status
-if git rev-parse --git-dir > /dev/null 2>&1; then
-    echo "  Branch: $(git branch --show-current)"
-    
-    # Check for uncommitted changes
-    if ! git diff-index --quiet HEAD --; then
-        echo -e "  Status: ${YELLOW}Uncommitted changes${NC}"
-        git status --short
-    else
-        echo -e "  Status: ${GREEN}Clean${NC}"
-    fi
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  echo "  Branch: $(git branch --show-current)"
+
+  # Check for uncommitted changes
+  if ! git diff-index --quiet HEAD --; then
+    echo -e "  Status: ${YELLOW}Uncommitted changes${NC}"
+    git status --short
+  else
+    echo -e "  Status: ${GREEN}Clean${NC}"
+  fi
 fi
 
 echo ""
@@ -459,37 +465,38 @@ echo -e "${BLUE}Starting development environment...${NC}"
 
 # Node.js project
 if [[ -f "package.json" ]]; then
-    if grep -q "\"dev\":" package.json; then
-        echo "Starting development server..."
-        npm run dev
-    elif grep -q "\"start\":" package.json; then
-        echo "Starting server..."
-        npm start
-    else
-        echo "No dev/start script found in package.json"
-    fi
+  if grep -q "\"dev\":" package.json; then
+    echo "Starting development server..."
+    npm run dev
+  elif grep -q "\"start\":" package.json; then
+    echo "Starting server..."
+    npm start
+  else
+    echo "No dev/start script found in package.json"
+  fi
 # Python project
 elif [[ -f "app.py" ]] || [[ -f "main.py" ]]; then
-    if [[ -f "app.py" ]]; then
-        echo "Starting Flask/FastAPI server..."
-        python3 app.py
-    else
-        echo "Starting Python application..."
-        python3 main.py
-    fi
+  if [[ -f "app.py" ]]; then
+    echo "Starting Flask/FastAPI server..."
+    python3 app.py
+  else
+    echo "Starting Python application..."
+    python3 main.py
+  fi
 # Docker project
 elif [[ -f "docker-compose.yml" ]]; then
-    echo "Starting Docker services..."
-    docker-compose up
+  echo "Starting Docker services..."
+  docker-compose up
 else
-    echo "Opening project in VS Code..."
-    code .
+  echo "Opening project in VS Code..."
+  code .
 fi
 ```
 
 #### Database Management Script
 
 **development/database-tools.sh**
+
 ```bash
 #!/bin/bash
 # Database management tools
@@ -511,65 +518,66 @@ echo "7) Reset development database"
 read -p "Choose option (1-7): " choice
 
 case $choice in
-    1)
-        echo -e "${BLUE}Starting PostgreSQL...${NC}"
-        docker run --name postgres-dev -e POSTGRES_PASSWORD=dev123 -p 5432:5432 -d postgres:13
-        echo "PostgreSQL running on localhost:5432"
-        echo "Username: postgres, Password: dev123"
-        ;;
-    2)
-        echo -e "${BLUE}Starting MySQL...${NC}"
-        docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=dev123 -p 3306:3306 -d mysql:8.0
-        echo "MySQL running on localhost:3306"
-        echo "Username: root, Password: dev123"
-        ;;
-    3)
-        echo -e "${BLUE}Starting Redis...${NC}"
-        docker run --name redis-dev -p 6379:6379 -d redis:alpine
-        echo "Redis running on localhost:6379"
-        ;;
-    4)
-        echo -e "${BLUE}Running database migrations...${NC}"
-        if [[ -f "package.json" ]] && grep -q "migrate" package.json; then
-            npm run migrate
-        elif [[ -f "manage.py" ]]; then
-            python manage.py migrate
-        elif [[ -f "alembic.ini" ]]; then
-            alembic upgrade head
-        else
-            echo "No migration tool detected"
-        fi
-        ;;
-    5)
-        echo -e "${BLUE}Creating database backup...${NC}"
-        timestamp=$(date +%Y%m%d_%H%M%S)
-        read -p "Database name: " db_name
-        pg_dump $db_name > "backup_${db_name}_${timestamp}.sql"
-        echo "Backup created: backup_${db_name}_${timestamp}.sql"
-        ;;
-    6)
-        echo -e "${BLUE}Restoring database backup...${NC}"
-        ls -la *.sql
-        read -p "Backup file: " backup_file
-        read -p "Target database: " db_name
-        psql $db_name < $backup_file
-        echo "Database restored successfully"
-        ;;
-    7)
-        echo -e "${YELLOW}This will completely reset your development database!${NC}"
-        read -p "Are you sure? (y/N): " confirm
-        if [[ $confirm == [yY] ]]; then
-            docker stop postgres-dev mysql-dev redis-dev 2>/dev/null || true
-            docker rm postgres-dev mysql-dev redis-dev 2>/dev/null || true
-            echo "Development databases reset"
-        fi
-        ;;
+  1)
+    echo -e "${BLUE}Starting PostgreSQL...${NC}"
+    docker run --name postgres-dev -e POSTGRES_PASSWORD=dev123 -p 5432:5432 -d postgres:13
+    echo "PostgreSQL running on localhost:5432"
+    echo "Username: postgres, Password: dev123"
+    ;;
+  2)
+    echo -e "${BLUE}Starting MySQL...${NC}"
+    docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=dev123 -p 3306:3306 -d mysql:8.0
+    echo "MySQL running on localhost:3306"
+    echo "Username: root, Password: dev123"
+    ;;
+  3)
+    echo -e "${BLUE}Starting Redis...${NC}"
+    docker run --name redis-dev -p 6379:6379 -d redis:alpine
+    echo "Redis running on localhost:6379"
+    ;;
+  4)
+    echo -e "${BLUE}Running database migrations...${NC}"
+    if [[ -f "package.json" ]] && grep -q "migrate" package.json; then
+      npm run migrate
+    elif [[ -f "manage.py" ]]; then
+      python manage.py migrate
+    elif [[ -f "alembic.ini" ]]; then
+      alembic upgrade head
+    else
+      echo "No migration tool detected"
+    fi
+    ;;
+  5)
+    echo -e "${BLUE}Creating database backup...${NC}"
+    timestamp=$(date +%Y%m%d_%H%M%S)
+    read -p "Database name: " db_name
+    pg_dump $db_name >"backup_${db_name}_${timestamp}.sql"
+    echo "Backup created: backup_${db_name}_${timestamp}.sql"
+    ;;
+  6)
+    echo -e "${BLUE}Restoring database backup...${NC}"
+    ls -la *.sql
+    read -p "Backup file: " backup_file
+    read -p "Target database: " db_name
+    psql $db_name <$backup_file
+    echo "Database restored successfully"
+    ;;
+  7)
+    echo -e "${YELLOW}This will completely reset your development database!${NC}"
+    read -p "Are you sure? (y/N): " confirm
+    if [[ $confirm == [yY] ]]; then
+      docker stop postgres-dev mysql-dev redis-dev 2>/dev/null || true
+      docker rm postgres-dev mysql-dev redis-dev 2>/dev/null || true
+      echo "Development databases reset"
+    fi
+    ;;
 esac
 ```
 
 ### 4. Utility Scripts
 
 **utilities/logging.sh**
+
 ```bash
 #!/bin/bash
 # Logging utilities
@@ -577,33 +585,34 @@ esac
 LOG_FILE="/tmp/dotrun-$(date +%Y%m%d).log"
 
 log_info() {
-    local message="$1"
-    echo -e "${BLUE}[INFO]${NC} $message"
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] INFO: $message" >> "$LOG_FILE"
+  local message="$1"
+  echo -e "${BLUE}[INFO]${NC} $message"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] INFO: $message" >>"$LOG_FILE"
 }
 
 log_success() {
-    local message="$1"
-    echo -e "${GREEN}[SUCCESS]${NC} $message"
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] SUCCESS: $message" >> "$LOG_FILE"
+  local message="$1"
+  echo -e "${GREEN}[SUCCESS]${NC} $message"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] SUCCESS: $message" >>"$LOG_FILE"
 }
 
 log_warning() {
-    local message="$1"
-    echo -e "${YELLOW}[WARNING]${NC} $message"
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARNING: $message" >> "$LOG_FILE"
+  local message="$1"
+  echo -e "${YELLOW}[WARNING]${NC} $message"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARNING: $message" >>"$LOG_FILE"
 }
 
 log_error() {
-    local message="$1"
-    echo -e "${RED}[ERROR]${NC} $message"
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: $message" >> "$LOG_FILE"
+  local message="$1"
+  echo -e "${RED}[ERROR]${NC} $message"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: $message" >>"$LOG_FILE"
 }
 ```
 
 ### 5. Team Resources Script
 
 **utilities/team-resources.sh**
+
 ```bash
 #!/bin/bash
 # Display team resources and links
@@ -655,6 +664,7 @@ echo -e "\n${GREEN}Need help? Ask in #dev-team or reach out to your mentor!${NC}
 ## Onboarding Day Schedule
 
 ### Day 1: Environment Setup
+
 1. **Morning (9:00 AM)**
    - Welcome meeting with team lead
    - Run onboarding script: `dotrun run onboarding/setup-developer`
@@ -666,6 +676,7 @@ echo -e "\n${GREEN}Need help? Ask in #dev-team or reach out to your mentor!${NC}
    - First team standup meeting
 
 ### Day 2-3: Project Familiarization
+
 1. **Project Overview**
    - Architecture documentation review
    - Codebase walkthrough with mentor
@@ -677,6 +688,7 @@ echo -e "\n${GREEN}Need help? Ask in #dev-team or reach out to your mentor!${NC}
    - Team development workflow practice
 
 ### Week 1: Integration
+
 - Participate in all team ceremonies
 - Complete first feature implementation
 - Set up monitoring and error tracking accounts
@@ -685,12 +697,14 @@ echo -e "\n${GREEN}Need help? Ask in #dev-team or reach out to your mentor!${NC}
 ## Measuring Success
 
 ### Onboarding Metrics
+
 - Time to first commit: Target < 2 days
 - Time to first feature: Target < 1 week
 - Environment setup time: Target < 4 hours
 - Script execution success rate: Target > 95%
 
 ### Feedback Collection
+
 - Daily check-ins during first week
 - Weekly feedback sessions for first month
 - Anonymous feedback form

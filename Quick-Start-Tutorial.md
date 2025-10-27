@@ -1,4 +1,5 @@
 # Quick Start Tutorial
+
 **Skill Level: Beginner** • **Time: 10 minutes**
 
 Get up and running with DotRun in under 10 minutes. This tutorial will walk you through installation, creating your first script, and setting up team collaboration.
@@ -19,6 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | 
 ```
 
 **What this does:**
+
 - Downloads DotRun to `~/.config/dotrun`
 - Installs the `dr` command to your PATH
 - Sets up shell completion
@@ -38,6 +40,7 @@ dr --help
 ```
 
 **Expected output:**
+
 ```
 DotRun v3.0.0
 Available scripts:
@@ -50,12 +53,12 @@ Available scripts:
 
 ```bash
 # Set your preferred editor
-export EDITOR="code"    # VS Code
-export EDITOR="vim"     # Vim
-export EDITOR="nano"    # Nano
+export EDITOR="code" # VS Code
+export EDITOR="vim"  # Vim
+export EDITOR="nano" # Nano
 
 # Make it permanent
-echo 'export EDITOR="code"' >> ~/.bashrc
+echo 'export EDITOR="code"' >>~/.bashrc
 ```
 
 ## Step 2: Your First Script (3 minutes)
@@ -64,7 +67,7 @@ echo 'export EDITOR="code"' >> ~/.bashrc
 
 ```bash
 # Create your first script
-dr add hello
+dr set hello
 ```
 
 This opens your editor with a template. Replace the content with:
@@ -78,9 +81,9 @@ This opens your editor with a template. Replace the content with:
 set -euo pipefail
 
 main() {
-    local name="${1:-World}"
-    echo "👋 Hello, $name!"
-    echo "🎉 Your first DotRun script is working!"
+  local name="${1:-World}"
+  echo "👋 Hello, $name!"
+  echo "🎉 Your first DotRun script is working!"
 }
 
 main "$@"
@@ -99,6 +102,7 @@ dr hello "Developer"
 ```
 
 **Expected output:**
+
 ```
 👋 Hello, Developer!
 🎉 Your first DotRun script is working!
@@ -120,9 +124,9 @@ dr edit:docs hello
 
 ```bash
 # Create scripts in categories
-dr add git/quick-status
-dr add docker/cleanup
-dr add utils/backup-home
+dr set git/quick-status
+dr set docker/cleanup
+dr set utils/backup-home
 ```
 
 ### Add Useful Content
@@ -145,24 +149,24 @@ Add this content:
 set -euo pipefail
 
 main() {
-    if ! git rev-parse --git-dir >/dev/null 2>&1; then
-        echo "❌ Not in a git repository"
-        exit 1
-    fi
-    
-    local branch=$(git branch --show-current)
-    local stash_count=$(git stash list | wc -l)
-    local status=$(git status --porcelain)
-    
-    echo "🌿 Branch: $branch"
-    echo "📦 Stashed changes: $stash_count"
-    
-    if [[ -z "$status" ]]; then
-        echo "✅ Working directory clean"
-    else
-        echo "📝 Uncommitted changes:"
-        git status --short
-    fi
+  if ! git rev-parse --git-dir >/dev/null 2>&1; then
+    echo "❌ Not in a git repository"
+    exit 1
+  fi
+
+  local branch=$(git branch --show-current)
+  local stash_count=$(git stash list | wc -l)
+  local status=$(git status --porcelain)
+
+  echo "🌿 Branch: $branch"
+  echo "📦 Stashed changes: $stash_count"
+
+  if [[ -z "$status" ]]; then
+    echo "✅ Working directory clean"
+  else
+    echo "📝 Uncommitted changes:"
+    git status --short
+  fi
 }
 
 main "$@"
@@ -250,16 +254,16 @@ If completion wasn't set up automatically:
 
 ```bash
 # For Bash - add to ~/.bashrc
-echo 'source ~/.config/dotrun/dr_completion.bash' >> ~/.bashrc
+echo 'source ~/.config/dotrun/dr_completion.bash' >>~/.bashrc
 
-# For Zsh - add to ~/.zshrc  
-echo 'source ~/.config/dotrun/dr_completion.zsh' >> ~/.zshrc
+# For Zsh - add to ~/.zshrc
+echo 'source ~/.config/dotrun/dr_completion.zsh' >>~/.zshrc
 
 # For Fish
 cp ~/.config/dotrun/dr_completion.fish ~/.config/fish/completions/dr.fish
 
 # Reload your shell
-source ~/.bashrc  # or exec $SHELL
+source ~/.bashrc # or exec $SHELL
 ```
 
 Test completion:
@@ -288,13 +292,15 @@ dr docs utils/greeting
 ### For Individual Developers
 
 1. **Create Daily Workflow Scripts**:
+
    ```bash
-   dr add dev/start-project
-   dr add deploy/staging
-   dr add testing/run-all
+   dr set dev/start-project
+   dr set deploy/staging
+   dr set testing/run-all
    ```
 
 2. **Integrate with Your Dotfiles**:
+
    ```bash
    # If using yadm
    dr yadm-init
@@ -305,9 +311,9 @@ dr docs utils/greeting
 
 3. **Explore Examples**:
    ```bash
-   dr -L                          # See all available scripts
-   dr examples/ai/gpt .           # AI code analysis
-   dr examples/git/branchCleanup  # Git branch cleanup
+   dr -L                         # See all available scripts
+   dr examples/ai/gpt .          # AI code analysis
+   dr examples/git/branchCleanup # Git branch cleanup
    ```
 
 ### For Teams
@@ -332,14 +338,16 @@ dr docs utils/greeting
 ### `dr: command not found`
 
 **Solution**: Ensure `~/.local/bin` is in your PATH:
+
 ```bash
 export PATH="$PATH:~/.local/bin"
-echo 'export PATH="$PATH:~/.local/bin"' >> ~/.bashrc
+echo 'export PATH="$PATH:~/.local/bin"' >>~/.bashrc
 ```
 
 ### Scripts won't execute
 
 **Solution**: Check permissions:
+
 ```bash
 chmod +x ~/.config/dotrun/bin/your-script.sh
 ```
@@ -347,13 +355,15 @@ chmod +x ~/.config/dotrun/bin/your-script.sh
 ### Can't edit scripts
 
 **Solution**: Set your EDITOR variable:
+
 ```bash
-export EDITOR="nano"  # or your preferred editor
+export EDITOR="nano" # or your preferred editor
 ```
 
 ### Tab completion not working
 
 **Solution**: Restart your shell or source the completion:
+
 ```bash
 source ~/.config/dotrun/dr_completion.bash
 # or exec $SHELL
@@ -367,9 +377,10 @@ In this tutorial, you've:
 ✅ **Created your first script** with documentation  
 ✅ **Organized scripts** into logical categories  
 ✅ **Set up team collaboration** with collections  
-✅ **Learned advanced features** like move/rename  
+✅ **Learned advanced features** like move/rename
 
 **You now have:**
+
 - A working DotRun installation
 - Personal scripts organized in categories
 - Understanding of team collaboration workflow
@@ -388,4 +399,4 @@ In this tutorial, you've:
 
 ---
 
-*This tutorial should take about 10 minutes to complete. If you run into issues, check the [Troubleshooting Guide](Troubleshooting) or [create an issue](https://github.com/jvPalma/dotrun/issues).*
+_This tutorial should take about 10 minutes to complete. If you run into issues, check the [Troubleshooting Guide](Troubleshooting) or [create an issue](https://github.com/jvPalma/dotrun/issues)._

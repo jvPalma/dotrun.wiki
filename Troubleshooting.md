@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Installation Issues](#installation-issues)
 - [Script Execution Problems](#script-execution-problems)
 - [Shell Completion Issues](#shell-completion-issues)
@@ -24,18 +25,20 @@
 **Solutions**:
 
 1. **Check prerequisites**:
+
    ```bash
    # Verify bash version
-   bash --version  # Need 4.0+
+   bash --version # Need 4.0+
    
    # Check Git
-   git --version   # Need 2.0+
+   git --version # Need 2.0+
    
    # Check curl
    curl --version
    ```
 
 2. **Manual installation**:
+
    ```bash
    # Create directories
    mkdir -p ~/.local/bin ~/.config/dotrun/{bin,docs,templates}
@@ -63,15 +66,17 @@
 **Solutions**:
 
 1. **Add to PATH**:
+
    ```bash
    # Add to ~/.bashrc, ~/.zshrc, or ~/.config/fish/config.fish
    export PATH="$HOME/.local/bin:$PATH"
    
    # Reload shell
-   source ~/.bashrc  # or ~/.zshrc
+   source ~/.bashrc # or ~/.zshrc
    ```
 
 2. **Verify installation**:
+
    ```bash
    # Check if dr exists
    ls -la ~/.local/bin/dr
@@ -92,20 +97,22 @@
 **Solutions**:
 
 1. **Bash**:
+
    ```bash
    # Check if completion file exists
    ls ~/.config/dotrun/completions/drun-completion.bash
    
    # Source in ~/.bashrc
-   echo 'source ~/.config/dotrun/completions/drun-completion.bash' >> ~/.bashrc
+   echo 'source ~/.config/dotrun/completions/drun-completion.bash' >>~/.bashrc
    source ~/.bashrc
    ```
 
 2. **Zsh**:
+
    ```bash
    # Add to fpath in ~/.zshrc
-   echo 'fpath=(~/.config/dotrun/completions $fpath)' >> ~/.zshrc
-   echo 'autoload -U compinit && compinit' >> ~/.zshrc
+   echo 'fpath=(~/.config/dotrun/completions $fpath)' >>~/.zshrc
+   echo 'autoload -U compinit && compinit' >>~/.zshrc
    source ~/.zshrc
    ```
 
@@ -113,7 +120,7 @@
    ```bash
    # Copy completion file
    cp ~/.config/dotrun/completions/dr.fish \
-      ~/.config/fish/completions/
+     ~/.config/fish/completions/
    ```
 
 ## Script Execution Problems
@@ -125,6 +132,7 @@
 **Solutions**:
 
 1. **Make executable**:
+
    ```bash
    chmod +x ~/.config/dotrun/bin/scriptname
    
@@ -146,6 +154,7 @@
 **Solutions**:
 
 1. **Verify location**:
+
    ```bash
    # List all scripts
    dr -l
@@ -155,6 +164,7 @@
    ```
 
 2. **Check categories**:
+
    ```bash
    # If script is in category
    dr category/scriptname
@@ -166,7 +176,7 @@
 3. **Case sensitivity**:
    ```bash
    # Scripts are case-sensitive
-   dr MyScript  # Different from
+   dr MyScript # Different from
    dr myscript
    ```
 
@@ -177,19 +187,21 @@
 **Solutions**:
 
 1. **Enable debug mode**:
+
    ```bash
    # Run with bash debug
    bash -x ~/.config/dotrun/bin/scriptname
    
    # Or set in script
-   set -x  # Enable debug
-   set -e  # Exit on error
+   set -x # Enable debug
+   set -e # Exit on error
    ```
 
 2. **Check exit codes**:
+
    ```bash
    dr scriptname
-   echo $?  # Check exit code
+   echo $? # Check exit code
    ```
 
 3. **Add error handling**:
@@ -208,6 +220,7 @@
 **Solutions**:
 
 1. **Check bash-completion**:
+
    ```bash
    # Install bash-completion package
    # macOS
@@ -218,6 +231,7 @@
    ```
 
 2. **Verify completion function**:
+
    ```bash
    # Check if function is loaded
    type _dr_completions
@@ -227,7 +241,7 @@
    ```bash
    # Force reload
    source ~/.config/dotrun/completions/drun-completion.bash
-   complete -p dr  # Verify
+   complete -p dr # Verify
    ```
 
 ### Slow Completion
@@ -237,6 +251,7 @@
 **Solutions**:
 
 1. **Reduce script count**:
+
    ```bash
    # Archive unused scripts
    mkdir ~/.config/dotrun/archive
@@ -271,6 +286,7 @@ git commit -m "Initial commit"
 **Solutions**:
 
 1. **Resolve conflicts**:
+
    ```bash
    # See conflicts
    git status
@@ -284,6 +300,7 @@ git commit -m "Initial commit"
    ```
 
 2. **Prevent conflicts**:
+
    ```bash
    # Use branches
    git checkout -b personal
@@ -301,6 +318,7 @@ git commit -m "Initial commit"
 **Solutions**:
 
 1. **Reduce search scope**:
+
    ```bash
    # List specific category
    dr -l git/
@@ -310,6 +328,7 @@ git commit -m "Initial commit"
    ```
 
 2. **Clean up**:
+
    ```bash
    # Remove non-scripts
    find ~/.config/dotrun/bin -type f ! -executable -delete
@@ -325,6 +344,7 @@ git commit -m "Initial commit"
 **Solutions**:
 
 1. **Limit operations**:
+
    ```bash
    # Process files in batches
    export DR_BATCH_SIZE=50
@@ -345,6 +365,7 @@ git commit -m "Initial commit"
 **Solutions**:
 
 1. **Check sourcing**:
+
    ```bash
    # In script
    source "$DR_HOME/env"
@@ -356,7 +377,7 @@ git commit -m "Initial commit"
 2. **Export variables**:
    ```bash
    # In env file
-   export VAR_NAME="value"  # Don't forget export!
+   export VAR_NAME="value" # Don't forget export!
    ```
 
 ### Config File Syntax Errors
@@ -366,11 +387,13 @@ git commit -m "Initial commit"
 **Solutions**:
 
 1. **Validate bash syntax**:
+
    ```bash
    bash -n ~/.config/dotrun/env
    ```
 
 2. **Check YAML/JSON**:
+
    ```bash
    # Validate YAML
    yamllint ~/.config/dotrun/config.yml
@@ -386,6 +409,7 @@ git commit -m "Initial commit"
 **Error**: `/usr/bin/env: bad interpreter: No such file or directory`
 
 **Solution**:
+
 ```bash
 # Fix line endings (Windows issue)
 dos2unix ~/.config/dotrun/bin/scriptname
@@ -399,6 +423,7 @@ sed -i 's/\r$//' ~/.config/dotrun/bin/scriptname
 **Error**: Bash syntax error in script.
 
 **Solution**:
+
 ```bash
 # Check with shellcheck
 shellcheck ~/.config/dotrun/bin/scriptname
@@ -414,14 +439,15 @@ shellcheck ~/.config/dotrun/bin/scriptname
 **Error**: Script can't find commands.
 
 **Solution**:
+
 ```bash
 # Use full paths or ensure PATH
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
 
 # Or use command -v
-if ! command -v sometool &> /dev/null; then
-    echo "sometool is required"
-    exit 1
+if ! command -v sometool &>/dev/null; then
+  echo "sometool is required"
+  exit 1
 fi
 ```
 
@@ -462,7 +488,7 @@ Add debug helpers:
 
 ```bash
 debug() {
-    [[ "${DEBUG:-}" == "1" ]] && echo "DEBUG: $*" >&2
+  [[ "${DEBUG:-}" == "1" ]] && echo "DEBUG: $*" >&2
 }
 
 debug "Variable X = $X"
@@ -477,17 +503,17 @@ When reporting issues, include:
 
 ```bash
 # System info
-dr --info > dr-info.txt
+dr --info >dr-info.txt
 
 # Version
-dr --version >> dr-info.txt
+dr --version >>dr-info.txt
 
 # Shell version
-echo $SHELL >> dr-info.txt
-$SHELL --version >> dr-info.txt
+echo $SHELL >>dr-info.txt
+$SHELL --version >>dr-info.txt
 
 # Script list
-dr -l >> dr-info.txt
+dr -l >>dr-info.txt
 
 # Error output
 dr problematic-script 2>&1 | tee error.log

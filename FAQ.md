@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [General Questions](#general-questions)
 - [Installation & Setup](#installation--setup)
 - [Script Management](#script-management)
@@ -31,6 +32,7 @@ DotRun is a developer productivity tool that provides a unified, Git-backed scri
 ### Who should use DotRun?
 
 DotRun is designed for:
+
 - Solo developers wanting to streamline personal workflows
 - Development teams needing to share and standardize common tasks
 - DevOps engineers managing complex deployment and maintenance scripts
@@ -39,6 +41,7 @@ DotRun is designed for:
 ### How is DotRun different from aliases?
 
 While aliases are great for simple commands, DotRun provides:
+
 - **Documentation**: Built-in help for every script
 - **Organization**: Category-based structure
 - **Sharing**: Easy team collaboration through collections
@@ -61,6 +64,7 @@ Yes! DotRun is open-source software released under the MIT license.
 ### Can I install DotRun without root/sudo access?
 
 Yes! DotRun installs entirely in your home directory:
+
 - Scripts go to `~/.local/bin/`
 - Workspace is in `~/.config/dotrun/`
 - No system-wide changes required
@@ -68,6 +72,7 @@ Yes! DotRun installs entirely in your home directory:
 ### How do I uninstall DotRun?
 
 To completely remove DotRun:
+
 ```bash
 # Remove the executable
 rm ~/.local/bin/dr
@@ -82,11 +87,13 @@ rm ~/.config/bash_completion.d/dr
 ### Can I change the installation directory?
 
 Yes, use custom paths during installation:
+
 ```bash
 DR_PREFIX=/custom/path ./install.sh
 ```
 
 Or set the `DR_HOME` environment variable:
+
 ```bash
 export DR_HOME=/custom/dotrun/home
 ```
@@ -98,6 +105,7 @@ export DR_HOME=/custom/dotrun/home
 **Detailed Explanation**: v3.0.0 introduces breaking changes with file-based aliases/configs replacing the monolithic v2.x approach. The namespace commands (-s, -a, -c, -col) and helper loading system have also changed. Back up first, then systematically migrate your content.
 
 **Example**:
+
 ```bash
 # Backup existing configuration
 cp -r ~/.config/dotrun ~/.config/dotrun.v2.backup
@@ -106,8 +114,8 @@ cp -r ~/.config/dotrun ~/.config/dotrun.v2.backup
 curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | bash
 
 # Create new alias files with numbering
-echo "alias gs='git status'" > ~/.config/dotrun/aliases/10-git.aliases
-echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" > ~/.config/dotrun/configs/05-path.config
+echo "alias gs='git status'" >~/.config/dotrun/aliases/10-git.aliases
+echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >~/.config/dotrun/configs/05-path.config
 
 # Reload
 dr -a reload
@@ -123,6 +131,7 @@ dr -c reload
 **Detailed Explanation**: If you encounter permission errors, verify directory ownership and try a user-local install. The installer should never require sudo for default installations.
 
 **Example**:
+
 ```bash
 # Verify permissions
 ls -ld ~/.local/bin ~/.config/dotrun
@@ -131,7 +140,7 @@ ls -ld ~/.local/bin ~/.config/dotrun
 curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | bash
 
 # Ensure PATH includes install location
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="$HOME/.local/bin:$PATH"' >>~/.bashrc
 source ~/.bashrc
 ```
 
@@ -144,6 +153,7 @@ source ~/.bashrc
 **Detailed Explanation**: DotRun creates `~/.drrc` during installation which loads shell-specific configurations. If aliases, configs, or completions aren't working, the shell integration wasn't loaded.
 
 **Example**:
+
 ```bash
 # For Bash - add to ~/.bashrc
 [[ -f ~/.drrc ]] && source ~/.drrc
@@ -167,10 +177,11 @@ exec $SHELL -l
 **Detailed Explanation**: DotRun uses `$EDITOR` when running commands like `dr edit scriptname`. The installer attempts to auto-detect an editor, but you should explicitly set your preference.
 
 **Example**:
+
 ```bash
 # Add to your shell config (~/.bashrc, ~/.zshrc)
-export EDITOR="vim"              # or nano, emacs, etc.
-export VISUAL="$EDITOR"          # Some tools use VISUAL
+export EDITOR="vim"     # or nano, emacs, etc.
+export VISUAL="$EDITOR" # Some tools use VISUAL
 
 # For VS Code (waits for window close)
 export EDITOR="code --wait"
@@ -188,11 +199,12 @@ source ~/.bashrc
 **Detailed Explanation**: The core `dr` command works in any POSIX-compatible shell, but interactive features (tab completion, alias loading, config sourcing) are optimized for Bash, Zsh, and Fish. Each shell has dedicated completion and integration files.
 
 **Example**:
+
 ```bash
 # Check your shell version
-bash --version    # Should be 4.0+
-zsh --version     # Should be 5.0+
-fish --version    # Should be 3.0+
+bash --version # Should be 4.0+
+zsh --version  # Should be 5.0+
+fish --version # Should be 3.0+
 
 # Shell-specific files are in:
 ~/.local/share/dotrun/shell/bash/
@@ -207,15 +219,17 @@ fish --version    # Should be 3.0+
 ### How do I organize scripts into categories?
 
 Use forward slashes to create categories:
+
 ```bash
-dr add git/cleanup        # Creates in git/ category
-dr add deploy/staging     # Creates in deploy/ category
-dr add utils/backup       # Creates in utils/ category
+dr set git/cleanup    # Creates in git/ category
+dr set deploy/staging # Creates in deploy/ category
+dr set utils/backup   # Creates in utils/ category
 ```
 
 ### Can I use scripts from other directories?
 
 Yes! You can:
+
 1. Symlink external scripts: `ln -s /path/to/script ~/.config/dotrun/bin/myscript`
 2. Import collections: `dr collection import /path/to/collection.tar.gz`
 3. Source external scripts in your DotRun scripts
@@ -223,6 +237,7 @@ Yes! You can:
 ### How do I share scripts with my team?
 
 Use collections:
+
 ```bash
 # Export scripts
 dr collection export team-tools ~/team-tools.tar.gz
@@ -232,6 +247,7 @@ dr collection import ~/team-tools.tar.gz
 ```
 
 Or use Git:
+
 ```bash
 cd ~/.config/dotrun
 git remote add team https://github.com/team/dotrun-scripts
@@ -241,6 +257,7 @@ git pull team main
 ### Can scripts call other DotRun scripts?
 
 Yes! Scripts can call each other:
+
 ```bash
 #!/usr/bin/env bash
 # In deploy/production
@@ -259,9 +276,10 @@ echo "Deploying to production..."
 **Detailed Explanation**: DotRun indexes all executable scripts in the scripts directory. The filename (without .sh) becomes the command name. Use `### DOC` markers to add inline documentation.
 
 **Example**:
+
 ```bash
 # Create script
-cat > ~/.config/dotrun/scripts/hello.sh <<'EOF'
+cat >~/.config/dotrun/scripts/hello.sh <<'EOF'
 #!/usr/bin/env bash
 ### DOC
 # hello - Print a greeting message
@@ -290,6 +308,7 @@ dr help hello
 **Detailed Explanation**: The DOC token system provides inline, searchable documentation. Include usage, arguments, examples, and dependencies between the markers.
 
 **Example**:
+
 ```bash
 #!/usr/bin/env bash
 ### DOC
@@ -318,6 +337,7 @@ set -euo pipefail
 **Detailed Explanation**: DotRun searches for executable files with `.sh` extension. Hidden files (starting with `.`) are ignored. Broken symlinks will also cause issues.
 
 **Example**:
+
 ```bash
 # Check script location and permissions
 ls -lh ~/.config/dotrun/scripts/myscript.sh
@@ -341,6 +361,7 @@ dr myscript
 **Detailed Explanation**: v3.0.0 uses the `loadHelpers` function to source helper modules. Helpers are searched across multiple locations with a specificity hierarchy: local → project → collection → global.
 
 **Example**:
+
 ```bash
 # In your script
 [[ -n "${DR_LOAD_HELPERS:-}" ]] && source "$DR_LOAD_HELPERS"
@@ -348,7 +369,7 @@ dr myscript
 # Load helpers (pattern-based, no .sh extension)
 loadHelpers gcp/workstation
 loadHelpers dotrun-anc/utils/common
-loadHelpers workstation  # Less specific
+loadHelpers workstation # Less specific
 
 # List available helpers
 ls ~/.config/dotrun/helpers/
@@ -366,6 +387,7 @@ DR_HELPERS_VERBOSE=1 dr myscript
 **Detailed Explanation**: DotRun passes all arguments after the script name directly to your script. Use standard bash argument parsing techniques for flags and options.
 
 **Example**:
+
 ```bash
 # Call with arguments
 dr deploy/staging --env prod --skip-tests
@@ -406,6 +428,7 @@ echo "Deploying to $ENV (skip tests: $SKIP_TESTS)"
 **Detailed Explanation**: Using a consistent skeleton improves readability, error handling, and maintainability across all your scripts.
 
 **Example**:
+
 ```bash
 #!/usr/bin/env bash
 ### DOC
@@ -436,6 +459,7 @@ main "$@"
 **Detailed Explanation**: Use scripts for portable, complex logic with documentation. Use aliases for quick shell-level shortcuts and command abbreviations that work in your terminal.
 
 **Example**:
+
 ```bash
 # Script (portable, documented, complex logic)
 ~/.config/dotrun/scripts/deploy/production.sh
@@ -456,16 +480,17 @@ alias gc='git commit -v'
 **Detailed Explanation**: The file-based approach eliminates merge conflicts, allows team collaboration, and makes it clear what loads when. Each file is independent but numerically ordered.
 
 **Example**:
+
 ```bash
 # v2.x (old) - single file
-~/.config/dotrun/aliases.sh  # All aliases in one file
+~/.config/dotrun/aliases.sh # All aliases in one file
 
 # v3.0 (new) - multiple ordered files
 ~/.config/dotrun/aliases/
-├── 00-core.aliases          # Load first
-├── 10-git.aliases           # Then git aliases
-├── 20-docker.aliases        # Then docker aliases
-└── 30-custom.aliases        # Then custom aliases
+├── 00-core.aliases   # Load first
+├── 10-git.aliases    # Then git aliases
+├── 20-docker.aliases # Then docker aliases
+└── 30-custom.aliases # Then custom aliases
 ```
 
 **See Also**: [Configuration Management](Configuration-Management.md), [MIGRATION-v3.0.md](../../MIGRATION-v3.0.md)
@@ -477,18 +502,19 @@ alias gc='git commit -v'
 **Detailed Explanation**: The numeric prefix controls when files load (lower numbers load first). The category name is for human readability and organization. This system ensures predictable, conflict-free loading.
 
 **Example**:
+
 ```bash
 # Valid naming:
-00-env.config          # Environment variables (loads first)
-05-path.config         # PATH configuration
-10-dev.aliases         # Development aliases
-20-cloud.aliases       # Cloud tool aliases
-100-personal.aliases   # Personal overrides (loads last)
+00-env.config        # Environment variables (loads first)
+05-path.config       # PATH configuration
+10-dev.aliases       # Development aliases
+20-cloud.aliases     # Cloud tool aliases
+100-personal.aliases # Personal overrides (loads last)
 
 # Invalid naming:
-env.config            # Missing number prefix
-10_dev.aliases        # Wrong separator (use dash, not underscore)
-10-dev.alias          # Wrong extension (use .aliases plural)
+env.config     # Missing number prefix
+10_dev.aliases # Wrong separator (use dash, not underscore)
+10-dev.alias   # Wrong extension (use .aliases plural)
 ```
 
 **See Also**: [Configuration Management](Configuration-Management.md)
@@ -500,15 +526,16 @@ env.config            # Missing number prefix
 **Detailed Explanation**: Reserving numeric ranges makes it easy to insert new files in the right order. Later files can override earlier definitions.
 
 **Example**:
+
 ```bash
 # Organize by numeric ranges
-00-core.config         # Core exports (DR_CONFIG, etc.)
-05-path.config         # PATH setup
-10-node.config         # Node/npm configuration
-11-node.aliases        # Node aliases (depends on 10-node.config)
-20-git.aliases         # Git shortcuts
-30-docker.aliases      # Docker shortcuts
-90-personal.aliases    # Personal overrides (loads last)
+00-core.config      # Core exports (DR_CONFIG, etc.)
+05-path.config      # PATH setup
+10-node.config      # Node/npm configuration
+11-node.aliases     # Node aliases (depends on 10-node.config)
+20-git.aliases      # Git shortcuts
+30-docker.aliases   # Docker shortcuts
+90-personal.aliases # Personal overrides (loads last)
 
 # Later files override earlier ones:
 # 20-git.aliases defines: alias gc='git commit'
@@ -524,6 +551,7 @@ env.config            # Missing number prefix
 **Detailed Explanation**: Common issues include wrong extension, syntax errors, wrong directory, or needing to reload after creation.
 
 **Example**:
+
 ```bash
 # Check file location and naming
 ls -lh ~/.config/dotrun/configs/
@@ -551,15 +579,16 @@ dr -c list
 **Detailed Explanation**: v3.0 provides a reload command that clears and reloads all aliases from `.aliases` files, applying changes immediately without restarting your shell.
 
 **Example**:
+
 ```bash
 # Edit alias file
-echo "alias k='kubectl'" >> ~/.config/dotrun/aliases/20-kubernetes.aliases
+echo "alias k='kubectl'" >>~/.config/dotrun/aliases/20-kubernetes.aliases
 
 # Reload to apply changes
 dr -a reload
 
 # Verify it works
-k version  # Should run kubectl version
+k version # Should run kubectl version
 ```
 
 **See Also**: [User Guide](User-Guide.md), [Configuration Management](Configuration-Management.md)
@@ -571,9 +600,10 @@ k version  # Should run kubectl version
 **Detailed Explanation**: PATH should load before tool-specific configurations. Keep it separate from other exports for clarity. Avoid duplicate entries.
 
 **Example**:
+
 ```bash
 # Create 05-path.config
-cat > ~/.config/dotrun/configs/05-path.config <<'EOF'
+cat >~/.config/dotrun/configs/05-path.config <<'EOF'
 # Add local binaries
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -601,18 +631,19 @@ echo $PATH
 **Detailed Explanation**: Multiple files enable modular organization by domain (git, docker, kubernetes) or team (personal, team-shared). Each file is independent.
 
 **Example**:
+
 ```bash
 # Organize by tool/domain
 ~/.config/dotrun/aliases/
-├── 10-git.aliases          # Git shortcuts
-├── 15-git-flow.aliases     # Git flow extensions
-├── 20-docker.aliases       # Docker commands
+├── 10-git.aliases            # Git shortcuts
+├── 15-git-flow.aliases       # Git flow extensions
+├── 20-docker.aliases         # Docker commands
 ├── 25-docker-compose.aliases # Docker Compose shortcuts
-└── 30-kubernetes.aliases   # kubectl aliases
+└── 30-kubernetes.aliases     # kubectl aliases
 
 # All load in order (10, 15, 20, 25, 30...)
 dr -a reload
-dr -a list  # Shows all loaded aliases
+dr -a list # Shows all loaded aliases
 ```
 
 **See Also**: [Configuration Management](Configuration-Management.md)
@@ -624,6 +655,7 @@ dr -a list  # Shows all loaded aliases
 **Detailed Explanation**: Both are sourced as bash scripts, but the naming convention clarifies intent. `.aliases` should only contain alias commands; `.config` should only contain export statements and configuration.
 
 **Example**:
+
 ```bash
 # Good: 10-git.aliases
 alias gs='git status'
@@ -649,6 +681,7 @@ export DOTRUN_THEME="dark"
 **Detailed Explanation**: Collections enable version-controlled sharing, dependency management, and conflict resolution. Solo developers can use them for organizing personal toolkits; teams use them for standardization.
 
 **Example**:
+
 ```bash
 # Install a collection
 dr -col add https://github.com/org/devtools.git
@@ -669,6 +702,7 @@ dr -col update devtools
 **Detailed Explanation**: Private collections require git authentication. SSH is recommended for private repositories. Test access with `ssh -T git@github.com` before installing.
 
 **Example**:
+
 ```bash
 # Test SSH access first
 ssh -T git@github.com
@@ -690,6 +724,7 @@ dr -col add git@github.com:myorg/private-tools.git
 **Detailed Explanation**: v3.0 tracks file modifications using SHA256 hashing. Unmodified files update silently; modified files trigger interactive conflict resolution with options to keep, overwrite, backup, or diff.
 
 **Example**:
+
 ```bash
 # Update a collection
 dr -col update devtools
@@ -713,10 +748,11 @@ dr -col update devtools
 **Detailed Explanation**: It's better to copy collection scripts to your local workspace with a different name/namespace for persistent customization, or contribute changes upstream.
 
 **Example**:
+
 ```bash
 # Option 1: Copy to local namespace (recommended)
 cp ~/.config/dotrun/helpers/01-devtools/gcp/deploy.sh \
-   ~/.config/dotrun/scripts/my-deploy.sh
+  ~/.config/dotrun/scripts/my-deploy.sh
 
 # Customize my-deploy.sh
 # Original remains unchanged for updates
@@ -735,13 +771,14 @@ vim ~/.config/dotrun/helpers/01-devtools/gcp/deploy.sh
 **Detailed Explanation**: Common issues include authentication failures (SSH keys, tokens), network problems, or repository access. Git operations have 30-second timeouts.
 
 **Example**:
+
 ```bash
 # Check sync status for all collections
 dr -col sync
 
 # Test git access
-ssh -T git@github.com  # For SSH URLs
-git ls-remote https://github.com/org/collection.git  # For HTTPS
+ssh -T git@github.com                               # For SSH URLs
+git ls-remote https://github.com/org/collection.git # For HTTPS
 
 # View collection details
 dr -col list
@@ -760,6 +797,7 @@ dr -col add https://github.com/org/devtools.git
 **Detailed Explanation**: Hash tracking enables precise drift detection beyond timestamps. When you import a file, its hash is stored. During updates, the current hash is compared against the stored hash to determine if you've made local changes.
 
 **Example**:
+
 ```bash
 # Hashes stored here:
 ls ~/.config/dotrun/.dr-hashes/
@@ -786,6 +824,7 @@ cat ~/.config/dotrun/.dr-hashes/deploy.sh.sha256
 **Detailed Explanation**: The new metadata format includes versioning, dependency tracking, and compatibility requirements. Old collections need migration to work with v3.0.
 
 **Example**:
+
 ```yaml
 # New format: dotrun.collection.yml
 name: devtools
@@ -809,13 +848,14 @@ dependencies: []
 **Detailed Explanation**: Collections are standard git repositories with specific structure. Include metadata, organize resources, tag releases with semantic versions (v1.0.0), and share via git URL.
 
 **Example**:
+
 ```bash
 # Create collection repository
 mkdir my-devtools && cd my-devtools
 git init
 
 # Create metadata
-cat > dotrun.collection.yml <<'EOF'
+cat >dotrun.collection.yml <<'EOF'
 name: my-devtools
 version: 1.0.0
 description: Personal development tools
@@ -825,7 +865,7 @@ EOF
 
 # Organize resources
 mkdir -p scripts helpers aliases configs
-echo '#!/usr/bin/env bash' > scripts/example.sh
+echo '#!/usr/bin/env bash' >scripts/example.sh
 chmod +x scripts/example.sh
 
 # Commit and tag
@@ -850,12 +890,13 @@ dr -col add git@github.com:yourusername/my-devtools.git
 **Detailed Explanation**: Tags enable version pinning and reproducible installations. The `v` prefix in git tags is optional but the metadata version should be numeric only (1.2.3).
 
 **Example**:
+
 ```bash
 # In dotrun.collection.yml:
 version: 1.2.3
 
 # Git tag must match:
-git tag v1.2.3  # or git tag 1.2.3
+git tag v1.2.3 # or git tag 1.2.3
 
 # Install specific version
 dr -col add https://github.com/org/tools.git@v1.2.0
@@ -878,6 +919,7 @@ dr -col update devtools
 **Detailed Explanation**: The helper system in v3.0 uses pattern-based loading with 5 specificity levels. Load helpers early in your script before using their functions.
 
 **Example**:
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -903,14 +945,15 @@ log_info "Deployment starting..."
 **Detailed Explanation**: It supports 5 specificity levels from absolute paths to filename-only matching, searches across collections with namespace normalization, includes de-duplication, circular dependency detection, and security validation.
 
 **Example**:
+
 ```bash
 # Different specificity levels (all work):
-loadHelpers /full/path/to/helper.sh              # Level 1: Absolute
-loadHelpers helpers/01-dotrun-anc/gcp/workstation.sh  # Level 2: Exact path
-loadHelpers 01-dotrun-anc/gcp/workstation        # Level 3: With extension
-loadHelpers dotrun-anc/gcp/workstation           # Level 4: Collection normalized
-loadHelpers gcp/workstation                      # Level 4: Path search
-loadHelpers workstation                          # Level 5: Filename only
+loadHelpers /full/path/to/helper.sh                  # Level 1: Absolute
+loadHelpers helpers/01-dotrun-anc/gcp/workstation.sh # Level 2: Exact path
+loadHelpers 01-dotrun-anc/gcp/workstation            # Level 3: With extension
+loadHelpers dotrun-anc/gcp/workstation               # Level 4: Collection normalized
+loadHelpers gcp/workstation                          # Level 4: Path search
+loadHelpers workstation                              # Level 5: Filename only
 
 # Load all helpers from a collection
 loadHelpers @dotrun-anc
@@ -928,18 +971,19 @@ loadHelpers gcp/workstation --list
 **Detailed Explanation**: More specific patterns guarantee unique matches. Less specific patterns may load multiple helpers. Use collection names when possible to avoid ambiguity.
 
 **Example**:
+
 ```bash
 # Most specific (guaranteed unique)
 loadHelpers dotrun-anc/gcp/workstation
 
 # Less specific (may match multiple)
-loadHelpers gcp/workstation  # Could match in multiple collections
+loadHelpers gcp/workstation # Could match in multiple collections
 
 # Least specific (likely multiple matches)
-loadHelpers workstation  # Might load workstation.sh from all collections
+loadHelpers workstation # Might load workstation.sh from all collections
 
 # Best practice: Include collection or full path
-loadHelpers dotrun-anc/gcp/workstation  # Clear and specific
+loadHelpers dotrun-anc/gcp/workstation # Clear and specific
 ```
 
 **See Also**: [Developer Experience](Developer-Experience.md)
@@ -951,22 +995,23 @@ loadHelpers dotrun-anc/gcp/workstation  # Clear and specific
 **Detailed Explanation**: The namespace system organizes commands by domain. You can use short flags (`-s`) or full subcommands (`scripts`) interchangeably.
 
 **Example**:
+
 ```bash
 # Scripts namespace
-dr -s list              # or: dr scripts list
-dr -s add scriptname    # or: dr scripts add scriptname
+dr -s list           # or: dr scripts list
+dr -s set scriptname # or: dr scripts set scriptname
 
 # Aliases namespace
-dr -a reload            # or: dr aliases reload
-dr -a list              # or: dr aliases list
+dr -a reload # or: dr aliases reload
+dr -a list   # or: dr aliases list
 
 # Config namespace
-dr -c set KEY value     # or: dr config set KEY value
-dr -c list              # or: dr config list
+dr -c set KEY value # or: dr config set KEY value
+dr -c list          # or: dr config list
 
 # Collections namespace
-dr -col sync            # or: dr collections sync
-dr -col update name     # or: dr collections update name
+dr -col sync        # or: dr collections sync
+dr -col update name # or: dr collections update name
 ```
 
 **See Also**: [User Guide](User-Guide.md), [Developer Experience](Developer-Experience.md)
@@ -978,6 +1023,7 @@ dr -col update name     # or: dr collections update name
 **Detailed Explanation**: The color scheme provides visual cues for different command types. Folders show with trailing `/`, scripts appear without `.sh` extension.
 
 **Example**:
+
 ```bash
 # dr <tab> shows:
 # - Special commands (green): help, -l, -L
@@ -1004,12 +1050,13 @@ dr -col update name     # or: dr collections update name
 **Detailed Explanation**: Load only needed helpers, keep PATH clean, use numeric ordering to control heavy configs, and minimize shell startup overhead.
 
 **Example**:
+
 ```bash
 # Good: Load only what you need
-loadHelpers gcp/workstation  # Just this one
+loadHelpers gcp/workstation # Just this one
 
 # Bad: Load everything
-loadHelpers @dotrun-anc  # All helpers from collection
+loadHelpers @dotrun-anc # All helpers from collection
 
 # Optimize PATH (05-path.config)
 # Remove duplicates and order by frequency of use
@@ -1026,6 +1073,7 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 ### How do we handle script conflicts?
 
 When importing collections with conflicts:
+
 ```bash
 # Skip existing scripts
 dr collection import tools.tar.gz --skip-existing
@@ -1040,14 +1088,16 @@ dr collection import tools.tar.gz --force
 ### Can we have private and shared scripts?
 
 Yes! Organize scripts by visibility:
+
 ```bash
 ~/.config/dotrun/bin/
-├── personal/     # Git-ignored personal scripts
-├── team/         # Shared team scripts
-└── public/       # Open source scripts
+├── personal/ # Git-ignored personal scripts
+├── team/     # Shared team scripts
+└── public/   # Open source scripts
 ```
 
 Add to `.gitignore`:
+
 ```
 bin/personal/
 ```
@@ -1055,6 +1105,7 @@ bin/personal/
 ### How do we version control scripts?
 
 DotRun workspace is a Git repository:
+
 ```bash
 cd ~/.config/dotrun
 git add .
@@ -1066,6 +1117,7 @@ git push origin main
 ### Can different team members have different versions?
 
 Yes! Use Git branches:
+
 ```bash
 # Stable version
 git checkout main
@@ -1082,6 +1134,7 @@ git checkout -b personal/customizations
 ### What shell does DotRun use?
 
 DotRun respects the shebang in your scripts:
+
 - `#!/usr/bin/env bash` - Uses bash
 - `#!/usr/bin/env python3` - Uses Python
 - `#!/usr/bin/env node` - Uses Node.js
@@ -1091,6 +1144,7 @@ Default is bash if no shebang is specified.
 ### Can I write scripts in languages other than bash?
 
 Yes! DotRun supports any executable script:
+
 ```python
 #!/usr/bin/env python3
 ### DOC
@@ -1112,6 +1166,7 @@ console.log("Hello from Node.js!");
 ### How does script discovery work?
 
 DotRun searches for executable files in:
+
 1. `~/.config/dotrun/bin/` (root level)
 2. `~/.config/dotrun/bin/*/` (category directories)
 3. Follows symlinks to external scripts
@@ -1119,22 +1174,24 @@ DotRun searches for executable files in:
 ### Can I debug DotRun scripts?
 
 Yes! Use standard debugging techniques:
+
 ```bash
 # Enable debug mode
-set -x  # In your script
+set -x # In your script
 
 # Or run with bash debug
 bash -x ~/.config/dotrun/bin/myscript
 
 # Or add debug flag
 if [[ "${DEBUG:-}" == "true" ]]; then
-    set -x
+  set -x
 fi
 ```
 
 ### How do I handle script dependencies?
 
 Document and check dependencies:
+
 ```bash
 #!/usr/bin/env bash
 ### DOC
@@ -1145,10 +1202,10 @@ Document and check dependencies:
 
 # Check dependencies
 for cmd in jq curl; do
-    if ! command -v "$cmd" &> /dev/null; then
-        echo "Error: $cmd is required but not installed"
-        exit 1
-    fi
+  if ! command -v "$cmd" &>/dev/null; then
+    echo "Error: $cmd is required but not installed"
+    exit 1
+  fi
 done
 ```
 
@@ -1161,6 +1218,7 @@ done
 **Detailed Explanation**: v3.0 tab completion is loaded via the `~/.drrc` shell integration file. If completions aren't working, verify the file is sourced and the shell-specific completion files exist.
 
 **Example**:
+
 ```bash
 # For Bash - check ~/.bashrc contains:
 [[ -f ~/.drrc ]] && source ~/.drrc
@@ -1187,6 +1245,7 @@ dr <TAB>
 **Detailed Explanation**: DotRun only lists executable `.sh` files. Hidden files (starting with `.`) and broken symlinks are ignored.
 
 **Example**:
+
 ```bash
 # Check script location
 ls -lh ~/.config/dotrun/scripts/
@@ -1199,7 +1258,7 @@ mv ~/.config/dotrun/scripts/myscript ~/.config/dotrun/scripts/myscript.sh
 
 # List scripts
 dr -l
-dr -L  # Long format with paths
+dr -L # Long format with paths
 ```
 
 **See Also**: [User Guide](User-Guide.md), [Troubleshooting](Troubleshooting.md)
@@ -1211,9 +1270,10 @@ dr -L  # Long format with paths
 **Detailed Explanation**: The `dr` command is installed to `~/.local/bin` by default. Your shell needs this directory in its PATH.
 
 **Example**:
+
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="$HOME/.local/bin:$PATH"' >>~/.bashrc
 
 # Reload shell
 source ~/.bashrc
@@ -1232,16 +1292,17 @@ dr --help
 **Detailed Explanation**: Later-loaded aliases override earlier ones. Use `dr -a list` to find which file defines the alias, then adjust the load order or remove it.
 
 **Example**:
+
 ```bash
 # Find the conflicting alias
 dr -a list | grep 'alias ls'
 
 # Option 1: Bypass temporarily
-command ls  # Runs system ls, not alias
+command ls # Runs system ls, not alias
 
 # Option 2: Lower the file's load order
 mv ~/.config/dotrun/aliases/20-utils.aliases \
-   ~/.config/dotrun/aliases/50-utils.aliases
+  ~/.config/dotrun/aliases/50-utils.aliases
 
 # Option 3: Remove the alias
 # Edit file and remove the alias line
@@ -1259,6 +1320,7 @@ dr -a reload
 **Detailed Explanation**: Collection updates detect modifications via SHA256 hashing. Persistent local changes are better managed by copying to `~/.config/dotrun/scripts/` with your own namespace.
 
 **Example**:
+
 ```bash
 # Option 1: Keep local during updates
 dr -col update devtools
@@ -1266,7 +1328,7 @@ dr -col update devtools
 
 # Option 2: Copy to local workspace (recommended)
 cp ~/.config/dotrun/helpers/01-devtools/gcp/deploy.sh \
-   ~/.config/dotrun/scripts/my-deploy.sh
+  ~/.config/dotrun/scripts/my-deploy.sh
 
 # Customize my-deploy.sh without affecting collection updates
 vim ~/.config/dotrun/scripts/my-deploy.sh
@@ -1284,9 +1346,10 @@ dr my-deploy
 **Detailed Explanation**: Multiple alias/config files can each append to PATH, creating duplicates. Use a `path_add` helper to check before adding.
 
 **Example**:
+
 ```bash
 # Create 05-path.config with deduplication
-cat > ~/.config/dotrun/configs/05-path.config <<'EOF'
+cat >~/.config/dotrun/configs/05-path.config <<'EOF'
 # Helper to add to PATH only if not already present
 path_add() {
   case ":$PATH:" in
@@ -1305,7 +1368,7 @@ EOF
 
 # Reload and verify
 dr -c reload
-echo $PATH | tr ':' '\n'  # Check for duplicates
+echo $PATH | tr ':' '\n' # Check for duplicates
 ```
 
 **See Also**: [Configuration Management](Configuration-Management.md)
@@ -1317,6 +1380,7 @@ echo $PATH | tr ':' '\n'  # Check for duplicates
 **Detailed Explanation**: Helper names are case-sensitive. Use verbose mode to see search process and ensure helpers exist in the expected location.
 
 **Example**:
+
 ```bash
 # Check available helpers
 ls -R ~/.config/dotrun/helpers/
@@ -1325,8 +1389,8 @@ ls -R ~/.config/dotrun/helpers/
 DR_HELPERS_VERBOSE=1 loadHelpers gcp/workstation
 
 # Common mistakes:
-loadHelpers gcp/workstation.sh  # Wrong: don't include .sh
-loadHelpers gcp/Workstation     # Wrong: case-sensitive
+loadHelpers gcp/workstation.sh # Wrong: don't include .sh
+loadHelpers gcp/Workstation    # Wrong: case-sensitive
 
 # Correct:
 loadHelpers gcp/workstation
@@ -1341,6 +1405,7 @@ loadHelpers gcp/workstation
 **Detailed Explanation**: Shell completions are loaded at startup. After removing scripts, restart your shell to refresh the completion cache.
 
 **Example**:
+
 ```bash
 # Delete script
 rm ~/.config/dotrun/scripts/old-script.sh
@@ -1364,6 +1429,7 @@ dr <TAB>  # old-script should not appear
 **Detailed Explanation**: For CI/CD, disable interactive features, pin collection versions, and cache the DotRun installation for faster builds.
 
 **Example**:
+
 ```yaml
 # GitHub Actions example
 steps:
@@ -1381,6 +1447,7 @@ steps:
 ```
 
 **GitLab CI Example**:
+
 ```yaml
 deploy:
   before_script:
@@ -1400,6 +1467,7 @@ deploy:
 **Detailed Explanation**: Provide version info (`dr --version`), steps to reproduce, and expected vs actual behavior for bugs. For features, describe the use case and benefit.
 
 **Example**:
+
 ```bash
 # Check version first
 dr --version

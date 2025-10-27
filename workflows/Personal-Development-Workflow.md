@@ -5,6 +5,7 @@ This workflow demonstrates how individual developers can use dotrun to streamlin
 ## Overview
 
 A personal development workflow with dotrun helps developers:
+
 - Standardize development environment setup
 - Automate repetitive tasks
 - Maintain consistent tooling across projects
@@ -37,6 +38,7 @@ mkdir -p templates
 #### Git Workflow Scripts
 
 **scripts/git/quick-commit.sh**
+
 ```bash
 #!/bin/bash
 # Quick commit with conventional commit format
@@ -59,20 +61,23 @@ echo "7) chore: Maintenance tasks"
 read -p "Enter choice (1-7): " choice
 
 case $choice in
-    1) type="feat" ;;
-    2) type="fix" ;;
-    3) type="docs" ;;
-    4) type="style" ;;
-    5) type="refactor" ;;
-    6) type="test" ;;
-    7) type="chore" ;;
-    *) echo -e "${RED}Invalid choice${NC}"; exit 1 ;;
+  1) type="feat" ;;
+  2) type="fix" ;;
+  3) type="docs" ;;
+  4) type="style" ;;
+  5) type="refactor" ;;
+  6) type="test" ;;
+  7) type="chore" ;;
+  *)
+    echo -e "${RED}Invalid choice${NC}"
+    exit 1
+    ;;
 esac
 
 # Get scope (optional)
 read -p "Scope (optional): " scope
 if [[ -n "$scope" ]]; then
-    scope="($scope)"
+  scope="($scope)"
 fi
 
 # Get description
@@ -82,14 +87,14 @@ read -p "Description: " description
 echo "Body (optional, press Enter twice when done):"
 body=""
 while IFS= read -r line; do
-    [[ -z "$line" ]] && break
-    body+="$line"$'\n'
+  [[ -z "$line" ]] && break
+  body+="$line"$'\n'
 done
 
 # Create commit
 commit_msg="${type}${scope}: ${description}"
 if [[ -n "$body" ]]; then
-    commit_msg+="\n\n${body}"
+  commit_msg+="\n\n${body}"
 fi
 
 git add .
@@ -99,6 +104,7 @@ echo -e "${GREEN}Commit created successfully!${NC}"
 ```
 
 **scripts/git/branch-cleanup.sh**
+
 ```bash
 #!/bin/bash
 # Clean up merged branches
@@ -117,8 +123,8 @@ current_branch=$(git branch --show-current)
 merged_branches=$(git branch --merged | grep -v -E '(main|master|\*)' | xargs -n 1)
 
 if [[ -z "$merged_branches" ]]; then
-    echo -e "${YELLOW}No merged branches to clean up.${NC}"
-    exit 0
+  echo -e "${YELLOW}No merged branches to clean up.${NC}"
+  exit 0
 fi
 
 echo -e "${BLUE}Found merged branches:${NC}"
@@ -126,16 +132,17 @@ echo "$merged_branches"
 
 read -p "Delete these branches? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
-    echo "$merged_branches" | xargs -n 1 git branch -d
-    echo -e "${GREEN}Branches cleaned up successfully!${NC}"
+  echo "$merged_branches" | xargs -n 1 git branch -d
+  echo -e "${GREEN}Branches cleaned up successfully!${NC}"
 else
-    echo -e "${YELLOW}Branch cleanup cancelled.${NC}"
+  echo -e "${YELLOW}Branch cleanup cancelled.${NC}"
 fi
 ```
 
 #### Node.js Development Scripts
 
 **scripts/node/project-setup.sh**
+
 ```bash
 #!/bin/bash
 # Set up a new Node.js project with common tools
@@ -165,7 +172,7 @@ npm install -D nodemon jest eslint prettier @types/node typescript ts-node
 mkdir -p src/{routes,middleware,utils} tests config
 
 # Create basic files
-cat > src/index.js << 'EOF'
+cat >src/index.js <<'EOF'
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -189,12 +196,12 @@ app.listen(PORT, () => {
 });
 EOF
 
-cat > .env << 'EOF'
+cat >.env <<'EOF'
 PORT=3000
 NODE_ENV=development
 EOF
 
-cat > .gitignore << 'EOF'
+cat >.gitignore <<'EOF'
 node_modules/
 .env
 .env.local
@@ -220,6 +227,7 @@ echo "  npm run dev"
 #### Docker Development Scripts
 
 **scripts/docker/cleanup.sh**
+
 ```bash
 #!/bin/bash
 # Clean up Docker resources
@@ -240,42 +248,42 @@ echo "6) Nuclear option (remove everything)"
 read -p "Enter choice (1-6): " choice
 
 case $choice in
-    1)
-        echo -e "${BLUE}Removing stopped containers...${NC}"
-        docker container prune -f
-        ;;
-    2)
-        echo -e "${BLUE}Removing unused images...${NC}"
-        docker image prune -f
-        ;;
-    3)
-        echo -e "${BLUE}Removing unused volumes...${NC}"
-        docker volume prune -f
-        ;;
-    4)
-        echo -e "${BLUE}Removing unused networks...${NC}"
-        docker network prune -f
-        ;;
-    5)
-        echo -e "${BLUE}Full cleanup...${NC}"
-        docker container prune -f
-        docker image prune -f
-        docker volume prune -f
-        docker network prune -f
-        ;;
-    6)
-        echo -e "${RED}WARNING: This will remove ALL containers, images, volumes, and networks!${NC}"
-        read -p "Are you absolutely sure? (type 'yes'): " confirm
-        if [[ $confirm == "yes" ]]; then
-            docker system prune -a --volumes -f
-        else
-            echo -e "${YELLOW}Nuclear cleanup cancelled.${NC}"
-        fi
-        ;;
-    *)
-        echo -e "${RED}Invalid choice${NC}"
-        exit 1
-        ;;
+  1)
+    echo -e "${BLUE}Removing stopped containers...${NC}"
+    docker container prune -f
+    ;;
+  2)
+    echo -e "${BLUE}Removing unused images...${NC}"
+    docker image prune -f
+    ;;
+  3)
+    echo -e "${BLUE}Removing unused volumes...${NC}"
+    docker volume prune -f
+    ;;
+  4)
+    echo -e "${BLUE}Removing unused networks...${NC}"
+    docker network prune -f
+    ;;
+  5)
+    echo -e "${BLUE}Full cleanup...${NC}"
+    docker container prune -f
+    docker image prune -f
+    docker volume prune -f
+    docker network prune -f
+    ;;
+  6)
+    echo -e "${RED}WARNING: This will remove ALL containers, images, volumes, and networks!${NC}"
+    read -p "Are you absolutely sure? (type 'yes'): " confirm
+    if [[ $confirm == "yes" ]]; then
+      docker system prune -a --volumes -f
+    else
+      echo -e "${YELLOW}Nuclear cleanup cancelled.${NC}"
+    fi
+    ;;
+  *)
+    echo -e "${RED}Invalid choice${NC}"
+    exit 1
+    ;;
 esac
 
 echo -e "${GREEN}Docker cleanup completed!${NC}"
@@ -284,6 +292,7 @@ echo -e "${GREEN}Docker cleanup completed!${NC}"
 #### Utility Scripts
 
 **scripts/utils/colors.sh**
+
 ```bash
 #!/bin/bash
 # Color definitions for scripts
@@ -309,6 +318,7 @@ export BWHITE='\033[1;37m'
 ```
 
 **scripts/utils/project-info.sh**
+
 ```bash
 #!/bin/bash
 # Display project information
@@ -321,32 +331,32 @@ source "$SCRIPT_DIR/colors.sh"
 echo -e "${BLUE}=== Project Information ===${NC}"
 
 # Git information
-if git rev-parse --git-dir > /dev/null 2>&1; then
-    echo -e "${GREEN}Git Repository:${NC} $(basename $(git rev-parse --show-toplevel))"
-    echo -e "${GREEN}Current Branch:${NC} $(git branch --show-current)"
-    echo -e "${GREEN}Last Commit:${NC} $(git log -1 --pretty=format:'%h - %s (%cr)')"
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  echo -e "${GREEN}Git Repository:${NC} $(basename $(git rev-parse --show-toplevel))"
+  echo -e "${GREEN}Current Branch:${NC} $(git branch --show-current)"
+  echo -e "${GREEN}Last Commit:${NC} $(git log -1 --pretty=format:'%h - %s (%cr)')"
 fi
 
 # Node.js information
 if [[ -f "package.json" ]]; then
-    echo -e "${GREEN}Node.js Project:${NC} $(node -p "require('./package.json').name")"
-    echo -e "${GREEN}Version:${NC} $(node -p "require('./package.json').version")"
-    if command -v node &> /dev/null; then
-        echo -e "${GREEN}Node Version:${NC} $(node --version)"
-    fi
+  echo -e "${GREEN}Node.js Project:${NC} $(node -p "require('./package.json').name")"
+  echo -e "${GREEN}Version:${NC} $(node -p "require('./package.json').version")"
+  if command -v node &>/dev/null; then
+    echo -e "${GREEN}Node Version:${NC} $(node --version)"
+  fi
 fi
 
 # Python information
 if [[ -f "requirements.txt" ]] || [[ -f "pyproject.toml" ]]; then
-    echo -e "${GREEN}Python Project Detected${NC}"
-    if command -v python3 &> /dev/null; then
-        echo -e "${GREEN}Python Version:${NC} $(python3 --version)"
-    fi
+  echo -e "${GREEN}Python Project Detected${NC}"
+  if command -v python3 &>/dev/null; then
+    echo -e "${GREEN}Python Version:${NC} $(python3 --version)"
+  fi
 fi
 
 # Docker information
 if [[ -f "Dockerfile" ]] || [[ -f "docker-compose.yml" ]]; then
-    echo -e "${GREEN}Docker Configuration Detected${NC}"
+  echo -e "${GREEN}Docker Configuration Detected${NC}"
 fi
 
 echo -e "${BLUE}=========================${NC}"
@@ -355,35 +365,35 @@ echo -e "${BLUE}=========================${NC}"
 ### 4. Configuration Templates
 
 **configs/eslint.config.js**
+
 ```javascript
 module.exports = {
   env: {
     node: true,
     es2021: true,
   },
-  extends: [
-    'eslint:recommended',
-  ],
+  extends: ["eslint:recommended"],
   parserOptions: {
     ecmaVersion: 12,
-    sourceType: 'module',
+    sourceType: "module",
   },
   rules: {
-    'indent': ['error', 2],
-    'linebreak-style': ['error', 'unix'],
-    'quotes': ['error', 'single'],
-    'semi': ['error', 'always'],
-    'no-console': 'warn',
-    'no-unused-vars': 'error',
+    indent: ["error", 2],
+    "linebreak-style": ["error", "unix"],
+    quotes: ["error", "single"],
+    semi: ["error", "always"],
+    "no-console": "warn",
+    "no-unused-vars": "error",
   },
 };
 ```
 
 **configs/prettier.config.js**
+
 ```javascript
 module.exports = {
   semi: true,
-  trailingComma: 'es5',
+  trailingComma: "es5",
   singleQuote: true,
   printWidth: 80,
   tabWidth: 2,
@@ -396,6 +406,7 @@ module.exports = {
 #### Morning Setup Script
 
 **scripts/daily-setup.sh**
+
 ```bash
 #!/bin/bash
 # Daily development setup
@@ -415,35 +426,35 @@ echo "  Memory: $(free -h | awk 'NR==2{print $7}') available"
 # Git status across projects
 echo -e "\n${BLUE}Git Repositories Status:${NC}"
 for dir in ~/projects/*/; do
-    if [[ -d "$dir/.git" ]]; then
-        cd "$dir"
-        status=$(git status --porcelain)
-        if [[ -n "$status" ]]; then
-            echo -e "  ${YELLOW}$(basename "$dir"):${NC} has uncommitted changes"
-        else
-            echo -e "  ${GREEN}$(basename "$dir"):${NC} clean"
-        fi
+  if [[ -d "$dir/.git" ]]; then
+    cd "$dir"
+    status=$(git status --porcelain)
+    if [[ -n "$status" ]]; then
+      echo -e "  ${YELLOW}$(basename "$dir"):${NC} has uncommitted changes"
+    else
+      echo -e "  ${GREEN}$(basename "$dir"):${NC} clean"
     fi
+  fi
 done
 
 # Check for system updates (Linux)
-if command -v apt &> /dev/null; then
-    echo -e "\n${BLUE}Checking for system updates...${NC}"
-    updates=$(apt list --upgradable 2>/dev/null | grep -c upgradable || true)
-    echo "  Available updates: $updates"
+if command -v apt &>/dev/null; then
+  echo -e "\n${BLUE}Checking for system updates...${NC}"
+  updates=$(apt list --upgradable 2>/dev/null | grep -c upgradable || true)
+  echo "  Available updates: $updates"
 fi
 
 # Docker cleanup suggestion
-if command -v docker &> /dev/null; then
-    docker_images=$(docker images -q | wc -l)
-    docker_containers=$(docker ps -a -q | wc -l)
-    echo -e "\n${BLUE}Docker Status:${NC}"
-    echo "  Images: $docker_images"
-    echo "  Containers: $docker_containers"
-    
-    if [[ $docker_images -gt 10 ]]; then
-        echo -e "  ${YELLOW}Consider running docker cleanup${NC}"
-    fi
+if command -v docker &>/dev/null; then
+  docker_images=$(docker images -q | wc -l)
+  docker_containers=$(docker ps -a -q | wc -l)
+  echo -e "\n${BLUE}Docker Status:${NC}"
+  echo "  Images: $docker_images"
+  echo "  Containers: $docker_containers"
+
+  if [[ $docker_images -gt 10 ]]; then
+    echo -e "  ${YELLOW}Consider running docker cleanup${NC}"
+  fi
 fi
 
 echo -e "\n${GREEN}Daily setup complete! Happy coding! 🚀${NC}"
@@ -454,6 +465,7 @@ echo -e "\n${GREEN}Daily setup complete! Happy coding! 🚀${NC}"
 #### VS Code Integration
 
 **configs/vscode-settings.json**
+
 ```json
 {
   "editor.formatOnSave": true,
@@ -473,6 +485,7 @@ echo -e "\n${GREEN}Daily setup complete! Happy coding! 🚀${NC}"
 #### Zsh Integration
 
 **configs/zshrc-additions.sh**
+
 ```bash
 # Add to ~/.zshrc
 
@@ -497,22 +510,26 @@ alias pinfo="dotrun run utils/project-info"
 ## Best Practices
 
 ### 1. Script Organization
+
 - Keep scripts focused on single tasks
 - Use consistent naming conventions
 - Include help documentation in scripts
 - Use the shared colors utility for consistent output
 
 ### 2. Version Control
+
 - Commit your script collection to a personal repository
 - Use branches for experimental scripts
 - Tag stable versions of your script collection
 
 ### 3. Security Considerations
+
 - Never commit API keys or sensitive data
 - Use environment variables for configuration
 - Set appropriate file permissions (755 for scripts)
 
 ### 4. Maintenance
+
 - Regularly review and update scripts
 - Remove unused or outdated scripts
 - Document script dependencies and requirements

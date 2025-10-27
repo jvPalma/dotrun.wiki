@@ -5,6 +5,7 @@
 ---
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [Inline Documentation](#inline-documentation)
 - [Markdown Documentation](#markdown-documentation)
@@ -205,7 +206,7 @@ dr doc create api-guide --template=api-doc
 
 Create a documentation template:
 
-```markdown
+````markdown
 # {{TITLE}}
 
 ## Overview
@@ -246,6 +247,7 @@ Detailed usage instructions.
 # Example command
 dr example-script
 ```
+````
 
 ### Example 2: Advanced Usage
 
@@ -262,7 +264,8 @@ Common issues and solutions.
 
 - [Related Guide](related-guide.md)
 - Script: `dr help scriptname`
-```
+
+````
 
 ### Linking Scripts and Docs
 
@@ -281,7 +284,7 @@ Reference documentation from scripts:
 #   - docs/guides/deployment.md
 #   - docs/troubleshooting.md
 ### DOC
-```
+````
 
 Reference scripts from documentation:
 
@@ -337,7 +340,7 @@ Generate an index:
 #!/usr/bin/env bash
 # generate-doc-index.sh
 
-cat > ~/.config/dotrun/docs/README.md << 'EOF'
+cat >~/.config/dotrun/docs/README.md <<'EOF'
 # DotRun Documentation
 
 ## Quick Links
@@ -351,17 +354,17 @@ cat > ~/.config/dotrun/docs/README.md << 'EOF'
 EOF
 
 # Add guides
-echo "### Guides" >> ~/.config/dotrun/docs/README.md
+echo "### Guides" >>~/.config/dotrun/docs/README.md
 find ~/.config/dotrun/docs/guides -name "*.md" | sort | while read -r doc; do
-    name=$(basename "$doc" .md)
-    echo "- [${name^}](guides/$name.md)" >> ~/.config/dotrun/docs/README.md
+  name=$(basename "$doc" .md)
+  echo "- [${name^}](guides/$name.md)" >>~/.config/dotrun/docs/README.md
 done
 
 # Add references
-echo -e "\n### References" >> ~/.config/dotrun/docs/README.md
+echo -e "\n### References" >>~/.config/dotrun/docs/README.md
 find ~/.config/dotrun/docs/references -name "*.md" | sort | while read -r doc; do
-    name=$(basename "$doc" .md)
-    echo "- [${name^}](references/$name.md)" >> ~/.config/dotrun/docs/README.md
+  name=$(basename "$doc" .md)
+  echo "- [${name^}](references/$name.md)" >>~/.config/dotrun/docs/README.md
 done
 ```
 
@@ -519,7 +522,7 @@ Link related resources:
 
 ### Comprehensive Markdown Guide
 
-```markdown
+````markdown
 # Deployment Guide
 
 ## Overview
@@ -555,6 +558,7 @@ Before deploying, ensure you have:
    export DEPLOY_KEY=~/.ssh/deploy_key
    export SLACK_WEBHOOK=https://hooks.slack.com/...
    ```
+````
 
 ## Staging Deployment
 
@@ -643,6 +647,7 @@ dr rollback/production --emergency
 ### Common Issues
 
 **Deployment Hangs**
+
 ```bash
 # Check deployment status
 dr status/deployment production
@@ -655,6 +660,7 @@ dr cleanup/deployment production
 ```
 
 **Health Check Failures**
+
 ```bash
 # Run detailed health check
 dr health/production --debug
@@ -664,6 +670,7 @@ dr health/production --service api
 ```
 
 **Permission Errors**
+
 ```bash
 # Verify SSH access
 ssh -i $DEPLOY_KEY deploy@prod-server
@@ -677,18 +684,20 @@ dr check/permissions production
 In case of critical issues:
 
 1. **Immediate Rollback**
+
    ```bash
    dr rollback/production --emergency
    ```
 
 2. **Notify Team**
+
    ```bash
    dr notify/emergency "Production deployment failed"
    ```
 
 3. **Gather Diagnostics**
    ```bash
-   dr diagnose/production > incident-report.txt
+   dr diagnose/production >incident-report.txt
    ```
 
 ## Related Documentation
@@ -709,6 +718,7 @@ In case of critical issues:
 ---
 
 For script-specific help, run: `dr help <script-name>`
+
 ```
 
 ## Next Steps
@@ -724,3 +734,4 @@ Master documentation to improve your workflow:
 ---
 
 [← Script Management](Script-Management.md) | [Team Collaboration →](Team-Collaboration.md) | [Top ↑](#documentation-system)
+```
