@@ -80,8 +80,7 @@ dr <category>/<script> # Run categorized script
 ### Script Management
 
 ```bash
-dr set <name>         # Create new script
-dr edit <name>        # Edit existing script
+dr set <name>         # Create new script or edit existing
 dr rm <name>          # Remove script
 dr mv <old> <new>     # Move/rename script
 dr cp <source> <dest> # Copy script

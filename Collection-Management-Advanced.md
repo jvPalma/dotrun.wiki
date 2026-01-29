@@ -46,7 +46,7 @@ dr -col list
 
 Create collections that depend on other collections:
 
-### Collection Metadata Format (v3.0.0)
+### Collection Metadata Format (v3.1.0)
 
 The `dotrun.collection.yml` file defines collection metadata using YAML format:
 
@@ -176,7 +176,7 @@ git tag 2.0.0  # Without prefix
 
 ## Collection Architecture and Storage
 
-DotRun v3.0.0 uses a copy-based architecture. Resources from collections are copied into your local DotRun config, allowing safe local edits while DotRun tracks whether files diverge from the last imported version via SHA256 hashes.
+DotRun v3.1.0 uses a copy-based architecture. Resources from collections are copied into your local DotRun config, allowing safe local edits while DotRun tracks whether files diverge from the last imported version via SHA256 hashes.
 
 ### Why Copy-Based (vs. Symlinks)
 
@@ -498,19 +498,19 @@ dr -col update my-collection
    ```bash
    # After backup+overwrite, merge manually:
    dr -col update my-collection # Choose backup+overwrite for modified files
-   
+
    # Review your backed up changes
    cat ~/.config/dotrun/scripts/deploy.sh.backup
-   
+
    # Review new collection version
    cat ~/.config/dotrun/scripts/deploy.sh
-   
+
    # Manually merge your changes into new version
    $EDITOR ~/.config/dotrun/scripts/deploy.sh
-   
+
    # Test merged version
    dr deploy --dry-run
-   
+
    # Remove backup after successful merge
    rm ~/.config/dotrun/scripts/deploy.sh.backup
    ```
@@ -703,7 +703,7 @@ For teams managing many collections, consider these update strategies:
 ```bash
 # Format: name|repository|version|last_sync_timestamp
 # Example:
-dotrun | https://github.com/jvPalma/dotrun.git | 3.0.0 | 1729612800
+dotrun | https://github.com/jvPalma/dotrun.git | 3.1.0 | 1729612800
 frontend-tools | git@company.com/frontend-tools.git | 2.1.0 | 1729698400
 ```
 

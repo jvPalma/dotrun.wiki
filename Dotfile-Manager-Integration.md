@@ -82,7 +82,6 @@ With YADM integration, your workflow becomes:
 ```bash
 # Create personal scripts (tracked by yadm)
 dr set git/my-branch-tool
-dr edit git/my-branch-tool
 
 # Import team collections (not tracked by yadm)
 dr import https://github.com/team/scripts.git team-tools
@@ -607,5 +606,5 @@ cp -r home/*/.config/dotrun/docs ~/.config/dotrun/
 **Next Steps:**
 
 - [Script Development Guide](Script-Development-Guide) - Learn to create and manage scripts
-- [Team Collaboration](Team-Collaboration) - Set up team script sharing
+- [Team Collaboration](Team-Collaboration-Best-Practices) - Set up team script sharing
 - [Best Practices](Best-Practices) - Follow recommended patterns and conventions

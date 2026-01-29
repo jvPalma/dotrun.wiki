@@ -145,13 +145,13 @@ EOF
 
 ```bash
 # Edit script (opens in $EDITOR)
-dr edit deploy/staging
+dr set deploy/staging
 
 # Edit with specific editor
-EDITOR=vim dr edit utils/backup
+EDITOR=vim dr set utils/backup
 
-# Edit category README
-dr edit git/README.md
+# Edit category README (use your editor directly)
+vim ~/.config/dotrun/bin/git/README.md
 ```
 
 ### Direct File Editing

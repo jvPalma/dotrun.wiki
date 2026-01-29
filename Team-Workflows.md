@@ -313,7 +313,7 @@ Handle Git conflicts in scripts:
 git status
 
 # Edit conflicted script
-dr edit deploy/staging
+dr set deploy/staging
 
 # Resolve and commit
 git add bin/deploy/staging

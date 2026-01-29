@@ -7,7 +7,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [v3.0.0 File-Based Workflow](#v30-file-based-workflow)
+- [v3.1.0 File-Based Workflow](#v31-file-based-workflow)
 - [File Structure and Naming](#file-structure-and-naming)
 - [Load Order Control](#load-order-control)
 - [Creating Config Files](#creating-config-files)
@@ -23,7 +23,7 @@
 
 ## Overview
 
-DotRun v3.0.0 uses a simple, file-based configuration system using plain Bash exports. Configuration files are automatically sourced at shell startup, providing a clean and maintainable way to manage environment variables, PATH configuration, API keys, and development tool settings.
+DotRun v3.1.0 uses a simple, file-based configuration system using plain Bash exports. Configuration files are automatically sourced at shell startup, providing a clean and maintainable way to manage environment variables, PATH configuration, API keys, and development tool settings.
 
 **Key Features**:
 
@@ -35,9 +35,9 @@ DotRun v3.0.0 uses a simple, file-based configuration system using plain Bash ex
 
 **Critical**: PATH must be configured first (in `01-paths.config`) before any other configs that depend on it.
 
-## v3.0.0 File-Based Workflow
+## v3.1.0 File-Based Workflow
 
-Configuration in DotRun v3.0.0 works as follows:
+Configuration in DotRun v3.1.0 works as follows:
 
 1. **At shell startup**: `~/.drrc` sources every `*.config` file in `~/.config/dotrun/configs/`
 2. **Load order**: Files are loaded in lexicographic order (01, 02, 03, ... 10, 11, ...)
@@ -114,7 +114,7 @@ Files are sourced in **lexicographic order** by filename. The numeric prefix enf
 
 ## Creating Config Files
 
-DotRun v3.0.0 has no command interface for config management. Create and edit files manually.
+DotRun v3.1.0 has no command interface for config management. Create and edit files manually.
 
 **Step 1: Ensure Directory Exists**
 
@@ -645,7 +645,7 @@ If you're migrating from a hypothetical v2.x system with command-driven configs 
 - Special variables: `DR_HOME`, `DR_BIN`, `DR_DOCS`
 - Tool-managed: Configs stored in database or single file
 
-**v3.0.0** (actual):
+**v3.1.0** (actual):
 
 - File-based: Manual `.config` files
 - Simple format: Plain Bash `export` statements
@@ -665,7 +665,7 @@ vim ~/.bashrc # or ~/.zshrc
 # OLD: eval "$(dr config load)"
 ```
 
-**Step 2: Create v3.0.0 Files**
+**Step 2: Create v3.1.0 Files**
 
 ```bash
 # Create directory
@@ -688,11 +688,11 @@ dr config set EDITOR vim
 dr config set API_KEY sk-xxxxx
 dr config set GOPATH ~/go
 
-# NEW v3.0.0 (in 10-development.config)
+# NEW v3.1.0 (in 10-development.config)
 export EDITOR="vim"
 export GOPATH="$HOME/go"
 
-# NEW v3.0.0 (in 05-api.config)
+# NEW v3.1.0 (in 05-api.config)
 export API_KEY="sk-xxxxx"
 ```
 
@@ -700,7 +700,7 @@ export API_KEY="sk-xxxxx"
 
 ```bash
 # OLD v2.x: May have managed PATH automatically
-# NEW v3.0.0: Explicit in 01-paths.config
+# NEW v3.1.0: Explicit in 01-paths.config
 
 # ~/.config/dotrun/configs/01-paths.config
 export PATH="$HOME/.local/bin:$PATH"
@@ -740,7 +740,7 @@ history -c
 
 ### Variable Translation Table
 
-| v2.x Variable  | v3.0.0 Approach                                 |
+| v2.x Variable  | v3.1.0 Approach                                 |
 | -------------- | ----------------------------------------------- |
 | `DR_HOME`      | Not used; use `~/.config/dotrun` directly       |
 | `DR_BIN`       | Not used; scripts in `~/.config/dotrun/scripts` |

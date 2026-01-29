@@ -86,7 +86,7 @@ Developer C ──┘
 ```bash
 # Format: name|repository|version|last_sync_timestamp
 # Example:
-dotrun | https://github.com/jvPalma/dotrun.git | 3.0.0 | 1729612800
+dotrun | https://github.com/jvPalma/dotrun.git | 3.1.0 | 1729612800
 ```
 
 ### Script Resolution Path
@@ -148,7 +148,7 @@ Handles personal script lifecycle:
 ```
     Set  →  Test  →  Document → Share
      ↓       ↓          ↓         ↓
- add/edit   run     edit:docs  export
+   set     run      help      export
 ```
 
 **Features:**
@@ -181,7 +181,7 @@ Remote Repository → Local Import → Script Availability
 
 **Copy-Based vs Symlink Architecture**
 
-DotRun v3.0.0 uses a copy-based model:
+DotRun v3.1.0 uses a copy-based model:
 
 **Behavior:**
 
@@ -274,7 +274,7 @@ User: dr set category/script-name
 6. Set executable permissions
 ```
 
-### Collection Import Flow (v3.0.0)
+### Collection Import Flow (v3.1.0)
 
 ```
 User: dr -col add <repository-url>

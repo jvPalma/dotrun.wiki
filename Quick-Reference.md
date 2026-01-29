@@ -15,10 +15,8 @@ dr collection/script-name # Run script from collection
 ### Script Management
 
 ```bash
-dr set script-name          # Create new script
-dr set category/script-name # Create script in category
-dr edit script-name         # Edit existing script
-dr edit:docs script-name    # Edit script documentation
+dr set script-name          # Create new script or edit existing
+dr set category/script-name # Create script in category or edit existing
 dr move old-name new-name   # Move/rename script (preserves docs)
 dr copy source target       # Copy script to new location
 dr remove script-name       # Delete script (with confirmation)
@@ -249,7 +247,7 @@ DEBUG="${DEBUG:-false}"
 ```bash
 dr <TAB>                      # List all available scripts
 dr git/<TAB>                  # List scripts in git category
-dr edit <TAB>                 # List scripts to edit
+dr set <TAB>                  # List scripts to create/edit
 dr help <TAB>                 # List scripts with help
 ```
 
@@ -360,7 +358,7 @@ set +x # Disable debugging
 ## Need More Help?
 
 - **Detailed Guides**: [Home](Home) • [Quick Start](Quick-Start-Tutorial) • [API Reference](API-Reference)
-- **Examples**: [Script Examples](Script-Examples) • [Workflow Recipes](Workflow-Recipes)
+- **Examples**: [Script Examples](Script-Examples) • [Workflow Recipes](Workflow-Recipes-Overview)
 - **Support**: [FAQ](FAQ) • [Troubleshooting](Troubleshooting) • [GitHub Issues](https://github.com/jvPalma/dotrun/issues)
 
 ---

@@ -21,7 +21,7 @@
 
 ## Overview
 
-DotRun v3.0.0 uses a **file-based alias workflow** where aliases are defined in plain text `.aliases` files, not via command-based operations.
+DotRun v3.1.0 uses a **file-based alias workflow** where aliases are defined in plain text `.aliases` files, not via command-based operations.
 
 **Key Features**:
 
@@ -586,7 +586,7 @@ dr alias remove ll
 
 ### Migration Steps
 
-**Step 1: Initialize v3.0.0 System**
+**Step 1: Initialize v3.1.0 System**
 
 ```bash
 dr aliases init
@@ -621,7 +621,7 @@ dr alias add gco "git checkout"
 dr alias add dps "docker ps"
 ```
 
-To v3.0.0 files:
+To v3.1.0 files:
 
 **File**: `~/.config/dotrun/aliases/01-core.aliases`
 

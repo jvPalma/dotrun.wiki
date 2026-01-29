@@ -139,7 +139,6 @@ All these commands work identically:
 
 ```bash
 dr move <source> <destination>    # Primary command
-dr rename <source> <destination>  # Alias for move
 dr mv <source> <destination>      # Short alias
 ```
 
@@ -150,7 +149,6 @@ Change a script's name while keeping it in the same location:
 ```bash
 # Rename script in current location
 dr move oldName newName
-dr rename deployScript betterDeployScript
 dr mv backupTool enhanced-backup
 ```
 
@@ -334,9 +332,6 @@ Every script includes `### DOC` sections for inline help:
 Comprehensive documentation lives in corresponding markdown files:
 
 ```bash
-# Edit script documentation
-dr edit:docs git/branch-cleanup
-
 # View documentation
 dr help git/branch-cleanup # Shows inline ### DOC sections
 dr docs git/branch-cleanup # Shows full markdown documentation
@@ -786,9 +781,9 @@ main "$@"
 
 **Next Steps:**
 
-- [Team Collaboration](Team-Collaboration) - Share your scripts with teams
+- [Team Collaboration](Team-Collaboration-Best-Practices) - Share your scripts with teams
 - [Script Examples](Script-Examples) - See real-world script implementations
-- [Workflow Recipes](Workflow-Recipes) - Complete workflow examples using DotRun
+- [Workflow Recipes](Workflow-Recipes-Overview) - Complete workflow examples using DotRun
 
 ---
 

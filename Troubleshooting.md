@@ -29,10 +29,10 @@
    ```bash
    # Verify bash version
    bash --version # Need 4.0+
-   
+
    # Check Git
    git --version # Need 2.0+
-   
+
    # Check curl
    curl --version
    ```
@@ -42,12 +42,12 @@
    ```bash
    # Create directories
    mkdir -p ~/.local/bin ~/.config/dotrun/{bin,docs,templates}
-   
+
    # Download dr
    curl -o ~/.local/bin/dr \
      https://raw.githubusercontent.com/jvPalma/dotrun/master/dr
    chmod +x ~/.local/bin/dr
-   
+
    # Initialize Git
    cd ~/.config/dotrun && git init
    ```
@@ -70,7 +70,7 @@
    ```bash
    # Add to ~/.bashrc, ~/.zshrc, or ~/.config/fish/config.fish
    export PATH="$HOME/.local/bin:$PATH"
-   
+
    # Reload shell
    source ~/.bashrc # or ~/.zshrc
    ```
@@ -80,7 +80,7 @@
    ```bash
    # Check if dr exists
    ls -la ~/.local/bin/dr
-   
+
    # Test direct execution
    ~/.local/bin/dr --version
    ```
@@ -101,7 +101,7 @@
    ```bash
    # Check if completion file exists
    ls ~/.config/dotrun/completions/drun-completion.bash
-   
+
    # Source in ~/.bashrc
    echo 'source ~/.config/dotrun/completions/drun-completion.bash' >>~/.bashrc
    source ~/.bashrc
@@ -135,7 +135,7 @@
 
    ```bash
    chmod +x ~/.config/dotrun/bin/scriptname
-   
+
    # Fix all scripts
    find ~/.config/dotrun/bin -type f -exec chmod +x {} \;
    ```
@@ -158,7 +158,7 @@
    ```bash
    # List all scripts
    dr -l
-   
+
    # Check specific script
    ls -la ~/.config/dotrun/bin/scriptname
    ```
@@ -168,7 +168,7 @@
    ```bash
    # If script is in category
    dr category/scriptname
-   
+
    # List category scripts
    dr -l category/
    ```
@@ -191,7 +191,7 @@
    ```bash
    # Run with bash debug
    bash -x ~/.config/dotrun/bin/scriptname
-   
+
    # Or set in script
    set -x # Enable debug
    set -e # Exit on error
@@ -225,7 +225,7 @@
    # Install bash-completion package
    # macOS
    brew install bash-completion
-   
+
    # Ubuntu/Debian
    sudo apt install bash-completion
    ```
@@ -290,10 +290,10 @@ git commit -m "Initial commit"
    ```bash
    # See conflicts
    git status
-   
+
    # Edit conflicted files
-   dr edit conflicted-script
-   
+   dr set conflicted-script
+
    # Mark resolved
    git add bin/conflicted-script
    git commit
@@ -304,7 +304,7 @@ git commit -m "Initial commit"
    ```bash
    # Use branches
    git checkout -b personal
-   
+
    # Keep team scripts separate
    git checkout team-scripts -- bin/team/
    ```
@@ -322,7 +322,7 @@ git commit -m "Initial commit"
    ```bash
    # List specific category
    dr -l git/
-   
+
    # Limit depth
    export DR_MAX_DEPTH=2
    ```
@@ -332,7 +332,7 @@ git commit -m "Initial commit"
    ```bash
    # Remove non-scripts
    find ~/.config/dotrun/bin -type f ! -executable -delete
-   
+
    # Remove empty directories
    find ~/.config/dotrun/bin -type d -empty -delete
    ```
@@ -369,7 +369,7 @@ git commit -m "Initial commit"
    ```bash
    # In script
    source "$DR_HOME/env"
-   
+
    # Or
    [[ -f "$DR_HOME/env" ]] && source "$DR_HOME/env"
    ```
@@ -397,7 +397,7 @@ git commit -m "Initial commit"
    ```bash
    # Validate YAML
    yamllint ~/.config/dotrun/config.yml
-   
+
    # Validate JSON
    jq . ~/.config/dotrun/config.json
    ```

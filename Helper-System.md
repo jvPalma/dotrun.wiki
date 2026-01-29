@@ -18,7 +18,7 @@
 
 ## Introduction
 
-The **loadHelpers system** is DotRun's flexible, pattern-based helper loading mechanism introduced in v3.0.0. It enables collection scripts to load shared helper modules without relying on hardcoded paths, solving the critical problem of dynamic namespace prefixes in imported collections.
+The **loadHelpers system** is DotRun's flexible, pattern-based helper loading mechanism introduced in v3.0.0 and enhanced in v3.1.0. It enables collection scripts to load shared helper modules without relying on hardcoded paths, solving the critical problem of dynamic namespace prefixes in imported collections.
 
 ### What is the loadHelpers System?
 

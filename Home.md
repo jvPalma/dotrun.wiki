@@ -1,180 +1,143 @@
-# Welcome to DotRun v3.0.0
+# Welcome to DotRun v3.1.0
 
-**DotRun** is a unified script management system that transforms scattered shell scripts into a searchable, shareable toolkit.
+**DotRun** transforms scattered scripts, complex commands, and tribal knowledge into a unified, searchable toolkit that works across all your projects.
 
-📖 **[View README](../README.md)** | 💬 **[FAQ](FAQ.md)** | 🐛 **[Troubleshooting](Troubleshooting.md)** | 🚀 **[Quick Start](Quick-Start-Tutorial.md)**
-
----
-
-## 🚀 Getting Started
-
-New to DotRun? Start here:
-
-- **[Installation Guide](Installation-Guide.md)** - One-command setup for Bash, Zsh, and Fish shells
-- **[Quick Start Tutorial](Quick-Start-Tutorial.md)** - Your first 5 minutes with DotRun
-- **[Migration from v2.x](Migration-v3.0.md)** - ⚡ Upgrade guide for v2.x users (breaking changes explained)
-- **[User Guide](User-Guide.md)** - Complete workflow and core commands reference
+**Stop hunting for commands. Start running them.**
 
 ---
 
-## 📚 Core Features
+## Quick Links
 
-Master the essentials:
+| New User?                                    | Need Help?                         | Want to Contribute?                                                                 |
+| -------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
+| [Installation Guide](Installation-Guide)     | [FAQ](FAQ)                         | [Contributing](https://github.com/jvPalma/dotrun/blob/master/CONTRIBUTING.md)       |
+| [Quick Start Tutorial](Quick-Start-Tutorial) | [Troubleshooting](Troubleshooting) | [Report a Bug](https://github.com/jvPalma/dotrun/issues/new?template=bug_report.md) |
+
+---
+
+## Getting Started
+
+New to DotRun? Follow this path:
+
+1. **[Installation Guide](Installation-Guide)** - One-command setup for Bash, Zsh, and Fish
+2. **[Quick Start Tutorial](Quick-Start-Tutorial)** - Your first 5 minutes with DotRun
+3. **[User Guide](User-Guide)** - Complete workflow and core commands
+
+---
+
+## Core Features
 
 ### Scripts
 
-- **[Script Management](Script-Management.md)** - Creating, organizing, and discovering scripts
-- **[Script Development](Script-Development.md)** - Best practices for writing robust scripts
-- **[Script Examples](Script-Examples.md)** - Real-world patterns and ready-to-use templates
-- **[Documentation System](Documentation-System.md)** - Self-documenting scripts with DOC markers
+Create, organize, and run scripts from anywhere with `dr scriptname`.
 
-### Aliases & Configuration (v3.0.0)
+- **[Script Management](Script-Management)** - Creating, organizing, and discovering scripts
+- **[Documentation System](Documentation-System)** - Self-documenting scripts with `### DOC` markers
 
-- **[Alias Management](Alias-Management.md)** - 🆕 File-based workflow with NN-category naming and load order control
-- **[Configuration Management](Configuration-Management.md)** - 🆕 File-based configs for portable environment settings
+### Aliases & Configuration
+
+File-based management for shell aliases and environment variables.
+
+- **[Alias Management](Alias-Management)** - Group related aliases in organized files with load order control
+- **[Configuration Management](Configuration-Management)** - Portable environment settings
 
 ### Collections
 
-- **[Collection Management Advanced](Collection-Management-Advanced.md)** - 🆕 SHA256 tracking, conflict resolution, and collection authoring
-- **[Team Collaboration](Team-Collaboration.md)** - Sharing collections with your team
+Share script libraries with your team while maintaining control over updates.
 
----
-
-## 🔧 Advanced Topics
-
-For power users and developers:
-
-- **[Helper System](Helper-System.md)** - 🆕 loadHelpers with 5-level specificity matching for modular scripts
-- **[Developer Experience](Developer-Experience.md)** - 🆕 Zsh completion UX, editor integration, and productivity features
-- **[Architecture Overview](Architecture-Overview.md)** - How DotRun works internally
-- **[API Reference](API-Reference.md)** - Complete command reference and programmatic interfaces
-- **[Advanced Script Patterns](Advanced-Script-Patterns.md)** - Complex patterns for advanced use cases
-- **[Performance Optimization](Performance-Optimization.md)** - Tips for optimizing script performance
-- **[Security Patterns](Security-Patterns.md)** - Security best practices for scripts
-
----
-
-## 👥 Team Collaboration
-
-Share workflows and collections with your team:
-
-### Best Practices & Workflows
-
-- **[Team Collaboration Best Practices](Team-Collaboration-Best-Practices.md)** - Standards, naming conventions, and review processes
-- **[Team Workflows](Team-Workflows.md)** - Proven patterns for collaboration and maintenance
-- **[CI/CD Integration](CI-CD-Integration.md)** - Integrate DotRun into your deployment pipelines
-
-### Team Workflow Examples
-
-Browse 8 real-world workflow templates in the **[workflows/](workflows/)** directory:
-
-- **[DevOps Pipeline](workflows/DevOps-Pipeline.md)** - CI/CD automation and infrastructure management
-- **[DevOps Team Workflow](workflows/DevOps-Team-Workflow.md)** - Complete DevOps team setup
-- **[Data Science Team](workflows/Data-Science-Team.md)** - ML pipeline and data workflows
-- **[Full Stack Development](workflows/Full-Stack-Development.md)** - Frontend, backend, and database scripts
-- **[QA Automation](workflows/QA-Automation.md)** - Testing and quality assurance workflows
-- **[Startup Development](workflows/Startup-Development.md)** - Rapid prototyping and deployment
-- **[Team Onboarding](workflows/Team-Onboarding-Workflow.md)** - New team member setup automation
-- **[Personal Development](workflows/Personal-Development-Workflow.md)** - Individual developer productivity
-
----
-
-## 📖 Reference & Support
-
-Quick answers and troubleshooting:
-
-- **[FAQ](FAQ.md)** - 🆕 78 Q&A covering installation, v3.0.0 features, collections, and common issues
-- **[Troubleshooting](Troubleshooting.md)** - Diagnostic steps and solutions for common problems
-- **[Quick Reference](Quick-Reference.md)** - Command cheat sheet for quick lookups
-- **[Best Practices](Best-Practices.md)** - General guidelines and recommendations
-- **[CHANGELOG](../CHANGELOG.md)** - Version history and release notes
-
----
-
-## 🆕 What's New in v3.0.0
-
-Major features and breaking changes:
-
-### File-Based Workflows
-
-- **Alias Management** - Multiple `.aliases` files with NN-category naming for load order control
-- **Configuration Management** - Multiple `.config` files replacing single-variable commands
-- **Namespace Commands** - `-s`/`scripts`, `-a`/`aliases`, `-c`/`config`, `-col`/`collections` for organized management
+- **[Collection Management](Collection-Management-Advanced)** - SHA256 tracking, conflict resolution, and collection authoring
+- **[Team Collaboration](Team-Collaboration-Best-Practices)** - Standards, naming conventions, and workflows
 
 ### Helper System
 
-- **loadHelpers** - Pattern-based helper loading with 5 specificity levels
-- **Collection Scope** - Load all helpers from a collection with `@collection-name`
-- **Security Features** - Path traversal prevention, circular dependency detection, de-duplication
+Modular code reuse with the `loadHelpers` system.
 
-### Collections Enhancement
-
-- **SHA256 Tracking** - Detect local modifications to imported files
-- **Conflict Resolution** - Interactive update workflow for modified files
-- **Version Management** - Git tag synchronization with semantic versioning
-
-### Developer Experience
-
-- **Zsh Completion UX** - Color-coded hierarchical navigation with folder support
-- **Namespace Organization** - Cleaner tab completion with management commands namespaced
-- **Dual Interface** - Both flag (`-s`) and subcommand (`scripts`) styles supported
-
-### Documentation
-
-- **Migration Guide** - Complete v2.x → v3.0 upgrade path with mapping tables
-- **Expanded FAQ** - 52 new Q&A entries covering v3.0.0 features
-- **Helper System Docs** - Comprehensive loadHelpers documentation
-
-👉 **[Read the Migration Guide](Migration-v3.0.md)** for detailed upgrade instructions and breaking changes.
+- **[Helper System](Helper-System)** - Pattern-based helper loading with 5-level specificity matching
 
 ---
 
-## 🎯 Quick Paths by Role
+## Quick Reference
+
+| Action           | Scripts           | Aliases              | Configs              | Collections           |
+| ---------------- | ----------------- | -------------------- | -------------------- | --------------------- |
+| **Create/Edit**  | `dr set name`     | `dr -a name`         | `dr -c name`         | `dr -col add <url>`   |
+| **List (short)** | `dr -l`           | `dr -a list`         | `dr -c list`         | `dr -col list`        |
+| **List (long)**  | `dr -L`           | —                    | —                    | —                     |
+| **Run**          | `dr name`         | _(auto-loaded)_      | _(auto-loaded)_      | _(scripts available)_ |
+| **Help**         | `dr help name`    | `dr -a help name`    | `dr -c help name`    | —                     |
+| **Move**         | `dr move old new` | `dr -a move old new` | `dr -c move old new` | —                     |
+| **Remove**       | `dr rm name`      | `dr -a rm name`      | `dr -c rm name`      | `dr -col remove name` |
+
+---
+
+## What's New in v3.1.0
+
+### ZSH Completion System Overhaul
+
+- **Multi-color display** - Folders (yellow), scripts (cyan), commands (green), aliases (purple), configs (red)
+- **Recursive search** - `dr pattern<TAB>` finds ALL matching scripts across nested folders
+- **Full-path matching** - Search matches against entire paths, not just filenames
+- **Lazy-loading** - Improved startup performance with on-demand loading
+
+### Bash 3.x Compatibility
+
+- **loadHelpers** now works on older macOS systems with Bash 3.2
+
+### Performance
+
+- **Debug logging removed** - No disk I/O during tab completion
+- **Menu completion enforcement** - Consistent behavior across all completions
+
+> **Upgrading from v3.0.0?** The upgrade is seamless - just reinstall or pull the latest version.
+
+---
+
+## Learning Paths
 
 ### For Individual Developers
 
-1. [Installation](Installation-Guide.md) → [Quick Start](Quick-Start-Tutorial.md) → [User Guide](User-Guide.md)
-2. [Create Scripts](Script-Management.md) → [Best Practices](Script-Development.md) → [Examples](Script-Examples.md)
-3. Browse [Advanced Patterns](Advanced-Script-Patterns.md) → Customize with [Helper System](Helper-System.md)
+1. [Installation](Installation-Guide) → [Quick Start](Quick-Start-Tutorial) → [User Guide](User-Guide)
+2. [Script Management](Script-Management) → [Documentation System](Documentation-System)
+3. [Helper System](Helper-System) for advanced modularity
 
 ### For Team Leads
 
-1. [Team Setup](Team-Collaboration-Best-Practices.md) → [Collections](Collection-Management-Advanced.md)
-2. [Standards](Team-Workflows.md) → [CI/CD Integration](CI-CD-Integration.md)
-3. Choose [Workflow Template](workflows/) → [Onboard Team](workflows/Team-Onboarding-Workflow.md)
+1. [Team Collaboration Best Practices](Team-Collaboration-Best-Practices)
+2. [Collection Management](Collection-Management-Advanced) → [CI/CD Integration](CI-CD-Integration)
+3. Browse [Workflow Examples](Workflow-Recipes-Overview)
 
 ### For DevOps Engineers
 
-1. [Configuration](Configuration-Management.md) → [CI/CD](CI-CD-Integration.md) → [Security](Security-Patterns.md)
-2. [DevOps Pipeline](workflows/DevOps-Pipeline.md) → [Performance](Performance-Optimization.md)
-3. [Helper System](Helper-System.md) → [Advanced Patterns](Advanced-Script-Patterns.md)
+1. [Configuration Management](Configuration-Management) → [Security Patterns](Security-Patterns)
+2. [DevOps Pipeline Workflow](workflows/DevOps-Pipeline)
+3. [Performance Optimization](Performance-Optimization)
 
 ---
 
-## 📋 Additional Resources
+## Reference & Support
 
-### Integration Guides
-
-- **[Dotfile Manager Integration](Dotfile-Manager-Integration.md)** - Use DotRun with existing dotfile managers
-- **[Workflow Recipes](Workflow-Recipes.md)** - Common automation patterns and recipes
-- **[Workflow Recipes Overview](Workflow-Recipes-Overview.md)** - Index of all available recipes
-
-### Development Guides
-
-- **[Script Development Best Practices](Script-Development-Best-Practices.md)** - Comprehensive development guidelines
-- **[Script Development Guide](Script-Development-Guide.md)** - Step-by-step development workflow
-- **[Advanced Usage](Advanced-Usage.md)** - Power user features and techniques
-- **[Migration Guide](Migration-Guide.md)** - General migration patterns and strategies
+- **[Quick Reference](Quick-Reference)** - Command cheat sheet
+- **[API Reference](API-Reference)** - Complete command syntax
+- **[FAQ](FAQ)** - Common questions and answers
+- **[Troubleshooting](Troubleshooting)** - Solutions for common issues
+- **[CHANGELOG](https://github.com/jvPalma/dotrun/blob/master/CHANGELOG.md)** - Version history
 
 ---
 
-## 🔍 Navigation Tips
+## Workflow Examples
 
-- Each page has breadcrumbs and "Next Steps" sections
-- Use the search function to find specific topics
-- Cross-references link to related documentation
-- The [API Reference](API-Reference.md) provides complete command syntax
+Real-world workflow templates in the [workflows/](workflows/) directory:
+
+| Workflow                                                        | Description                             |
+| --------------------------------------------------------------- | --------------------------------------- |
+| [DevOps Pipeline](workflows/DevOps-Pipeline)                    | CI/CD automation and infrastructure     |
+| [Full Stack Development](workflows/Full-Stack-Development)      | Frontend, backend, and database scripts |
+| [Data Science Team](workflows/Data-Science-Team)                | ML pipeline and data workflows          |
+| [QA Automation](workflows/QA-Automation)                        | Testing and quality assurance           |
+| [Startup Development](workflows/Startup-Development)            | Rapid prototyping and deployment        |
+| [Team Onboarding](workflows/Team-Onboarding-Workflow)           | New member setup automation             |
+| [Personal Development](workflows/Personal-Development-Workflow) | Individual productivity                 |
 
 ---
 
-**Need help?** Check the [FAQ](FAQ.md) or [Troubleshooting Guide](Troubleshooting.md), or [open an issue](https://github.com/jvPalma/dotrun/issues) on GitHub.
+**Need help?** Check the [FAQ](FAQ) or [Troubleshooting](Troubleshooting), or [open an issue](https://github.com/jvPalma/dotrun/issues) on GitHub.
