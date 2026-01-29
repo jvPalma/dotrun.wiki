@@ -292,7 +292,7 @@ git commit -m "Initial commit"
    git status
    
    # Edit conflicted files
-   dr edit conflicted-script
+   dr set conflicted-script
    
    # Mark resolved
    git add bin/conflicted-script

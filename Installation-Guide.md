@@ -12,6 +12,7 @@
 - [Shell Configuration](#shell-configuration)
 - [Verification](#verification)
 - [Customization](#customization)
+- [AI Agent Skill](#ai-agent-skill)
 - [Troubleshooting](#troubleshooting)
 - [Next Steps](#next-steps)
 
@@ -153,6 +154,21 @@ export EDITOR=vim
 # Disable automatic linting
 export DR_NO_LINT=1
 ```
+
+## AI Agent Skill
+
+Enhance your AI coding assistant with DotRun knowledge. The skill teaches AI agents how to create, manage, and migrate scripts following DotRun best practices.
+
+### Claude Code
+
+```bash
+# Install via npx (recommended)
+npx skills add jvPalma/dotrun
+```
+
+### Other AI Tools
+
+For GitHub Copilot, Cursor, Gemini, and other AI tools, see the [skill installation guide](https://github.com/jvPalma/dotrun/tree/master/skills/dr-cli#installation).
 
 ## Troubleshooting
 

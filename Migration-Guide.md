@@ -144,7 +144,7 @@ main() {
   echo
   echo "📝 Next steps:"
   echo "1. Review imported scripts: dr -L"
-  echo "2. Add proper documentation: dr edit:docs script-name"
+  echo "2. Edit and document scripts: dr set script-name"
   echo "3. Test scripts: dr script-name"
   echo "4. Organize into better categories: dr move old-name new-name"
 }
@@ -173,9 +173,9 @@ dr move imported/deploy-prod deployment/production
 dr move imported/backup-db maintenance/database-backup
 dr move imported/git-cleanup git/branch-cleanup
 
-# Add proper documentation
-dr edit:docs deployment/production
-dr edit:docs maintenance/database-backup
+# Edit and add proper documentation
+dr set deployment/production
+dr set maintenance/database-backup
 ```
 
 ## From Make-based Workflows
@@ -712,7 +712,7 @@ main "$@"
 
 - **General guidance**: [Quick Start Tutorial](Quick-Start-Tutorial)
 - **Best practices**: [Script Development Best Practices](Script-Development-Best-Practices)
-- **Team workflows**: [Team Collaboration](Team-Collaboration)
+- **Team workflows**: [Team Collaboration](Team-Collaboration-Best-Practices)
 - **Troubleshooting**: [FAQ](FAQ) and [Troubleshooting](Troubleshooting)
 
 ---

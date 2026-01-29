@@ -66,7 +66,7 @@ dr --<TAB>               # List all options
 
 ### Zsh Completion
 
-This section documents the DotRun v3.0.0 Zsh completion experience. It's designed to make script discovery and management fast and predictable through a two-tier, namespace-based model with intuitive color cues and consistent navigation.
+This section documents the DotRun v3.1.0 Zsh completion experience. It's designed to make script discovery and management fast and predictable through a two-tier, namespace-based model with intuitive color cues and consistent navigation.
 
 #### Overview: Two-tier namespace-based system
 
@@ -150,7 +150,7 @@ Tier 2 groups management operations by type. You can enter Tier 2 with either fl
 
 - Collections: `dr -col <TAB>` or `dr collections <TAB>`
   - add, list, list:details, sync, update
-  - Uses default completion color in v3.0.0 (no dedicated color)
+  - Uses default completion color in v3.1.0 (no dedicated color)
 
 Examples (visual):
 
@@ -222,7 +222,7 @@ dr collections remove legacy-set
 
 #### Color scheme
 
-DotRun v3.0.0 completion uses the following colors consistently:
+DotRun v3.1.0 completion uses the following colors consistently:
 
 - Green (fg=32): Special + Script management
 - Yellow (fg=33): Folders with trailing slash "/"
@@ -369,7 +369,7 @@ Note:
 - Bash
   - Pros: Ubiquitous; basic completion support.
   - Cons: Less expressive UI (no menu-select by default), weaker hint/description formatting, limited colorization vs Zsh.
-  - Recommendation: Works, but Zsh provides a better, more discoverable UX for DotRun v3.0.0.
+  - Recommendation: Works, but Zsh provides a better, more discoverable UX for DotRun v3.1.0.
 
 - Fish
   - Pros: Very user-friendly suggestions and inline hints.
@@ -418,7 +418,7 @@ Note:
 - Tier 2 commands not showing
   - Verify version:
     ```bash
-    dr --version # should be 3.0.0+
+    dr --version # should be 3.1.0+
     ```
   - Try a fresh compinit to clear stale caches:
     ```bash
@@ -605,9 +605,8 @@ DotRun automatically runs ShellCheck:
 
 ```bash
 # Automatic linting on:
-dr set newscript       # After creation
-dr edit existingscript # After editing
-dr lint                # Manual lint all scripts
+dr set newscript # After creation/editing
+dr lint          # Manual lint all scripts
 ```
 
 Configure linting:

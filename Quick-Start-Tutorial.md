@@ -1,8 +1,8 @@
 # Quick Start Tutorial
 
-**Skill Level: Beginner** • **Time: 10 minutes**
+**Skill Level: Beginner** • **Time: 5 minutes**
 
-Get up and running with DotRun in under 10 minutes. This tutorial will walk you through installation, creating your first script, and setting up team collaboration.
+Get up and running with DotRun in about 5 minutes. This tutorial walks you through installation, creating your first script, and understanding the core workflow.
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ Get up and running with DotRun in under 10 minutes. This tutorial will walk you 
 - **Required**: Git (for version control)
 - **Recommended**: A text editor you're comfortable with
 
-## Step 1: Installation (2 minutes)
+## Step 1: Installation (1 minute)
 
 ### One-Command Install
 
@@ -42,7 +42,7 @@ dr --help
 **Expected output:**
 
 ```
-DotRun v3.0.0
+DotRun v3.1.0
 Available scripts:
   ai/gpt
   git/branchCleanup
@@ -61,12 +61,12 @@ export EDITOR="nano" # Nano
 echo 'export EDITOR="code"' >>~/.bashrc
 ```
 
-## Step 2: Your First Script (3 minutes)
+## Step 2: Your First Script (2 minutes)
 
 ### Create a Simple Script
 
 ```bash
-# Create your first script
+# Create your first script (opens in your editor)
 dr set hello
 ```
 
@@ -108,17 +108,17 @@ dr hello "Developer"
 🎉 Your first DotRun script is working!
 ```
 
-### View Your Script's Documentation
+### View and Edit Documentation
 
 ```bash
 # Show inline documentation
 dr help hello
 
-# Edit full documentation
-dr edit:docs hello
+# Edit the script again (works for both create and modify)
+dr set hello
 ```
 
-## Step 3: Organize Your Scripts (2 minutes)
+## Step 3: Organize Your Scripts (1 minute)
 
 ### Create Organized Scripts
 
@@ -135,7 +135,7 @@ Let's make the git script actually useful:
 
 ```bash
 # Edit the git status script
-dr edit git/quick-status
+dr set git/quick-status
 ```
 
 Add this content:
@@ -190,7 +190,7 @@ dr -l
 dr -L
 ```
 
-## Step 4: Team Collaboration (3 minutes)
+## Step 4: Team Collaboration (1 minute)
 
 ### Import a Team Collection
 
@@ -233,7 +233,7 @@ Team members can now import your collection:
 dr import git@github.com:yourteam/scripts.git team-tools
 ```
 
-## Step 5: Advanced Features (Optional)
+## Advanced Features (Optional)
 
 ### Move and Rename Scripts
 
@@ -271,21 +271,19 @@ Test completion:
 ```bash
 dr <TAB><TAB>          # Shows available scripts
 dr git/<TAB><TAB>      # Shows git category scripts
-dr edit <TAB><TAB>     # Shows scripts to edit
+dr set <TAB><TAB>      # Shows scripts to edit
 ```
 
-### Documentation Workflow
+### Install AI Agent Skill (Bonus)
+
+If you use Claude Code or other AI coding assistants, install the DotRun skill for smarter script creation:
 
 ```bash
-# View script help
-dr help utils/greeting
-
-# Edit comprehensive documentation
-dr edit:docs utils/greeting
-
-# View formatted documentation (if glow is installed)
-dr docs utils/greeting
+# For Claude Code
+npx skills add jvPalma/dotrun
 ```
+
+This teaches AI agents to create properly structured scripts, use helpers, and follow DotRun conventions.
 
 ## Next Steps
 
@@ -373,18 +371,17 @@ source ~/.config/dotrun/dr_completion.bash
 
 In this tutorial, you've:
 
-✅ **Installed DotRun** with shell completion  
-✅ **Created your first script** with documentation  
-✅ **Organized scripts** into logical categories  
-✅ **Set up team collaboration** with collections  
+✅ **Installed DotRun** with shell completion
+✅ **Created your first script** with documentation
+✅ **Organized scripts** into logical categories
+✅ **Set up team collaboration** with collections
 ✅ **Learned advanced features** like move/rename
 
 **You now have:**
 
-- A working DotRun installation
+- A working DotRun v3.1.0 installation
 - Personal scripts organized in categories
 - Understanding of team collaboration workflow
-- Knowledge of documentation system
 - Foundation for building complex automation
 
 ## What's Next?
@@ -392,11 +389,11 @@ In this tutorial, you've:
 - **[Script Development Best Practices](Script-Development-Best-Practices)** - Learn professional scripting patterns
 - **[Team Collaboration Best Practices](Team-Collaboration-Best-Practices)** - Deep dive into team workflows
 - **[Advanced Script Patterns](Advanced-Script-Patterns)** - Complex automation techniques
-- **[Workflow Recipes](Workflow-Recipes)** - See real-world examples
+- **[Workflow Recipes](Workflow-Recipes-Overview)** - See real-world examples
 - **[API Reference](API-Reference)** - Complete command documentation
 
 **Happy scripting!** 🚀
 
 ---
 
-_This tutorial should take about 10 minutes to complete. If you run into issues, check the [Troubleshooting Guide](Troubleshooting) or [create an issue](https://github.com/jvPalma/dotrun/issues)._
+_This tutorial should take about 5 minutes to complete. If you run into issues, check the [Troubleshooting Guide](Troubleshooting) or [create an issue](https://github.com/jvPalma/dotrun/issues)._

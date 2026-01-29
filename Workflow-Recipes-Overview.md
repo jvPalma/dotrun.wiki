@@ -275,7 +275,7 @@ Need a workflow not listed here?
 ### Additional Resources
 
 - **[Script Development Guide](Script-Development-Guide)**: Learn to create custom scripts
-- **[Team Collaboration](Team-Collaboration)**: Advanced collection management
+- **[Team Collaboration](Team-Collaboration-Best-Practices)**: Advanced collection management
 - **[Best Practices](Best-Practices)**: Recommended patterns and conventions
 - **[API Reference](API-Reference)**: Complete command documentation
 

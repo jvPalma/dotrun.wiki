@@ -25,7 +25,7 @@ Display DotRun version information.
 
 ```bash
 dr --version
-# Output: DotRun v3.0.0
+# Output: DotRun v3.1.0
 ```
 
 ### `--list`, `-l`
@@ -33,11 +33,8 @@ dr --version
 List available scripts (short format).
 
 ```bash
-dr -l
-# Output:
-# git/branch-cleanup
-# docker/cleanup
-# utils/backup
+dr -l        # List all scripts
+dr -l folder # List scripts in specific folder
 ```
 
 ### `--list-detailed`, `-L`
@@ -45,88 +42,76 @@ dr -l
 List available scripts with descriptions.
 
 ```bash
-dr -L
-# Output:
-# git/branch-cleanup    - Clean up merged git branches
-# docker/cleanup        - Remove unused Docker containers and images
-# utils/backup          - Backup important files
+dr -L        # List all scripts with descriptions
+dr -L folder # List scripts in folder with descriptions
 ```
 
 ## Script Management Commands
 
+### Running Scripts (Default Action)
+
+Execute a script. This is the default action when no command is specified.
+
+**Syntax:**
+
+```bash
+dr <script-name>
+dr <folder>/<script-name>
+dr -s <script-name>
+```
+
+**Examples:**
+
+```bash
+# Run personal script
+dr hello
+dr git/branch-cleanup
+
+# Run with arguments
+dr utils/backup ~/Documents /backup/location
+
+# Run with environment variables
+ENV_VAR=value dr script-name
+```
+
 ### `set <script-name>`
 
-Create a new script with documentation template.
+Create or edit a script. Creates a new script if it doesn't exist, or opens an existing one for editing.
 
 **Syntax:**
 
 ```bash
 dr set <script-name>
-dr set <category>/<script-name>
+dr set <folder>/<script-name>
+dr -s set <script-name>
 ```
 
 **Examples:**
 
 ```bash
-dr set hello           # Creates hello.sh
-dr set git/branch-tool # Creates git/branch-tool.sh
-dr set deploy/staging  # Creates deploy/staging.sh
+dr set hello           # Creates/edits hello.sh
+dr set git/branch-tool # Creates/edits git/branch-tool.sh
+dr set deploy/staging  # Creates/edits deploy/staging.sh
 ```
 
 **What it does:**
 
-- Creates executable script file in appropriate directory
-- Generates documentation template
-- Creates corresponding markdown documentation
+- Creates executable script file in appropriate directory (if new)
+- Generates documentation template (if new)
 - Opens script in your `$EDITOR`
-
-### `edit <script-name>`
-
-Edit an existing script.
-
-**Syntax:**
-
-```bash
-dr edit <script-name>
-```
-
-**Examples:**
-
-```bash
-dr edit hello
-dr edit git/branch-tool
-dr edit deploy/staging
-```
-
-### `edit:docs <script-name>`
-
-Edit the markdown documentation for a script.
-
-**Syntax:**
-
-```bash
-dr edit:docs <script-name>
-```
-
-**Examples:**
-
-```bash
-dr edit:docs hello
-dr edit:docs git/branch-tool
-```
 
 ### `move <source> <destination>`
 
 Move or rename a script with all documentation.
 
-**Aliases:** `rename`, `mv`
+**Aliases:** `rename`
 
 **Syntax:**
 
 ```bash
 dr move <source-script> <destination-script>
 dr rename <source-script> <destination-script>
-dr mv <source-script> <destination-script>
+dr -s move <source-script> <destination-script>
 ```
 
 **Examples:**
@@ -135,13 +120,13 @@ dr mv <source-script> <destination-script>
 # Simple rename
 dr move oldname newname
 
-# Move to category
+# Move to folder
 dr move script git/script
 
 # Rename and move
 dr move old-script utils/new-script
 
-# Reorganize categories
+# Reorganize folders
 dr move git/old-tool docker/new-tool
 ```
 
@@ -150,24 +135,26 @@ dr move git/old-tool docker/new-tool
 - Moves script file to new location
 - Updates documentation path
 - Preserves file permissions
-- Updates internal references
 - Creates directories as needed
 
-### `remove <script-name>`, `rm <script-name>`
+### `rm <script-name>`
 
 Remove a script and its documentation.
+
+**Aliases:** `remove`
 
 **Syntax:**
 
 ```bash
-dr remove <script-name>
 dr rm <script-name>
+dr remove <script-name>
+dr -s rm <script-name>
 ```
 
 **Examples:**
 
 ```bash
-dr remove old-script
+dr rm old-script
 dr rm git/unused-tool
 ```
 
@@ -177,8 +164,6 @@ dr rm git/unused-tool
 - Removes both script and documentation
 - Cannot be undone (unless using git)
 
-## Documentation Commands
-
 ### `help <script-name>`
 
 Display inline script documentation (from `### DOC` sections).
@@ -187,6 +172,7 @@ Display inline script documentation (from `### DOC` sections).
 
 ```bash
 dr help <script-name>
+dr -s help <script-name>
 ```
 
 **Examples:**
@@ -196,175 +182,381 @@ dr help git/branch-cleanup
 # Shows usage, options, and examples from script comments
 ```
 
-### `docs <script-name>`
+### `list` (Short Format)
 
-Display full markdown documentation (if `glow` is installed).
+List available scripts in tree view.
 
 **Syntax:**
 
 ```bash
-dr docs <script-name>
+dr -l [folder]
+dr -s -l [folder]
 ```
 
 **Examples:**
 
 ```bash
-dr docs git/branch-cleanup
-# Opens formatted markdown documentation
+dr -l     # List all scripts
+dr -l git # List scripts in git folder
 ```
 
-**Fallback:**
-If `glow` is not installed, falls back to `cat` or `less`.
+**Output:**
 
-## Collection Management
+```
+git/
+├── branch-cleanup
+└── commit-helper
+docker/
+└── cleanup
+```
 
-### `import <repository-url> <collection-name>`
+### `list` (Long Format)
 
-Import a script collection from a Git repository.
+List available scripts with descriptions in tree view.
 
 **Syntax:**
 
 ```bash
-dr import <git-url> <collection-name>
-dr import <local-path> <collection-name>
+dr -L [folder]
+dr -s -L [folder]
 ```
 
 **Examples:**
 
 ```bash
-# Import from GitHub
-dr import https://github.com/team/scripts.git team-tools
+dr -L     # List all scripts with descriptions
+dr -L git # List git folder scripts with descriptions
+```
 
-# Import from SSH
-dr import git@github.com:team/scripts.git team-tools
+**Output:**
 
-# Import from local directory
-dr import /path/to/scripts local-tools
+```
+git/
+├── branch-cleanup    - Clean up merged git branches
+└── commit-helper     - Interactive commit assistant
+docker/
+└── cleanup          - Remove unused Docker containers
+```
+
+## Alias Management Commands
+
+Aliases provide a way to store and manage shell aliases in DotRun. The default action is **ADD/EDIT** when no command is specified.
+
+### Create/Edit Alias (Default Action)
+
+Create or edit an alias file.
+
+**Syntax:**
+
+```bash
+dr -a <filename>
+dr -a <folder>/<filename>
+dr --aliases <filename>
+```
+
+**Examples:**
+
+```bash
+dr -a git              # Create/edit git aliases
+dr -a docker/shortcuts # Create/edit docker/shortcuts aliases
+```
+
+### `list` Alias Files
+
+List available alias files.
+
+**Syntax:**
+
+```bash
+dr -a list
+```
+
+**Output:**
+
+```
+git
+docker/shortcuts
+utils/helpers
+```
+
+### `move` Alias File
+
+Move or rename an alias file.
+
+**Syntax:**
+
+```bash
+dr -a move <source> <destination>
+```
+
+**Examples:**
+
+```bash
+dr -a move old-aliases new-aliases
+dr -a move aliases git/aliases
+```
+
+### `rm` Alias File
+
+Remove an alias file.
+
+**Syntax:**
+
+```bash
+dr -a rm <filename>
+```
+
+**Examples:**
+
+```bash
+dr -a rm old-aliases
+dr -a rm docker/unused
+```
+
+### `help` Alias File
+
+Display help for an alias file.
+
+**Syntax:**
+
+```bash
+dr -a help <filename>
+```
+
+**Examples:**
+
+```bash
+dr -a help git
+```
+
+### `init` Alias Structure
+
+Initialize the aliases folder structure.
+
+**Syntax:**
+
+```bash
+dr -a init
 ```
 
 **What it does:**
 
-- Clones repository to `~/.config/dotrun/collections/<collection-name>`
-- Makes scripts available with `collection-name/script-name` syntax
-- Maintains separate git history
+- Creates the aliases directory structure
+- Sets up necessary configuration files
 
-### `export <source-path> <destination-path> [--git]`
+## Config Management Commands
 
-Export scripts to create a shareable collection.
+Configs allow you to manage configuration files in DotRun. The default action is **ADD/EDIT** when no command is specified.
+
+### Create/Edit Config (Default Action)
+
+Create or edit a config file.
 
 **Syntax:**
 
 ```bash
-dr export <source> <destination> [--git]
+dr -c <filename>
+dr -c <folder>/<filename>
+dr --config <filename>
 ```
 
 **Examples:**
 
 ```bash
-# Export personal scripts
-dr export ~/.config/dotrun/bin ./my-scripts
-
-# Export with git initialization
-dr export ~/.config/dotrun/bin ./my-scripts --git
-
-# Export specific category
-dr export ~/.config/dotrun/bin/git ./git-tools
+dr -c api             # Create/edit api config
+dr -c docker/settings # Create/edit docker/settings config
 ```
 
-**Options:**
+### `list` Config Files
 
-- `--git`: Initialize as git repository
-
-### `collections list`
-
-List all imported collections.
+List available config files.
 
 **Syntax:**
 
 ```bash
-dr collections list
-dr collections ls
+dr -c list
+```
+
+**Output:**
+
+```
+api
+docker/settings
+database/connection
+```
+
+### `move` Config File
+
+Move or rename a config file.
+
+**Syntax:**
+
+```bash
+dr -c move <source> <destination>
+```
+
+**Examples:**
+
+```bash
+dr -c move old-config new-config
+dr -c move config docker/config
+```
+
+### `rm` Config File
+
+Remove a config file.
+
+**Syntax:**
+
+```bash
+dr -c rm <filename>
+```
+
+**Examples:**
+
+```bash
+dr -c rm old-config
+dr -c rm docker/unused
+```
+
+### `help` Config File
+
+Display help for a config file.
+
+**Syntax:**
+
+```bash
+dr -c help <filename>
+```
+
+**Examples:**
+
+```bash
+dr -c help api
+```
+
+### `init` Config Structure
+
+Initialize the configs folder structure.
+
+**Syntax:**
+
+```bash
+dr -c init
+```
+
+**What it does:**
+
+- Creates the configs directory structure
+- Sets up necessary configuration files
+
+## Collection Management Commands
+
+Collections are Git repositories containing reusable scripts that can be imported and managed.
+
+### `add` Collection
+
+Install a collection from a Git repository.
+
+**Syntax:**
+
+```bash
+dr -col add <repository-url>
+```
+
+**Examples:**
+
+```bash
+# Install from GitHub
+dr -col add https://github.com/team/scripts.git
+
+# Install from SSH
+dr -col add git@github.com:team/scripts.git
+```
+
+**What it does:**
+
+- Clones repository to collections directory
+- Makes scripts available with `collection-name/script-name` syntax
+- Maintains separate git history
+
+### `list` Collections
+
+List all installed collections.
+
+**Syntax:**
+
+```bash
+dr -col list
 ```
 
 **Output:**
 
 ```
 Collection Name    Repository                              Last Updated
-team-tools        git@github.com:team/scripts.git        2024-01-15
-personal-extras   https://github.com/user/extras.git     2024-01-10
+team-tools        git@github.com:team/scripts.git        2026-01-15
+personal-extras   https://github.com/user/extras.git     2026-01-10
 ```
 
-### `collections update <collection-name>`
+### `sync` Collections
+
+Check for updates to collections.
+
+**Syntax:**
+
+```bash
+dr -col sync
+```
+
+**What it does:**
+
+- Checks all collections for available updates
+- Displays which collections have updates available
+- Does not automatically update (use `update` command)
+
+### `update` Collection
 
 Update a collection from its remote repository.
 
 **Syntax:**
 
 ```bash
-dr collections update <collection-name>
-dr collections update all
+dr -col update <collection-name>
+dr -col update all
 ```
 
 **Examples:**
 
 ```bash
 # Update specific collection
-dr collections update team-tools
+dr -col update team-tools
 
 # Update all collections
-dr collections update all
+dr -col update all
 ```
 
-### `collections remove <collection-name>`
+### `remove` Collection
 
-Remove an imported collection.
+Remove an installed collection.
 
 **Syntax:**
 
 ```bash
-dr collections remove <collection-name>
-dr collections rm <collection-name>
+dr -col remove <collection-name>
+dr -col rm <collection-name>
 ```
 
 **Examples:**
 
 ```bash
-dr collections remove old-collection
+dr -col remove old-collection
+dr -col rm team-tools
 ```
 
 **Safety:**
 
 - Prompts for confirmation
 - Completely removes collection directory
-
-## Script Execution
-
-### `<script-name> [arguments...]`
-
-Execute a script with optional arguments.
-
-**Syntax:**
-
-```bash
-dr <script-name >[args...]
-dr <collection >/ <script-name >[args...]
-```
-
-**Examples:**
-
-```bash
-# Run personal script
-dr git/branch-cleanup
-
-# Run collection script
-dr team-tools/deploy staging
-
-# Pass arguments
-dr utils/backup ~/Documents /backup/location
-
-# Run with environment variables
-ENV_VAR=value dr script-name
-```
 
 ## Environment Variables
 
@@ -662,7 +854,7 @@ dr -l
 
 ```bash
 # List collection details
-dr collections list --verbose
+dr -col list
 
 # Check collection structure
 ls -la ~/.config/dotrun/collections/collection-name/
@@ -673,17 +865,52 @@ find ~/.config/dotrun/collections -name "*.sh" -exec bash -n {} \;
 
 ---
 
-**Quick Reference Card:**
+## Quick Reference Card
+
+### Scripts
 
 | Command               | Description                    |
 | --------------------- | ------------------------------ |
-| `dr -l`               | List all scripts               |
-| `dr -L`               | List scripts with descriptions |
-| `dr set <name>`       | Create new script              |
-| `dr <name>`.          | Run script                     |
+| `dr <name>`           | Run script                     |
+| `dr set <name>`       | Create/edit script             |
+| `dr -l [folder]`      | List scripts (short)           |
+| `dr -L [folder]`      | List scripts with descriptions |
+| `dr help <name>`      | Show script help               |
 | `dr move <old> <new>` | Move/rename script             |
-| `dr docs <name>`      | Show full documentation        |
-| `dr -col add <url>`   | Import collection              |
-| `dr collections list` | List collections               |
+| `dr rm <name>`        | Remove script                  |
 
-For more examples and use cases, see the [Quick Start Tutorial](Quick-Start-Tutorial) and [Workflow Recipes](Workflow-Recipes).
+### Aliases
+
+| Command                  | Description            |
+| ------------------------ | ---------------------- |
+| `dr -a <name>`           | Create/edit alias file |
+| `dr -a list`             | List alias files       |
+| `dr -a move <old> <new>` | Move/rename alias file |
+| `dr -a rm <name>`        | Remove alias file      |
+| `dr -a help <name>`      | Show alias help        |
+| `dr -a init`             | Initialize aliases     |
+
+### Configs
+
+| Command                  | Description             |
+| ------------------------ | ----------------------- |
+| `dr -c <name>`           | Create/edit config file |
+| `dr -c list`             | List config files       |
+| `dr -c move <old> <new>` | Move/rename config file |
+| `dr -c rm <name>`        | Remove config file      |
+| `dr -c help <name>`      | Show config help        |
+| `dr -c init`             | Initialize configs      |
+
+### Collections
+
+| Command                 | Description        |
+| ----------------------- | ------------------ |
+| `dr -col add <url>`     | Install collection |
+| `dr -col list`          | List collections   |
+| `dr -col sync`          | Check for updates  |
+| `dr -col update <name>` | Update collection  |
+| `dr -col remove <name>` | Remove collection  |
+
+---
+
+For more examples and use cases, see the [Quick Start Tutorial](Quick-Start-Tutorial) and [Workflow Recipes](Workflow-Recipes-Overview).

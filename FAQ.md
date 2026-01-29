@@ -9,7 +9,7 @@
 - [General Questions](#general-questions)
 - [Installation & Setup](#installation--setup)
 - [Script Management](#script-management)
-- [Aliases & Configs (v3.0.0 File-Based)](#aliases--configs-v300-file-based)
+- [Aliases & Configs (v3.1.0 File-Based)](#aliases--configs-v310-file-based)
 - [Collections](#collections)
 - [Advanced Topics](#advanced-topics)
 - [Team Collaboration](#team-collaboration)
@@ -100,9 +100,9 @@ export DR_HOME=/custom/dotrun/home
 
 ### How do I upgrade from v2.x to v3.x?
 
-**Quick Answer**: Backup your `~/.config/dotrun` directory, install v3.0.0, then migrate your aliases/configs to the new file-based format using numbered files (NN-category.aliases/config).
+**Quick Answer**: Backup your `~/.config/dotrun` directory, install v3.1.0, then migrate your aliases/configs to the new file-based format using numbered files (NN-category.aliases/config).
 
-**Detailed Explanation**: v3.0.0 introduces breaking changes with file-based aliases/configs replacing the monolithic v2.x approach. The namespace commands (-s, -a, -c, -col) and helper loading system have also changed. Back up first, then systematically migrate your content.
+**Detailed Explanation**: v3.1.0 continues the file-based aliases/configs approach introduced in v3.0.0, replacing the monolithic v2.x approach. The namespace commands (-s, -a, -c, -col) and helper loading system have also changed. Back up first, then systematically migrate your content.
 
 **Example**:
 
@@ -110,7 +110,7 @@ export DR_HOME=/custom/dotrun/home
 # Backup existing configuration
 cp -r ~/.config/dotrun ~/.config/dotrun.v2.backup
 
-# Install v3.0.0
+# Install v3.1.0
 curl -fsSL https://raw.githubusercontent.com/jvPalma/dotrun/master/install.sh | bash
 
 # Create new alias files with numbering
@@ -174,7 +174,7 @@ exec $SHELL -l
 
 **Quick Answer**: Set the `EDITOR` environment variable in your shell config to your preferred editor (e.g., vim, nano, code).
 
-**Detailed Explanation**: DotRun uses `$EDITOR` when running commands like `dr edit scriptname`. The installer attempts to auto-detect an editor, but you should explicitly set your preference.
+**Detailed Explanation**: DotRun uses `$EDITOR` when running commands like `dr set scriptname` (which creates or opens a script for editing). The installer attempts to auto-detect an editor, but you should explicitly set your preference.
 
 **Example**:
 
@@ -358,7 +358,7 @@ dr myscript
 
 **Quick Answer**: Verify the helper file exists in `~/.config/dotrun/helpers/` or a collection's helpers directory, and use correct syntax in `loadHelpers`.
 
-**Detailed Explanation**: v3.0.0 uses the `loadHelpers` function to source helper modules. Helpers are searched across multiple locations with a specificity hierarchy: local → project → collection → global.
+**Detailed Explanation**: v3.1.0 uses the `loadHelpers` function to source helper modules. Helpers are searched across multiple locations with a specificity hierarchy: local → project → collection → global.
 
 **Example**:
 
@@ -450,7 +450,7 @@ main "$@"
 
 **See Also**: [Script Examples](Script-Examples.md), [Developer Experience](Developer-Experience.md)
 
-## Aliases & Configs (v3.0.0 File-Based)
+## Aliases & Configs (v3.1.0 File-Based)
 
 ### What's the difference between scripts and aliases?
 
